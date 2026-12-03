@@ -1,0 +1,54 @@
+---
+import "../design/tokens.css";
+import "../styles/site.css";
+import "../styles/hood.css";
+import interLatin from "../design/fonts/InterLatin.woff2?url";
+import hood from "../generated/hood.min.js?raw";
+import Topbar from "../components/Topbar.astro";
+import Footer from "../components/Footer.astro";
+import { token } from "../data/tokens";
+
+interface Props {
+  title: string;
+  description: string;
+  current?: "download" | "how" | "support";
+  noindex?: boolean;
+}
+const { title, description, current, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site).href;
+const og = new URL("/og.png", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={token("--bg-0")} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Soundhood" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Soundhood mark and name" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Topbar current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline set:html={hood.trim()} />
+  </body>
+</html>

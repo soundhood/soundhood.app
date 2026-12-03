@@ -1,0 +1,30 @@
+---
+// A line icon. From the app's own set where it has one (src/design/icons.ts, a copy); the rest are
+// the canvas's drawings on the same grid. Round strokes, the text's colour.
+import { ICONS as APP } from "../design/icons";
+const OWN = {
+  sparkle:
+    '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+  headphones: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h4v6H5a2 2 0 0 1-2-2z"/><path d="M21 14h-4v6h2a2 2 0 0 0 2-2z"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4 4 0 0 1 0 9z"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+  terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  cup: '<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 21h10"/>',
+  // The question marker: the app's plus, its upright told apart so that it can go.
+  plus: '<path d="M5 12h14"/><path class="faq-upright" d="M12 5v14"/>',
+} as const;
+export type IconName =
+  | keyof typeof OWN
+  | "folders" | "playlists" | "undo" | "link" | "lyrics" | "equalizer" | "close" | "warning" | "info";
+interface Props {
+  name: IconName;
+  small?: boolean;
+}
+const { name, small = false } = Astro.props;
+const drawing = { ...APP, ...OWN }[name];
+---
+
+<svg class={small ? "icon-sm" : "icon"} viewBox="0 0 24 24" aria-hidden="true" set:html={drawing} />

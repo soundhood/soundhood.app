@@ -1,0 +1,96 @@
+{
+  "about": "Every file copied into this repository, where it came from, and its fingerprint. Written by scripts/sync-*.mjs, checked by tools/copies-check.mjs.",
+  "app": {
+    "repo": "soundhood/soundhood",
+    "commit": "294588552b5faac909343f417349b86c2c2f145d",
+    "branch": "feat/owner-round-1",
+    "version": "0.3.10",
+    "licence": true
+  },
+  "files": [
+    {
+      "group": "tokens",
+      "file": "public/favicon.svg",
+      "from": "app/src/design/brand/app-icon.svg",
+      "sourceSha256": "db17f7355912fa2089b077d39afb00560973d815d6668b9b7734c3555dd48911",
+      "sha256": "4f13269d478e2a905bddea78587a2969b623a235e950ad8a77410b170d1b3c5e"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/brand/app-icon-background.svg",
+      "from": "app/src/design/brand/app-icon-background.svg",
+      "sourceSha256": "1b29853e8c5c1eeef6d28e06bac1974072ab5bae8f24e0363949a2faad895c6e",
+      "sha256": "82eb4a1929c8fc9e14124263e5f6a9c204139acd978537e966c27a74db4dcefb"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/brand/app-icon-foreground.svg",
+      "from": "app/src/design/brand/app-icon-foreground.svg",
+      "sourceSha256": "379822811b3e8b3499058d5a8bd913223a40084d80c9736ba2c8238d2c02e5f1",
+      "sha256": "6c1e94ff1095e07ad34309be4dd79674fb6b6eb1cec4e23b7bb0aaef15732f2e"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/brand/app-icon-mono.svg",
+      "from": "app/src/design/brand/app-icon-mono.svg",
+      "sourceSha256": "5a6b8a97ceb5ad986d5c5df9542753557fa30c4484cb6e1404ce266087387b11",
+      "sha256": "4f1dd74161b61982bf03ed230a196b1476c101fe4f0755992406ed1c4a04b13c"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/brand/app-icon-monochrome-layer.svg",
+      "from": "app/src/design/brand/app-icon-monochrome-layer.svg",
+      "sourceSha256": "2292564ef2d46ce5f54176b589664014f708f0b4a80489a8ab2cb546148b4dbe",
+      "sha256": "a92b83203324433fa9e75537e18c5972b198feb4ca64ade877c7aaae9b571740"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/brand/app-icon.svg",
+      "from": "app/src/design/brand/app-icon.svg",
+      "sourceSha256": "db17f7355912fa2089b077d39afb00560973d815d6668b9b7734c3555dd48911",
+      "sha256": "4f13269d478e2a905bddea78587a2969b623a235e950ad8a77410b170d1b3c5e"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/fonts/InterLatin.woff2",
+      "from": "app/src/design/fonts/InterVariable.woff2",
+      "sourceSha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+      "sha256": "08b9e6ae3365086507ea887b15918c28fb5e615a66d70c5545362521f5832938"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/fonts/InterVariable-Italic.woff2",
+      "from": "app/src/design/fonts/InterVariable-Italic.woff2",
+      "sourceSha256": "e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a",
+      "sha256": "e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/fonts/InterVariable.woff2",
+      "from": "app/src/design/fonts/InterVariable.woff2",
+      "sourceSha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+      "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/fonts/OFL.txt",
+      "from": "app/src/design/fonts/OFL.txt",
+      "sourceSha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/icons.ts",
+      "from": "app/src/design/icons/icons.ts",
+      "sourceSha256": "0278e25dc227853ea4af7f414e0aa432e5f61d2dc808963770774f23d359eb71",
+      "sha256": "9e8fbcd882c88268c5c7371369779cb741e1b225600cb58dabbb3969647fe019"
+    },
+    {
+      "group": "tokens",
+      "file": "src/design/tokens.css",
+      "from": "app/src/design/tokens.css",
+      "sourceSha256": "13c593686bb55896baf7f40af63a69719bb396ec5f633dc89045bf973cab51d3",
+      "sha256": "d81cac81cc042179d7bcf17ff3d594f588c43e0d93237fc4dfeb7589eb76386e"
+    }
+  ]
+}

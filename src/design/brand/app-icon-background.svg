@@ -1,0 +1,5 @@
+<!-- COPY, do not edit. From soundhood/soundhood, app/src/design/brand/app-icon-background.svg, commit 294588552b5faac909343f417349b86c2c2f145d. Made by scripts/sync-tokens.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Android adaptive icon background: the canvas colour. -->
+  <rect width="1024" height="1024" fill="#0f0f0f"/>
+</svg>
