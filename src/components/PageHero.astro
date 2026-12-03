@@ -1,0 +1,18 @@
+---
+// The short hero of a text page: the hood behind a small heading.
+import Hood from "./Hood.astro";
+interface Props {
+  over: string;
+  title: string;
+}
+const { over, title } = Astro.props;
+---
+
+<div class="hero hero-short">
+  <Hood fields="aqua" />
+  <section class="wrap hero-text">
+    <p class="overline">{over}</p>
+    <h1 class="display w-820">{title}</h1>
+    <slot />
+  </section>
+</div>

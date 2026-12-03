@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // After a build: every address in dist/ stays on the site, except links a visitor follows to
-// github.com, ko-fi.com and proton.me. Nothing a page loads by itself may come from anywhere else.
+// github.com, ko-fi.com and proton.me, and on the Supporters page to the addresses the supporters gave
+// (src/data/supporters.json). Nothing a page loads by itself may come from anywhere else.
 // Also: every address on the site, redirects included, leads to a file that exists; and dist/ holds
 // only files this site makes.
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -12,6 +13,8 @@ import { attr, pageTree, walk } from "./lint/pages.mjs";
 
 // Pages of a later build step, linked from the footer already. Empty once the site is whole.
 const LATER = new Set(JSON.parse(readFileSync(path.join(SITE_ROOT, "tools/later-pages.json"), "utf8")));
+
+const SUPPORTERS = new Set(JSON.parse(readFileSync(path.join(SITE_ROOT, "src/data/supporters.json"), "utf8")).map((s) => s.url).filter(Boolean));
 
 const DIST = path.join(SITE_ROOT, "dist");
 const files = walkAll(DIST);
@@ -57,7 +60,7 @@ for (const r of redirects) {
 function check(file, entry) {
   count++;
   const name = toRepoPath(file);
-  const p = addressProblem(entry);
+  const p = addressProblem(entry, name === "dist/supporters/index.html" ? SUPPORTERS : undefined);
   if (p) {
     problems.push(`${name}: ${p}`);
     return;

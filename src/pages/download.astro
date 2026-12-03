@@ -25,10 +25,18 @@ const strange = release !== null && Object.keys(files).length === 0;
 const platforms = [files.windows, files.android, files.appimage ?? files.deb].filter(Boolean).length;
 const names = [files.windows && "Windows", files.android && "Android", (files.appimage || files.deb) && "Linux"].filter(Boolean);
 const heading = platforms === 3 ? "Free, and three ways to get it." : `Free, for ${names.join(" and ")}.`;
+const shown = platforms > 0;
+const ways = [
+  (!shown || files.windows || files.deb) && "run the installer",
+  (!shown || files.android) && "open the APK",
+  (!shown || files.appimage) && "mark the AppImage executable",
+].filter(Boolean) as string[];
+const install = (ways.length > 1 ? `${ways.slice(0, -1).join(", ")}${ways.length > 2 ? "," : ""} or ${ways.at(-1)}` : ways[0]).replace(/^./, (c) => c.toUpperCase());
+const missing = [!files.android && "Android", !files.appimage && !files.deb && "Linux", !files.windows && "Windows"].filter(Boolean);
 const steps = [
   {
     title: "Install it",
-    text: "Run the installer, open the APK, or mark the AppImage executable. There is nothing to sign up for.",
+    text: `${install}. There is nothing to sign up for.`,
   },
   {
     title: "Point it at your music",
@@ -209,7 +217,9 @@ const faq = [
         </div>
       )
     }
-    <p class="small gap-above">Mac and iPhone: planned. Nothing appears here before it is on the Releases page.</p>
+    <p class="small gap-above">
+      {shown && missing.length > 0 && `${missing.join(" and ")}: not on the Releases page yet. `}Mac and iPhone: planned. Nothing appears here before it is on the Releases page.
+    </p>
   </section>
 
   <section class="section">

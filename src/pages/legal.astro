@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { REPO, TRADEMARKS } from "../data/site";
+
+// LEGAL.md, "Third-party components", as it is true today.
+const parts = [
+  ["yt-dlp", "fetches audio from a link", "PC: carried in the installer, pinned and verified when it is built. Phone: inside youtubedl-android"],
+  ["deno", "the JavaScript runtime yt-dlp needs", "on the PC, as yt-dlp"],
+  ["QuickJS", "the JavaScript runtime yt-dlp needs", "on the phone, inside youtubedl-android"],
+  ["ffmpeg", "audio extraction and tagging", "PC: the system's own, installed by you. Phone: inside youtubedl-android"],
+  ["youtubedl-android", "runs yt-dlp on Android", "on the phone"],
+  ["rclone", "Proton Drive: the login and Check Proton Drive", "on the phone"],
+  ["WebView2", "draws the window", "on the PC, part of Windows"],
+  ["Tauri, React, SQLite, lofty", "the app itself", "on the PC and the phone"],
+  ["Inter", "the typeface", "on the PC and the phone, bundled"],
+];
+---
+
+<Base title="Soundhood: legal" description="What Soundhood is, how its download helper behaves and what it does not claim, and the parts it is built from.">
+  <PageHero over="Legal" title="What Soundhood is, and what it is not.">
+    <p class="lead lead-wide">The app's own legal text, put in plain words for a visitor.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap narrow prose">
+      <h2 class="h2">What Soundhood is</h2>
+      <p>
+        A local music player. It plays files you already have, in a folder you choose. It never hosts, streams or redistributes music,
+        never gets around DRM or any other access control, and has no accounts and no servers of its own.
+      </p>
+
+      <h2 class="h2">The download helper</h2>
+      <p>
+        This is a separate, optional part of the app. It gets audio from YouTube, and it acts only on a link you give it: nothing happens
+        until you paste or share one. On a new install it is off until you switch it on.
+      </p>
+      <ul>
+        <li>
+          <strong>DRM stays respected.</strong> yt-dlp, the program that does the work, skips formats marked as DRM-protected, and
+          Soundhood never passes its <code>--allow-unplayable-formats</code> option.
+        </li>
+        <li>
+          <strong>No cookies are taken from your browser.</strong> The <code>--cookies-from-browser</code> option is never used. A cookie
+          file is optional; you export it yourself, it is kept in the app's private data on the PC, and it is never inside your music
+          folder and never sent to Proton Drive.
+        </li>
+        <li><strong>One download at a time.</strong> Queued links are fetched one after another, never in parallel.</li>
+        <li>
+          <strong>No whole channels.</strong> A link to a YouTube channel or to one of its tabs (videos, shorts, streams, releases), a
+          YouTube Music artist page and a channel's uploads list are refused, on the PC and on the phone. Other pages that hold many items
+          without being a playlist (search results, a hashtag, an artist's page on another site) are not limited today.
+        </li>
+      </ul>
+
+      <h2 class="h2">What we do not claim</h2>
+      <p>
+        The helper is meant for personal, non-commercial use, started by you for each link, with no redistribution. Soundhood does <strong>not</strong> claim
+        that such downloads are covered by a private-copy exception. Private-copy rules in several countries
+        exclude works offered on demand under contract terms, and YouTube's Terms of Service forbid downloading, except where
+        YouTube itself offers it. Whether a particular download is allowed is a matter between you, the rights holder and the platform. You are
+        responsible for what you download.
+      </p>
+
+      <h2 class="h2">What it is built from</h2>
+        <table class="stacked" role="table">
+          <thead>
+            <tr role="row"><th role="columnheader" scope="col">Component</th><th role="columnheader" scope="col">What it does</th><th role="columnheader" scope="col">Where</th></tr>
+          </thead>
+          <tbody>
+            {parts.map(([name, role, where]) => <tr role="row"><th role="rowheader" scope="row">{name}</th><td role="cell">{role}</td><td role="cell">{where}</td></tr>)}
+          </tbody>
+        </table>
+      <p>
+        Soundhood's own code is under the MIT licence. Each component keeps its own licence; the About group in the app's Settings names
+        most of them. The full text, with how the helper is verified, is <a href={`${REPO}/blob/main/LEGAL.md`}>LEGAL.md in the repository</a>.
+      </p>
+
+      <h2 class="h2">Trademarks</h2>
+      <p>{TRADEMARKS}</p>
+    </div>
+  </section>
+</Base>

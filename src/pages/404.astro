@@ -1,12 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 ---
 
 <Base title="Page not found: Soundhood" description="There is no page at this address." noindex>
-  <section class="section">
-    <div class="wrap col-16">
-      <h1 class="h2">There is no page at this address.</h1>
-      <p class="lead"><a class="tap" href="/">Go to the home page</a></p>
-    </div>
-  </section>
+  <PageHero over="404" title="There is no page at this address.">
+    <p class="lead"><a class="tap" href="/">Go to the home page</a></p>
+  </PageHero>
 </Base>

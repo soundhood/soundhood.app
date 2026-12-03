@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import VersionBatch from "../components/VersionBatch.astro";
+import { latestRelease } from "../data/release";
+import { inBatches, publishedTags, readChangelog, readVersions } from "../data/changelog";
+import { RELEASES, REPO } from "../data/site";
+
+const release = await latestRelease();
+const text = release ? await readChangelog(release.tag) : null;
+const versions = release && text ? readVersions(text, release.tag, await publishedTags(release.tag)) : [];
+const FEW = 5;
+const batches = inBatches(versions, FEW);
+---
+
+<Base title="Soundhood changelog" description="What changed in Soundhood, version by version, as the project's own changelog has it.">
+  <PageHero over="Changelog" title="What changed, version by version.">
+    <p class="lead lead-wide">
+      {versions.length
+        ? `The project's own changelog, as it is in version ${release!.version}.`
+        : release
+          ? "The project's own changelog, version by version."
+          : "The project's own changelog is shown here with the first release."}
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap narrow">
+      {
+        versions.length ? (
+          <div class="versions">
+            {batches.length > 1 && (
+              <>
+                <input class="check all" type="checkbox" id="show-all" autocomplete="off" aria-label={`Show all ${versions.length} versions`} />
+                <div class="versions-top">
+                  <p class="small">The latest {FEW} of {versions.length} versions. Press one to open it.</p>
+                  <label class="btn btn-ghost btn-small" for="show-all">
+                    Show all {versions.length}
+                  </label>
+                </div>
+              </>
+            )}
+            <div class="versions-list faq">
+              <VersionBatch batches={batches} total={versions.length} />
+            </div>
+          </div>
+        ) : (
+          <div class="col-16">
+            <p class="muted">
+              {release
+                ? "It could not be read when this page was made. It is in the repository."
+                : "There is no published release yet. Until then the changelog is in the repository."}
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-secondary" href={`${REPO}/blob/${release?.tag ?? "main"}/CHANGELOG.md`}>Read it on GitHub</a>
+              <a class="btn btn-ghost" href={RELEASES}>The Releases page</a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>

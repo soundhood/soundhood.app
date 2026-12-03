@@ -48,7 +48,7 @@ export function htmlAddresses(html) {
         for (const v of textAddresses(value)) out.push({ value: v, where });
       } else if (ADDRESS_ATTRS.has(a.name)) {
         // A link the visitor follows, as against something the page loads by itself.
-        out.push({ value, where, nav: node.tagName === "a" && a.name === "href" });
+        out.push({ value, where, nav: node.tagName === "a" && a.name === "href", supporter: attr(node, "data-supporter") !== undefined });
       } else {
         for (const v of cssAddresses(value)) out.push({ value: v, where });
       }
@@ -62,9 +62,9 @@ export function htmlAddresses(html) {
 
 /**
  * What is wrong with one address, or null. `nav` addresses may go to the allowed places; anything a
- * page loads by itself must come from the site.
+ * page loads by itself must come from the site. `supporters` are the addresses of data/supporters.json.
  */
-export function addressProblem({ value, where, nav }) {
+export function addressProblem({ value, where, nav, supporter }, supporters = new Set()) {
   const v = value.trim();
   if (v === "" || v.startsWith("#")) return null;
   if (/^mailto:hello@soundhood\.app$/i.test(v)) return null;
@@ -77,6 +77,7 @@ export function addressProblem({ value, where, nav }) {
   if (url.origin === OWN) return null;
   if (url.protocol !== "https:") return `${where}: ${v.slice(0, 60)} is neither this site nor https`;
   // host, not hostname: a port makes it another place.
+  if (nav && supporter && supporters.has(v)) return null;
   if (!ALLOWED_HOSTS.has(url.host)) return `${where}: ${v} points off the site`;
   if (!nav) return `${where}: ${v} would be loaded from another site`;
   return null;
