@@ -1,0 +1,43 @@
+{
+  "name": "soundhood.app",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The website of Soundhood, a local-first music player.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "sync:tokens": "node scripts/sync-tokens.mjs",
+    "sync:shots": "node scripts/sync-shots.mjs",
+    "sync:script": "node scripts/sync-script.mjs",
+    "release:fallback": "node scripts/release-fallback.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "vitest run tools",
+    "lint:hygiene": "node tools/hygiene-lint.mjs",
+    "lint:tokens": "node tools/token-lint.mjs",
+    "lint:contrast": "node tools/contrast-lint.mjs",
+    "lint:copies": "node tools/copies-check.mjs",
+    "lint:copy": "node tools/copy-lint.mjs",
+    "lint:script": "node tools/script-check.mjs",
+    "lint:third-party": "node tools/third-party-check.mjs",
+    "check": "npm run lint:hygiene && npm run lint:tokens && npm run lint:contrast && npm run lint:copies && npm test && npm run build && npm run lint:script && npm run lint:copy && npm run lint:third-party"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fontkit": "3.0.0",
+    "lighthouse": "13.7.0",
+    "marked": "18.4.0",
+    "parse5": "8.1.1",
+    "playwright": "1.64.0",
+    "sharp": "0.35.6",
+    "subset-font": "2.10.0",
+    "vitest": "5.0.3"
+  }
+}

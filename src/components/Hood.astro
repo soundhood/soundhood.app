@@ -1,0 +1,75 @@
+---
+// The hood behind a hero: the discs, the colour fields, the mark, and the reveal that drifts over it.
+// Decoration only. The motion is in src/styles/hood.css, the interaction in src/scripts/hood.js.
+interface Props {
+  /** Which colour fields drift behind it. */
+  fields?: "both" | "aqua" | "purple-corner";
+}
+const { fields = "both" } = Astro.props;
+const ARC = "M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5";
+const BARS = ["M9 19.5v-5", "M12 19.5v-8.5", "M15 19.5v-3.5"];
+type Stop = [offset: string, tone: "light" | "aqua" | "purple" | "lilac", opacity: string];
+const discs: { rev?: boolean; line: [string, string, string, string]; stops: Stop[]; r: string; width?: string }[] = [
+  { line: ["0", "0", "1", "1"], r: "49.5", width: "1.2", stops: [["0", "light", "0.22"], ["0.32", "light", "0.03"], ["0.66", "light", "0.02"], ["1", "aqua", "0.16"]] },
+  { rev: true, line: ["1", "0", "0", "1"], r: "49.5", width: "1.2", stops: [["0", "light", "0.14"], ["0.4", "light", "0.015"], ["0.7", "light", "0.01"], ["1", "purple", "0.16"]] },
+  { line: ["0", "1", "1", "0"], r: "49.5", width: "1.2", stops: [["0", "light", "0.2"], ["0.35", "light", "0.03"], ["0.65", "light", "0.03"], ["1", "lilac", "0.18"]] },
+  { rev: true, line: ["0", "0", "1", "1"], r: "42", width: "90", stops: [["0", "light", "0.075"], ["0.45", "light", "0.006"], ["1", "aqua", "0.03"]] },
+  { line: ["1", "1", "0", "0"], r: "46", width: "28", stops: [["0", "light", "0.1"], ["0.5", "light", "0.008"], ["1", "purple", "0.05"]] },
+  { rev: true, line: ["0", "0", "1", "0"], r: "49.5", width: "1.2", stops: [["0", "light", "0.18"], ["0.5", "light", "0.02"], ["1", "light", "0.09"]] },
+  { line: ["0", "0", "1", "1"], r: "50", stops: [["0", "light", "0.06"], ["1", "purple", "0.04"]] },
+];
+---
+
+<div class="hoodbg" aria-hidden="true">
+  <div class="discs">
+    {
+      discs.map((d, i) => (
+        <svg class:list={["disc", d.rev && "rev", `disc-${i + 1}`]} viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id={`dg${i + 1}`} x1={d.line[0]} y1={d.line[1]} x2={d.line[2]} y2={d.line[3]}>
+              {d.stops.map(([offset, tone, opacity]) => (
+                <stop class={`st-${tone}`} offset={offset} stop-opacity={opacity} />
+              ))}
+            </linearGradient>
+          </defs>
+          <circle
+            cx="50"
+            cy="50"
+            r={d.r}
+            fill={d.width ? "none" : `url(#dg${i + 1})`}
+            stroke={d.width ? `url(#dg${i + 1})` : "none"}
+            stroke-width={d.width}
+          />
+        </svg>
+      ))
+    }
+  </div>
+  <svg class="disc-spin" viewBox="0 0 840 840">
+    <circle class="ring ring-dash" cx="420" cy="420" r="418"></circle>
+    <circle class="ring ring-dash2" cx="420" cy="420" r="388"></circle>
+  </svg>
+  {fields !== "purple-corner" && <div class="blob blob-aqua" />}
+  {fields !== "aqua" && <div class:list={["blob", "blob-purple", fields === "purple-corner" && "blob-corner"]} />}
+  <svg class="hood hood-base" viewBox="0 0 24 24">
+    <path d={ARC}></path>
+    <path class="arc-run" pathLength="100" d={ARC}></path>
+    {BARS.map((d, i) => <g class={`barg barg-${i + 1}`}><path class={`bar bar-${i + 1}`} d={d} /></g>)}
+  </svg>
+  {
+    ["halo", "glow"].map((kind) => (
+      <div class={`spot spot-${kind}`}>
+        <div class="spot-inner">
+          <svg class={`hood hood-${kind}`} viewBox="0 0 24 24">
+            <path d={ARC} />
+            {BARS.map((d, i) => (
+              <g class={`barg barg-${i + 1}`}>
+                <path class={`bar bar-${i + 1}`} d={d} />
+              </g>
+            ))}
+          </svg>
+        </div>
+      </div>
+    ))
+  }
+  <div class="fade"></div>
+</div>

@@ -1,0 +1,50 @@
+# Every check of the site: the lints, their tests, the build, and what the built pages may hold.
+# The same as `npm run check` on a PC.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: lints, build, pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Hygiene (no private words, no long dashes)
+        run: npm run lint:hygiene
+        env:
+          HYGIENE_DENY: ${{ secrets.HYGIENE_DENY }}
+      - name: Colours only in the copied tokens
+        run: npm run lint:tokens
+      - name: Text contrast
+        run: npm run lint:contrast
+      - name: Copied files are still the copies
+        run: npm run lint:copies
+      - name: Tests of the lints
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: The one inline script and the security headers
+        run: npm run lint:script
+      - name: The words on the pages
+        run: npm run lint:copy
+      - name: No address off the site, no dead link
+        run: npm run lint:third-party

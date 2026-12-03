@@ -1,0 +1,46 @@
+---
+import { REPO } from "../data/site";
+interface Props {
+  current?: "download" | "how" | "support";
+}
+const { current } = Astro.props;
+const links = [
+  { key: "download", href: "/download/", text: "Download" },
+  { key: "how", href: "/how-it-works/", text: "How it works", more: true },
+  { key: "support", href: "/support/", text: "Support" },
+  { key: "source", href: REPO, text: "Source", more: true },
+];
+const ARC = "M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5";
+---
+
+<div class="topbar">
+  <header class="wrap">
+    <nav class="nav" aria-label="Site">
+      <a class="brand" href="/">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="mark-halo" d={ARC}></path>
+          <path class="mark-arc" d={ARC}></path>
+          <path class="mark-run" pathLength="100" d={ARC}></path>
+          <g class="mark-bar mark-bar-1"><g class="mark-pulse"><path d="M9 19.5v-5"></path></g></g>
+          <g class="mark-bar mark-bar-2"><g class="mark-pulse"><path d="M12 19.5v-8.5"></path></g></g>
+          <g class="mark-bar mark-bar-3"><g class="mark-pulse"><path d="M15 19.5v-3.5"></path></g></g>
+        </svg>
+        <span>Soundhood</span>
+      </a>
+      <div class="navlinks">
+        {
+          links.map((l) => (
+            <a
+              class:list={[l.more && "nav-more", l.key === current && "is-current"]}
+              href={l.href}
+              aria-current={l.key === current ? "page" : undefined}
+            >
+              {l.text}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+</div>
