@@ -16,6 +16,8 @@ const read = (f) => readFileSync(path.join(SITE_ROOT, f), "utf8").replace(/\r\n/
 if (read("src/generated/hood.min.js").trim() !== code) problems.push("src/generated/hood.min.js is not made from src/scripts/hood.js: run npm run sync:script");
 if (read("public/_headers") !== headers) problems.push("public/_headers is out of date: run npm run sync:script");
 if (read("dist/_headers") !== headers) problems.push("dist/_headers is out of date: run npm run build");
+// Headers and redirects live in public/ only; Netlify would also take them from netlify.toml.
+if (/^\s*\[\[?(?:headers|redirects|plugins|edge_functions)/m.test(read("netlify.toml"))) problems.push("netlify.toml holds headers, redirects, plugins or edge functions: they belong in public/ or nowhere");
 const size = Buffer.byteLength(code);
 if (size > MAX_BYTES) problems.push(`the inline script is ${size} bytes, over ${MAX_BYTES}`);
 

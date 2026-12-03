@@ -1,0 +1,24 @@
+# Pictures of the site
+
+Taken by `tools/capture.mjs` in a real browser from the built site, whole pages, at 1440 and 390 px wide,
+with the site's real security headers. The app screenshots inside the pages come from soundhood/soundhood,
+branch `feat/owner-round-1`, commit 294588552b5faac909343f417349b86c2c2f145d (version 0.3.10); which file
+each one is: `src/data/copies.json`.
+
+## step-2: the first preview
+
+| Picture | What it shows |
+|---|---|
+| `home-1440.png`, `home-390.png` | Home |
+| `download-1440.png`, `download-390.png` | Download as it is today: the app has no published release, so the page says the first one is coming |
+| `download-sample-1440.png`, `download-sample-390.png` | Download as it will look with a release. The release in it is made up (version 0.0.0, `tools/fixtures/release-sample.json`); its buttons lead nowhere and it never reaches the real site |
+| `download-windows-1440.png`, `download-windows-390.png` | Download as it will look once the Windows installer alone is published, with the real name and fingerprint of the 0.3.10 installer (`tools/fixtures/release-windows.json`). It is not published, so its button leads nowhere |
+| `how-it-works-1440.png`, `how-it-works-390.png` | How it works |
+| `support-1440.png`, `support-390.png` | Support. Built in step 2 because the preview asks for its picture |
+
+In a picture of a whole page the strip at the right edge is the room kept for the scrollbar.
+
+## lighthouse
+
+`tools/lighthouse.mjs`: one report per page and width, without the pictures inside it. Measured on the
+owner's PC against the built site with its real headers; the address is written as soundhood.app.

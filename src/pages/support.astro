@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import Hood from "../components/Hood.astro";
+import Icon from "../components/Icon.astro";
+import supporters from "../data/supporters.json";
+import { EMAIL, KOFI, SPONSORS } from "../data/site";
+
+const goes = [
+  { what: "A code-signing certificate for Windows.", text: "So the Windows installer can be signed. Today it is not." },
+  { what: "Test phones.", text: "Soundhood is tested on one phone. More devices mean fewer surprises for you." },
+  { what: "Time.", text: "The hours that turn a bug report into a fix and a plan into a release." },
+];
+---
+
+<Base
+  title="Support Soundhood"
+  description="Soundhood is free, and staying free. If it earns a place on your devices, you can support the work with a sponsorship or a tip."
+  current="support"
+>
+  <div class="hero hero-short">
+    <Hood fields="purple-corner" />
+    <section class="wrap hero-text">
+      <p class="overline">Support</p>
+      <h1 class="display w-820">Free, and staying free.</h1>
+      <p class="lead lead-wide">
+        Soundhood has no price because a price changes who it is for. It should run on a phone with no store, from a folder you own, for
+        as long as the files exist. If it earns a place on your devices, you can support the work.
+      </p>
+    </section>
+  </div>
+
+  <section class="wrap section-open" aria-label="Two ways to support">
+    <div class="grid2">
+      <div class="card card-18">
+        <div class="row-12">
+          <Icon name="heart" />
+          <h2 class="h3">GitHub Sponsors</h2>
+        </div>
+        <p class="muted">
+          One-off or monthly, from the GitHub account you may already have. GitHub takes 0% of sponsorships from individuals.
+        </p>
+        <a class="btn btn-primary btn-start" href={SPONSORS}>Sponsor on GitHub</a>
+        <p class="small">Needs a GitHub account.</p>
+      </div>
+      <div class="card card-18">
+        <div class="row-12">
+          <Icon name="cup" />
+          <h2 class="h3">Ko-fi</h2>
+        </div>
+        <p class="muted">A one-off tip. Ko-fi takes 0% of tips from individuals; the payment service may take a fee.</p>
+        <a class="btn btn-secondary btn-start" href={KOFI}>Tip on Ko-fi</a>
+        <p class="small">Ko-fi shows the ways to pay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split split-top">
+        <div class="split-head">
+          <p class="overline">Where it goes</p>
+          <h2 class="h2">Three things, in this order.</h2>
+        </div>
+        <div class="split-media col">
+          {
+            goes.map((g, i) => (
+              <div class="notrow">
+                <div class="stepnum">{i + 1}</div>
+                <div>
+                  <p class="strong">{g.what}</p>
+                  <p class="muted">{g.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="h2">The people who already do</h2>
+      {
+        supporters.length ? (
+          <p class="lead">
+            Their names are on <a href="/supporters/">the list of supporters</a>.
+          </p>
+        ) : (
+          <p class="lead">
+            Nobody yet. The first name on <a href="/supporters/">the list</a> will have been very early.
+          </p>
+        )
+      }
+      <p class="small measure">
+        If you support the work and want your name on the list, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, with a link if you
+        like. A name is added only when its owner asks.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap narrow">
+      <p class="small">
+        Donations support the Soundhood player project. They buy nothing and change nothing about what the app does for anyone. Every
+        part, every platform and every update stays free for everyone.
+      </p>
+    </div>
+  </section>
+</Base>

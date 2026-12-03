@@ -35,6 +35,8 @@ for (const file of files) {
   } catch {
     continue; // listed but deleted on disk
   }
+  const utf16 = (bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[0] === 0xfe && bytes[1] === 0xff);
+  if (utf16) bytes = Buffer.from(new TextDecoder(bytes[0] === 0xff ? "utf-16le" : "utf-16be").decode(bytes));
   if (bytes.subarray(0, 8192).includes(0)) continue; // a binary file
   scanned++;
   for (const f of scanText(bytes.toString("utf8"), hashes, deny.terms)) findings.push({ file, ...f });

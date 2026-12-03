@@ -40,6 +40,14 @@ export function walkFiles(dir, keep = () => true) {
   return out.sort();
 }
 
+/** Every file under `dir`, whatever its folder is called: what is really served. */
+export function walkAll(dir) {
+  return readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => path.join(e.parentPath, e.name))
+    .sort();
+}
+
 /** Returns a function mapping a character offset in `text` to its 1-based line number. */
 export function lineLocator(text) {
   const starts = [0];

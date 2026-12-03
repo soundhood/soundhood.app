@@ -16,6 +16,7 @@
   var still = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = w.matchMedia("(pointer: fine)").matches && w.innerWidth > 720;
   var last = w.scrollY;
+  var turned = last;
   var rate = 1;
   var easing = 0;
   var anims, idle, lx, ly;
@@ -23,8 +24,11 @@
   function set(el, name, value) {
     el.style.setProperty("--" + name, value);
   }
+  // All three are worked out before any is written, so the browser measures the page once.
   function bars(f) {
-    for (var i = 0; i < 3; i++) set(bg, "b" + (i + 1), f(i).toFixed(3));
+    [0, 1, 2].map(f).forEach(function (v, i) {
+      set(bg, "b" + (i + 1), v.toFixed(3));
+    });
   }
   function turn() {
     if (!anims) {
@@ -55,12 +59,10 @@
       return 1;
     });
   }
-  // Moves the spot to x, y inside the background, whose box is r.
-  function aim(x, y, r) {
+  // Moves the spot to x, y inside the background.
+  function aim(x, y) {
     set(bg, "px", x + "px");
     set(bg, "py", y + "px");
-    set(bg, "bw", r.width + "px");
-    set(bg, "bh", r.height + "px");
     set(bg, "k", 1);
   }
   function box(selector) {
@@ -75,8 +77,11 @@
       if (bar) {
         set(bar, "sp", Math.min(100, (y / Math.max(1, root.scrollHeight - root.clientHeight)) * 100) + "%");
         bar.classList.toggle("is-scrolled", y > 8);
-        if (moved > 6 && y > 96) bar.classList.add("is-hidden");
-        else if (moved < -6) bar.classList.remove("is-hidden");
+        // Counted from where the bar last answered, so many small steps add up like one big one.
+        if (Math.abs(y - turned) > 6 || y < 97) {
+          bar.classList.toggle("is-hidden", y > turned && y > 96);
+          turned = y;
+        }
       }
       last = y;
       if (!bg || still) return;
@@ -87,7 +92,7 @@
       var t = Math.max(0, Math.min(1, y / 720));
       var angle = Math.PI * (1 - t);
       var radius = h.width * 0.3125;
-      aim(h.left + h.width / 2 - r.left + radius * Math.cos(angle), h.top + h.height / 2 - r.top - radius * Math.sin(angle) * 0.9, r);
+      aim(h.left + h.width / 2 - r.left + radius * Math.cos(angle), h.top + h.height / 2 - r.top - radius * Math.sin(angle) * 0.9);
       bars(function (i) {
         return 1 + 0.45 * Math.max(0, Math.sin(t * 9.4 + i * 2.1));
       });
@@ -108,13 +113,13 @@
       if (lx !== undefined) push((Math.abs(x - lx) + Math.abs(y - ly)) * 0.02);
       lx = x;
       ly = y;
-      aim(x, y, r);
       var reach = Math.max(160, r.width * 0.14);
       bars(function (i) {
         var b = box(".hood-base .bar-" + (i + 1));
         var far = (x - (b.left + b.width / 2 - r.left)) / reach;
         return 1 + 0.55 * Math.max(0, 1 - far * far) * (y < b.bottom - r.top ? 1 : 0.4);
       });
+      aim(x, y);
     },
     { passive: true },
   );

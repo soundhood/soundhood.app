@@ -1,4 +1,8 @@
 node_modules/
+
+# The owner's own picture, kept on his PC only: it shows a real song and its words.
+design/lyrics-playing.png
+
 dist/
 .astro/
 .netlify/
