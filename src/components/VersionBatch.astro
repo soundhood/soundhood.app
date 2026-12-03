@@ -1,0 +1,60 @@
+---
+// A few versions of the changelog, and inside it, behind "Show more", the next few. No script: a
+// checkbox shows what stands after it.
+import Icon from "./Icon.astro";
+import type { Version } from "../data/changelog";
+import { longDate } from "../data/release";
+interface Props {
+  batches: Version[][];
+  total: number;
+  /** Which batch this is, from 1. */
+  number?: number;
+}
+const { batches, total, number = 1 } = Astro.props;
+const [now, ...later] = batches;
+const note = (v: Version) => (/^\d{4}-\d{2}-\d{2}$/.test(v.note) ? longDate(`${v.note}T00:00:00Z`) : v.note);
+---
+
+{
+  now.map((v, i) => (
+    <details class="version" open={number === 1 && i === 0} data-from-app>
+      <summary>
+        <span class="version-head">
+          <h2 class="version-name">{v.name}</h2>
+          {v.note && <span class="muted">{note(v)}</span>}
+        </span>
+        <Icon name="plus" small />
+      </summary>
+      <div class="version-body prose" id={v.id}>
+        <Fragment set:html={v.html} />
+        {v.link && (
+          <p>
+            <a class="tap" href={v.link}>
+              Version {v.name} on GitHub
+            </a>
+          </p>
+        )}
+      </div>
+    </details>
+  ))
+}
+{
+  later.length > 0 && (
+    <div class="older">
+      <input class="check more" type="checkbox" id={`more-${number}`} autocomplete="off" aria-label={`Show ${later[0].length} more versions`} />
+      <div class="pager">
+        <label class="btn btn-secondary" for={`more-${number}`}>
+          Show {later[0].length} more
+        </label>
+        {later.length > 1 && (
+          <label class="btn btn-ghost" for="show-all">
+            Show all {total}
+          </label>
+        )}
+      </div>
+      <div class="rest">
+        <Astro.self batches={later} total={total} number={number + 1} />
+      </div>
+    </div>
+  )
+}

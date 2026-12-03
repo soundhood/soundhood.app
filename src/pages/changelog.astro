@@ -1,19 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
+import VersionBatch from "../components/VersionBatch.astro";
 import { latestRelease } from "../data/release";
-import { publishedTags, readChangelog, renderChangelog } from "../data/changelog";
+import { inBatches, publishedTags, readChangelog, readVersions } from "../data/changelog";
 import { RELEASES, REPO } from "../data/site";
 
 const release = await latestRelease();
 const text = release ? await readChangelog(release.tag) : null;
-const html = release && text ? renderChangelog(text, release.tag, await publishedTags(release.tag)) : null;
+const versions = release && text ? readVersions(text, release.tag, await publishedTags(release.tag)) : [];
+const FEW = 5;
+const batches = inBatches(versions, FEW);
 ---
 
 <Base title="Soundhood changelog" description="What changed in Soundhood, version by version, as the project's own changelog has it.">
   <PageHero over="Changelog" title="What changed, version by version.">
     <p class="lead lead-wide">
-      {html
+      {versions.length
         ? `The project's own changelog, as it is in version ${release!.version}.`
         : release
           ? "The project's own changelog, version by version."
@@ -24,8 +27,23 @@ const html = release && text ? renderChangelog(text, release.tag, await publishe
   <section class="section">
     <div class="wrap narrow">
       {
-        html ? (
-          <article class="prose" data-from-app set:html={html} />
+        versions.length ? (
+          <div class="versions">
+            {batches.length > 1 && (
+              <>
+                <input class="check all" type="checkbox" id="show-all" autocomplete="off" aria-label={`Show all ${versions.length} versions`} />
+                <div class="versions-top">
+                  <p class="small">The latest {FEW} of {versions.length} versions. Press one to open it.</p>
+                  <label class="btn btn-ghost btn-small" for="show-all">
+                    Show all {versions.length}
+                  </label>
+                </div>
+              </>
+            )}
+            <div class="versions-list faq">
+              <VersionBatch batches={batches} total={versions.length} />
+            </div>
+          </div>
         ) : (
           <div class="col-16">
             <p class="muted">

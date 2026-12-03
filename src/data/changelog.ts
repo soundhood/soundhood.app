@@ -45,30 +45,33 @@ export async function publishedTags(latest: string): Promise<Set<string>> {
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** One version of the changelog. */
+export interface Version {
+  /** "0.3.10", or the heading as it stands when it names no version. */
+  name: string;
+  /** What stands behind the version in its heading: a date, or a few words. */
+  note: string;
+  /** For addresses: "v0.3.10". */
+  id: string;
+  /** Its release on GitHub, when there is one. */
+  link?: string;
+  html: string;
+}
+
 /**
- * The changelog as HTML. Its own title is left out (the page has one), what comes before the first
- * version too; raw HTML is shown as text; a link inside the app's repository points there, a link to
- * a place the site does not send people to becomes plain text.
+ * The changelog as a list of versions, the newest first, as it is written. Its own title is left out
+ * (the page has one), and so are what comes before the first version and what is under Unreleased:
+ * that is in no release yet. Raw HTML is shown as text; a link inside the app's repository points
+ * there, a link to a place the site does not send people to becomes plain text.
  */
-export function renderChangelog(markdown: string, tag: string, tags: Set<string>): string {
-  const start = markdown.search(/^## /m);
-  // What is under Unreleased is in no release yet.
-  const body = (start < 0 ? "" : markdown.slice(start)).replace(/\r\n/g, "\n").replace(/^## \[?Unreleased\]?[^\n]*\n[\s\S]*?(?=^## |(?![\s\S]))/im, (part) => {
-    if (/^\s*[-*]/m.test(part)) console.warn("changelog: entries under Unreleased are left out");
-    return "";
-  });
+export function readVersions(markdown: string, tag: string, tags: Set<string>): Version[] {
   const md = new Marked({
     renderer: {
       html: ({ text }) => escape(text),
       image: ({ text }) => escape(text),
-      heading({ tokens, depth, text }) {
-        const inner = this.parser.parseInline(tokens);
-        const version = depth === 2 ? /^\[(\d+\.\d+\.\d+)\]/.exec(text)?.[1] : undefined;
-        if (!version) return `<h${depth}>${inner}</h${depth}>\n`;
-        const rest = escape(text.slice(version.length + 2));
-        const name = `v${version}`;
-        const label = tags.has(name) ? `<a class="tap" href="${REPO}/releases/tag/${name}">${version}</a>` : version;
-        return `<h2 class="h2" id="${name}">${label}${rest}</h2>\n`;
+      heading({ tokens, depth }) {
+        // Under a version's own heading (h2 on the page) comes h3.
+        return `<h${Math.max(3, depth)}>${this.parser.parseInline(tokens)}</h${Math.max(3, depth)}>\n`;
       },
       link({ href, tokens }) {
         const inner = this.parser.parseInline(tokens);
@@ -83,5 +86,28 @@ export function renderChangelog(markdown: string, tag: string, tags: Set<string>
       },
     },
   });
-  return md.parse(body, { async: false });
+  const out: Version[] = [];
+  for (const part of markdown.replace(/\r\n/g, "\n").split(/^(?=## )/m)) {
+    const head = /^## +(.+)\n?/.exec(part);
+    if (!head) continue;
+    const title = head[1].trim();
+    const body = part.slice(head[0].length).trim();
+    if (/^\[?Unreleased\]?/i.test(title)) {
+      if (/^\s*[-*]/m.test(body)) console.warn("changelog: entries under Unreleased are left out");
+      continue;
+    }
+    const version = /^\[?(\d+\.\d+\.\d+)\]?/.exec(title);
+    const name = version?.[1] ?? title;
+    const note = version ? title.slice(version[0].length).replace(/^[\s:-]+/, "") : "";
+    const id = version ? `v${name}` : `part-${out.length + 1}`;
+    out.push({ name, note, id, link: tags.has(id) ? `${REPO}/releases/tag/${id}` : undefined, html: md.parse(body, { async: false }) });
+  }
+  return out;
+}
+
+/** The list in groups of `size`: what is shown at first, and what each "Show more" adds. */
+export function inBatches<T>(list: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
 }

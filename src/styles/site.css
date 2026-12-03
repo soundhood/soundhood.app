@@ -838,19 +838,20 @@ a.small:hover,
 }
 /* Open, the question and the answer move aside for the rule. They slide; nothing is resized. */
 .faq summary > span {
+  min-width: 0;
   padding-right: 16px;
   transition: transform 0.3s ease;
 }
-.faq details p {
+.faq details > p {
   padding: 0 16px 20px 0;
   color: var(--fg-1);
   max-width: 736px;
 }
 .faq details[open] summary > span,
-.faq details[open] p {
+.faq details[open] > p {
   transform: translateX(16px);
 }
-.faq details[open] p {
+.faq details[open] > p {
   animation: aside 0.3s ease;
 }
 @keyframes aside {
@@ -1028,7 +1029,7 @@ a.small:hover,
   .faq details::before {
     transition: none;
   }
-  .faq details[open] p {
+  .faq details[open] > p {
     animation: none;
   }
   .btn:active {
@@ -1168,4 +1169,93 @@ a.small:hover,
 .names .notrow > div {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* The changelog: a section per version. "Show more" and "Show all" are checkboxes dressed as buttons,
+   so they work without a script; without this stylesheet everything is shown. */
+.version-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
+  font-weight: 400;
+}
+.version-name {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.version-head .muted {
+  font-size: 0.9375rem;
+}
+.version-body {
+  padding: 0 0 28px 16px;
+}
+.version-body > :first-child {
+  margin-top: 4px;
+}
+.check {
+  -webkit-appearance: none;
+  appearance: none;
+  position: fixed;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.versions-top,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.versions-top {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.pager {
+  margin-top: 28px;
+}
+.btn-small {
+  min-height: 40px;
+  padding: 6px 16px;
+  font-size: 0.875rem;
+}
+.rest {
+  display: none;
+}
+.more:checked ~ .rest,
+.all:checked ~ .versions-list .rest {
+  display: block;
+}
+.more:checked,
+.more:checked ~ .pager,
+.all:checked,
+.all:checked ~ .versions-top,
+.all:checked ~ .versions-list .more,
+.all:checked ~ .versions-list .pager {
+  display: none;
+}
+.more:focus-visible ~ .pager label:first-child,
+.all:focus-visible ~ .versions-top label {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}
+/* A link to one version shows it, however old it is. */
+.rest:has(:target) {
+  display: block;
+}
+@media print {
+  .rest {
+    display: block;
+  }
+  .pager,
+  .versions-top {
+    display: none;
+  }
 }
