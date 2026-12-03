@@ -23,6 +23,9 @@ its visual suite on the fixture library; use the file, never a mock-up:
 | `984c85bacf0f7d578823db923bcac8cf` | `app/src/design/fonts/InterVariable.woff2` |
 | `528b57732a209c68c2afcb6d13d5c89b` | `design/lyrics-playing.png` (in this folder): Playing on the PC in a narrow window, lyrics under the artwork, already cropped to the app's own frame; captured by the owner on his own library, not in the suite yet |
 
+The site does not use `design/lyrics-playing.png` (it shows a real song) but `design/lyrics-placeholder.png`:
+the same screen of the app with a made-up song, taken by `scripts/lyrics-picture.spec.mjs`.
+
 Also available in the same folder, not yet used on a page: `1920x1080-equalizer.png`, `390x844-equalizer.png`,
 `1280x800-settings.png`, `1280x800-cover-sheet.png`, `390x844-tracks.png`, `1280x800-onboarding.png`.
 

@@ -1,0 +1,158 @@
+{
+  "about": "The pictures on the site. Written by scripts/sync-shots.mjs.",
+  "commit": "294588552b5faac909343f417349b86c2c2f145d",
+  "shots": {
+    "playing-pc": {
+      "png": "/shots/playing-pc.png",
+      "width": 1920,
+      "height": 1080,
+      "webp": [
+        {
+          "src": "/shots/playing-pc-1920.webp",
+          "width": 1920
+        },
+        {
+          "src": "/shots/playing-pc-1360.webp",
+          "width": 1360
+        },
+        {
+          "src": "/shots/playing-pc-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/shots/playing-pc-680.webp",
+          "width": 680
+        },
+        {
+          "src": "/shots/playing-pc-390.webp",
+          "width": 390
+        }
+      ],
+      "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png"
+    },
+    "playing-phone": {
+      "png": "/shots/playing-phone.png",
+      "width": 390,
+      "height": 844,
+      "webp": [
+        {
+          "src": "/shots/playing-phone-390.webp",
+          "width": 390
+        },
+        {
+          "src": "/shots/playing-phone-240.webp",
+          "width": 240
+        }
+      ],
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png"
+    },
+    "tracks-pc": {
+      "png": "/shots/tracks-pc.png",
+      "width": 1280,
+      "height": 800,
+      "webp": [
+        {
+          "src": "/shots/tracks-pc-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/shots/tracks-pc-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/shots/tracks-pc-680.webp",
+          "width": 680
+        },
+        {
+          "src": "/shots/tracks-pc-390.webp",
+          "width": 390
+        }
+      ],
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-tracks.png"
+    },
+    "playlists-pc": {
+      "png": "/shots/playlists-pc.png",
+      "width": 1280,
+      "height": 800,
+      "webp": [
+        {
+          "src": "/shots/playlists-pc-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/shots/playlists-pc-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/shots/playlists-pc-680.webp",
+          "width": 680
+        },
+        {
+          "src": "/shots/playlists-pc-390.webp",
+          "width": 390
+        }
+      ],
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-playlists.png"
+    },
+    "playlists-phone": {
+      "png": "/shots/playlists-phone.png",
+      "width": 390,
+      "height": 844,
+      "webp": [
+        {
+          "src": "/shots/playlists-phone-390.webp",
+          "width": 390
+        },
+        {
+          "src": "/shots/playlists-phone-240.webp",
+          "width": 240
+        }
+      ],
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png"
+    },
+    "equalizer-pc": {
+      "png": "/shots/equalizer-pc.png",
+      "width": 1280,
+      "height": 800,
+      "webp": [
+        {
+          "src": "/shots/equalizer-pc-1280.webp",
+          "width": 1280
+        },
+        {
+          "src": "/shots/equalizer-pc-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/shots/equalizer-pc-680.webp",
+          "width": 680
+        },
+        {
+          "src": "/shots/equalizer-pc-390.webp",
+          "width": 390
+        }
+      ],
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-equalizer.png"
+    },
+    "lyrics-pc": {
+      "png": "/shots/lyrics-pc.png",
+      "width": 843,
+      "height": 1125,
+      "webp": [
+        {
+          "src": "/shots/lyrics-pc-843.webp",
+          "width": 843
+        },
+        {
+          "src": "/shots/lyrics-pc-680.webp",
+          "width": 680
+        },
+        {
+          "src": "/shots/lyrics-pc-440.webp",
+          "width": 440
+        }
+      ],
+      "from": "this repository: design/lyrics-placeholder.png"
+    }
+  }
+}

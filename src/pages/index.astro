@@ -1,13 +1,253 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hood from "../components/Hood.astro";
+import Icon, { type IconName } from "../components/Icon.astro";
+import Shot from "../components/Shot.astro";
+
+const cards: { icon: IconName; title: string; badge?: string; text: string }[] = [
+  {
+    icon: "folders",
+    title: "Your files are the library",
+    text: "Folders are storage. Artists come from tags. The app's database is only a cache that can be rebuilt from your files.",
+  },
+  {
+    icon: "playlists",
+    title: "Playlists are plain text, with covers of your own",
+    text: "A .m3u8 you can open in any text editor; a song can be in many at once. Give a playlist a picture from your device, the phone's camera or any song's cover.",
+  },
+  {
+    icon: "undo",
+    title: "Every edit you make can be undone",
+    text: "Tags, moves, deletes, playlist changes, a whole clean-up or enrich run: the app writes down every change, and Undo last change takes it back.",
+  },
+  {
+    icon: "link",
+    title: "Add music from a link",
+    text: "Paste or share a link (YouTube, for example), pick a folder and playlists, get a tagged file, with the song's own title and artist when the app is certain. One link at a time, started by you. When a video site refuses for a while, the link can wait and try again by itself.",
+  },
+  {
+    icon: "lyrics",
+    title: "Lyrics that follow the song",
+    text: "A lyrics file beside the song, or the lyrics in its tags, shown on the Playing screen. Timed lines follow along; tap one to jump there. Nothing is looked up unless you switch lookups on.",
+  },
+  {
+    icon: "sparkle",
+    title: "Enrich and clean up, on your say-so",
+    text: "Enrich songs finds the year, album, genre and lyrics a song lacks, from MusicBrainz and LRCLIB, only once you switch lookups on. Clean up strips what downloads leave inside files. Both show first and ask before changing anything. A separate switch, off at first, lets new downloads be enriched by themselves, with Undo.",
+  },
+  {
+    icon: "equalizer",
+    title: "An equaliser",
+    text: "Ten bands, presets such as Rock, Small speakers and Night, and presets of your own. On the PC and the phone. Switch it off and the music sounds exactly as recorded.",
+  },
+  {
+    icon: "headphones",
+    title: "Lock screen, headphones, car",
+    badge: "Android Auto planned",
+    text: "On the phone the lock screen and the notification shade show the song with its controls, and the buttons on headphones and a car's Bluetooth work. Android Auto and the Apple side (Mac, iPhone) are planned.",
+  },
+  {
+    icon: "cloud",
+    title: "Your own Proton Drive, no server of ours",
+    text: "Today the phone can only check what differs between it and your drive. Copying is being rebuilt; until then the phone copies nothing.",
+  },
+];
+
+const not = [
+  { what: "A streaming service.", text: "It plays files you already have, in a folder you choose." },
+  { what: "A DRM bypass toolkit.", text: "Protected formats stay protected. Accounts and paywalls stay where they are." },
+  { what: "A tracker.", text: "No accounts, no analytics, no crash reports, no update pings." },
+];
+
+const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 486px";
 ---
 
-<Base title="Soundhood" description="A local-first music player for PC and Android.">
+<Base
+  title="Soundhood: a local-first music player"
+  description="A local-first music player for PC and Android. Your files are the library. No account, no cloud of ours, no tracking. Free, and staying free."
+>
   <div class="hero">
     <Hood />
     <section class="wrap hero-text">
       <h1 class="display w-860">Your music. Your folders. Nothing in between.</h1>
+      <p class="lead">
+        A local-first music player for PC and Android. No account, no cloud of ours, no tracking. Free, and staying free.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/download/">Download free</a>
+        <a class="btn btn-secondary" href="/how-it-works/">See how it works</a>
+      </div>
+      <p class="small">Windows, Android, Linux. Source on GitHub.</p>
+    </section>
+
+    <section class="wrap hero-proof" aria-label="Soundhood on the PC and the phone">
+      <div class="proof">
+        <Shot
+          name="playing-pc"
+          frame="win"
+          first
+          sizes="(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) calc(100vw - 202px), 918px"
+          alt="Soundhood on the PC: the Playing screen with a large cover, the song's title and artist, and the player bar"
+        />
+        <Shot name="playing-phone" frame="phone" first sizes="236px" alt="Soundhood on the phone: the full player with the same song" />
+      </div>
+      <p class="small center">The same app on the PC and the phone, built from one codebase.</p>
     </section>
   </div>
+
+  <section class="section">
+    <div class="wrap col-40">
+      <div class="col-12 measure-wide">
+        <p class="overline">What it does</p>
+        <h2 class="h2">A player that treats your files as the truth.</h2>
+      </div>
+      <div class="grid3">
+        {
+          cards.map((c) => (
+            <div class="card">
+              <Icon name={c.icon} />
+              {c.badge ? (
+                <div class="row-10">
+                  <h3 class="h3">{c.title}</h3>
+                  <span class="badge badge-sm">{c.badge}</span>
+                </div>
+              ) : (
+                <h3 class="h3">{c.title}</h3>
+              )}
+              <p class="muted">{c.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="card card-wide">
+        <Icon name="shield" />
+        <div class="col-6">
+          <h3 class="h3">Nothing phones home</h3>
+          <p class="muted">
+            Soundhood sends no analytics, no crash reports, no update pings. The interface loads nothing from the internet. Soundhood
+            uses the network for a download you started, a lookup you switched on, a button you pressed, and nothing else.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap col-96">
+      <div class="split">
+        <div class="split-head">
+          <p class="overline">The library</p>
+          <h2 class="h2">Tags decide who the artist is. Folders only decide where the file sits.</h2>
+        </div>
+        <Shot
+          class="split-media"
+          name="tracks-pc"
+          frame="win"
+          sizes={WIN}
+          alt="An open playlist on the PC: a list of songs with artist, folder and duration"
+        />
+        <div class="split-body">
+          <p class="muted">
+            Point Soundhood at a folder and it reads what is already there. Rename or move a file in your file manager and the library
+            shows it at the next start or Rescan, because the file is the library. Move it in Soundhood and its playlists follow.
+          </p>
+        </div>
+      </div>
+      <div class="split split-rev">
+        <div class="split-head">
+          <p class="overline">Playlists</p>
+          <h2 class="h2">A playlist is a small text file. It will outlive this app.</h2>
+        </div>
+        <Shot
+          class="split-media"
+          name="playlists-pc"
+          frame="win"
+          sizes={WIN}
+          alt="The Playlists screen on the PC: five playlists, four of them with covers"
+        />
+        <div class="split-body">
+          <p class="muted">
+            Every playlist is a .m3u8 next to your music. Copy it, read it, open it in any text editor. Soundhood never keeps your
+            playlists where you cannot reach them. The cover is yours to choose, and the original picture is never changed.
+          </p>
+        </div>
+      </div>
+      <div class="split">
+        <div class="split-head">
+          <p class="overline">Sound</p>
+          <h2 class="h2">The sound the way you like it, or exactly as recorded.</h2>
+        </div>
+        <Shot
+          class="split-media"
+          name="equalizer-pc"
+          frame="win"
+          sizes={WIN}
+          alt="The equaliser sheet on the PC: ten sliders, a preset menu, Reset and Save as"
+        />
+        <div class="split-body">
+          <p class="muted">
+            A ten-band equaliser with presets and room for your own, on the PC and the phone, each with its own setting. Raise the bass
+            and the app turns the whole sound down a little, so that loud parts do not crackle; with strong settings a very loud song
+            still may. Turn it off and nothing is touched.
+          </p>
+        </div>
+      </div>
+      <div class="split split-rev">
+        <div class="split-head">
+          <p class="overline">Lyrics</p>
+          <h2 class="h2">The words, in time with the song, from a file you own.</h2>
+        </div>
+        <Shot
+          class="split-media split-narrow"
+          name="lyrics-pc"
+          frame="win"
+          sizes="(max-width: 480px) calc(100vw - 42px), 438px"
+          alt="Playing on the PC: the artwork and the song above, the lyrics below with the current line bright"
+        />
+        <div class="split-body">
+          <p class="muted">
+            Soundhood reads a lyrics file beside the song, or the lyrics in its tags, and shows them beside the artwork, under it when
+            the window is higher than wide, or in its place on the phone and in small windows. Timed lines follow along and a click on
+            one jumps there; scroll them yourself and the following pauses for a moment. Lyrics marked as made by a speech recogniser
+            carry a Generated badge.
+          </p>
+          <p class="muted">
+            Nothing is looked up unless you switch lookups on; then Enrich songs can fetch missing lyrics from LRCLIB and save them as a
+            small file next to the song, never inside it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap col-28 narrow">
+      <h2 class="overline">What it is not</h2>
+      <div>
+        {
+          not.map((n) => (
+            <div class="notrow">
+              <Icon name="close" small />
+              <div>
+                <p class="strong">{n.what}</p>
+                <p class="muted">{n.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tall">
+    <div class="wrap">
+      <h2 class="h2">Free, and staying free.</h2>
+      <p class="lead">If Soundhood earns a place on your devices, you can support the work.</p>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="/support/">Sponsor on GitHub</a>
+        <a class="btn btn-secondary" href="/support/">Tip on Ko-fi</a>
+      </div>
+      <a class="small" href="/supporters/">The list of supporters</a>
+    </div>
+  </section>
 </Base>

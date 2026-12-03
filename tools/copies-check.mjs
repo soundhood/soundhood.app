@@ -18,13 +18,25 @@ for (const row of copies.files) {
     problems.push(`${row.file}: missing`);
     continue;
   }
-  if (sha256(readFileSync(abs)) !== row.sha256) problems.push(`${row.file}: changed since it was copied`);
+  const bytes = readFileSync(abs);
+  if (sha256(bytes) !== row.sha256) problems.push(`${row.file}: changed since it was copied`);
+  // The copy and its original are tied together: a file taken as it is has the original's fingerprint,
+  // a text copy has it once the note on its first line is gone. Made files (.webp, the cut font) are not.
+  if (/\.(?:css|svg|ts)$/.test(row.file)) {
+    if (sha256(Buffer.from(bytes.toString("utf8").replace(/^[^\n]*\n/, ""))) !== row.sourceSha256) problems.push(`${row.file}: more than the note on its first line differs from the original`);
+  } else if (!/\.webp$|InterLatin\.woff2$/.test(row.file) && row.sha256 !== row.sourceSha256) problems.push(`${row.file}: not the same as its original`);
   if (row.from.startsWith("this repository: ")) {
     const own = path.join(SITE_ROOT, row.from.slice("this repository: ".length));
-    if (existsSync(own) && sha256(readFileSync(own)) !== row.sourceSha256) problems.push(`${row.file}: its original changed`);
+    if (!existsSync(own)) problems.push(`${row.file}: its original ${row.from.slice("this repository: ".length)} is missing`);
+    else if (sha256(readFileSync(own)) !== row.sourceSha256) problems.push(`${row.file}: its original changed`);
   } else if (here && sha256(appFile(row.from)) !== row.sourceSha256) {
     problems.push(`${row.file}: differs from ${row.from} at ${APP_COMMIT.slice(0, 7)}`);
   }
+}
+
+// The files the design system cannot do without.
+for (const file of ["src/design/tokens.css", "src/design/icons.ts", "src/design/fonts/InterVariable.woff2", "src/design/fonts/InterLatin.woff2", "public/favicon.svg"]) {
+  if (!copies.files.some((r) => r.file === file)) problems.push(`${file}: no longer in the list`);
 }
 
 // Every picture, font and drawing that can reach a page must be a listed copy.

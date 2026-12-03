@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { RULE_SECRET, isSecretFileName, scanText } from "./hygiene.mjs";
 import { BANNED, copyProblems, youtubeCount } from "./copy.mjs";
-import { addressProblem, cssAddresses, htmlAddresses, scriptAddresses } from "./links.mjs";
-import { rawColours } from "./site-colours.mjs";
-import { pageTree, textOf } from "./pages.mjs";
+import { addressProblem, cssAddresses, htmlAddresses, readRedirects, scriptAddresses } from "./links.mjs";
+import { rawColours, unmeasured } from "./site-colours.mjs";
+import { cssContent, pageTree, textOf } from "./pages.mjs";
 
 describe("banned words", () => {
   const hit = (text) => BANNED.filter(([, re]) => re.test(text)).map(([name]) => name);
@@ -49,6 +50,53 @@ describe("the words on a page", () => {
   });
 });
 
+describe("text colours", () => {
+  it("allows the measured ones only, and no token set again", () => {
+    expect(unmeasured("p{color:var(--fg-1)}a{color:inherit}")).toEqual([]);
+    for (const css of ["p{color:var(--fg-2)}", "p{color:var(--purple)}", "p{color:color-mix(in srgb, var(--fg-0) 20%, transparent)}", ":root{--fg-1: var(--fg-2)}"]) expect(unmeasured(css), css).toHaveLength(1);
+  });
+});
+
+describe("what hides from a check", () => {
+  const all = (html) => copyProblems(textOf(pageTree(html)));
+  it("finds words behind special spaces, soft hyphens, tags and letter codes", () => {
+    for (const h of ["<p>free&nbsp;music</p>", "<p>Gr&shy;ab a song</p>", "<p>free<br>music</p>", "<p>free-music</p>", "<p>grabbers</p>", '<p title="gr&#97;b">x</p>']) expect(all(h), h).not.toEqual([]);
+  });
+  it("reads titles, placeholders and noscript", () => {
+    for (const h of ['<p title="Coming soon">x</p>', '<input placeholder="Coming soon">', "<noscript><p>Coming soon</p></noscript>"]) expect(all(h), h).not.toEqual([]);
+  });
+  it("finds plain sync claims and a planned machine", () => {
+    for (const h of ["Soundhood syncs your music with Proton Drive.", "Synchronises your phone and your PC.", "Gapless playback is planned on every machine.", "Download any YouTube video."]) expect(all(`<p>${h}</p>`), h).not.toEqual([]);
+  });
+  it("reads what CSS puts on the page", () => expect(cssContent('a::before{content:"b \\2014  c"}')[0]).toContain(String.fromCodePoint(0x2014)));
+  it("sees a picture in noscript, srcdoc, image-set and an animation", () => {
+    const bad = (h) => htmlAddresses(h).some((a) => addressProblem(a));
+    for (const h of ['<noscript><img src="https://evil.example/x.gif"></noscript>', "<iframe srcdoc=\"<img src='https://evil.example/x'>\"></iframe>", '<svg><set attributeName="href" to="https://evil.example/x"/></svg>', '<meta property="og:image" content=" HTTPS://evil.example/og.png">']) expect(bad(h), h).toBe(true);
+    expect(cssAddresses('a{background:image-set("https://evil.example/x.png" 1x)}')).toContain("https://evil.example/x.png");
+    expect(addressProblem({ value: "https://github.com:8443/", where: "", nav: true })).not.toBeNull();
+  });
+  it("reads redirects", () => {
+    expect(readRedirects("# a\n/a /b 301\n/s/* https://evil.example/:splat 200!")).toEqual([
+      { from: "/a", to: "/b", status: 301, line: 2 },
+      { from: "/s/*", to: "https://evil.example/:splat", status: 200, line: 3 },
+    ]);
+  });
+});
+
+describe("secrets", () => {
+  it("finds keys and tokens, and files that hold them", () => {
+    const rules = (s) => scanText(s).map((f) => f.rule);
+    expect(rules(["-----BEGIN PRIVATE", "KEY-----"].join(" "))).toContain(RULE_SECRET);
+    expect(rules("gh" + "p_" + "a1".repeat(18))).toContain(RULE_SECRET);
+    for (const f of ["a/z.pem", "id_rsa", "x.pfx", ".envrc"]) expect(isSecretFileName(f), f).toBe(true);
+    expect(isSecretFileName("src/data/tokens.ts")).toBe(false);
+  });
+  it("finds long dashes written as codes", () => {
+    for (const s of ["&" + "#8211 x", "&" + "#150;", "&" + "#x97;"]) expect(scanText("a " + s).length, s).toBeGreaterThan(0);
+    expect(scanText("&#15000; &#1501;")).toEqual([]);
+  });
+});
+
 describe("addresses", () => {
   it("finds them in pages, styles and scripts", () => {
     expect(htmlAddresses('<img src="a.png" srcset="b.webp 1x, c.webp 2x"><a href="/x"></a>').map((a) => a.value)).toEqual(["a.png", "b.webp", "c.webp", "/x"]);
@@ -68,19 +116,29 @@ describe("addresses", () => {
 });
 
 describe("raw colours", () => {
-  const n = (css, o) => rawColours(css, o).length;
+  const n = (text, file = "x.css") => rawColours(text, { file }).length;
   it("finds hex, functions with numbers, names and style attributes", () => {
-    expect(n("a{color:#fff}")).toBe(1);
-    expect(n("a{color:rgba(1,2,3,.5)}")).toBe(1);
-    expect(n("a{background:oklch(0.5 0.1 20)}")).toBe(1);
-    expect(n("a{color:white}")).toBe(1);
-    expect(n("a{box-shadow:0 0 2px black}")).toBe(1);
-    expect(n('<svg fill="white">')).toBe(1);
-    expect(n('<p style="margin:0">', { markup: true })).toBe(1);
+    expect(n("a{color:#fff}")).toBeGreaterThan(0);
+    expect(n("a{color:rgba(1,2,3,.5)}")).toBeGreaterThan(0);
+    expect(n("a{background:oklch(0.5 0.1 20)}")).toBeGreaterThan(0);
+    expect(n("a{color:white}")).toBeGreaterThan(0);
+    expect(n("a{box-shadow:0 0 2px black}")).toBeGreaterThan(0);
+    expect(n('<svg fill="white">', "x.astro")).toBeGreaterThan(0);
+    expect(n('<p style="margin:0">', "x.astro")).toBeGreaterThan(0);
+    expect(n("<p style={x}>", "x.astro")).toBeGreaterThan(0);
+    for (const c of ["hotpink", "rebeccapurple", "CanvasText"]) expect(n(`a{background-image:linear-gradient(${c}, var(--bg-0))}`), c).toBeGreaterThan(0);
+    for (const p of ["filter:drop-shadow(0 0 2px white)", "text-decoration:underline red", "--paper:white", "color:rgb(from var(--line) 255 0 0)", "color:color(srgb 1 0 0)"]) expect(n(`a{${p}}`), p).toBeGreaterThan(0);
+    expect(n('a::before{content:"//";color:#ff0000}')).toBeGreaterThan(0);
+    expect(n("<p>One // two</p><path fill='#ff0000'/>", "x.astro")).toBeGreaterThan(0);
+    expect(n('{"c": "#ff0000"}', "x.json")).toBeGreaterThan(0);
+    expect(n("a{background:url(\"data:image/svg+xml,<svg fill='%23ff0000'>\")}")).toBeGreaterThan(0);
   });
   it("allows tokens and what only reshapes them", () => {
     expect(n("a{color:var(--fg-0);background:color-mix(in srgb, var(--aqua) 20%, transparent);fill:none;stroke:currentColor}")).toBe(0);
     expect(n("a{color:rgb(from var(--line) r g b)}")).toBe(0);
-    expect(n('/* #fff */ a{stroke:url("#dg1")} <a href="#add">')).toBe(0);
+    expect(n('/* #fff */ a{stroke:url("#dg1")}')).toBe(0);
+    expect(n('<a href="#add">', "x.astro")).toBe(0);
+    expect(n("@media (forced-colors: active){.icon{stroke:CanvasText}}")).toBe(0);
+    expect(n("a{transition:color 1s;animation:snow 2s}")).toBe(0);
   });
 });

@@ -16,6 +16,223 @@
       "sha256": "4f13269d478e2a905bddea78587a2969b623a235e950ad8a77410b170d1b3c5e"
     },
     {
+      "group": "shots",
+      "file": "public/shots/equalizer-pc-1280.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-equalizer.png",
+      "sourceSha256": "7b726f96a0b03ab0f4b0a2fbb70ef5d800f218d55d590d27bab6ab1e1a0cfb54",
+      "sha256": "1647c321860285ebc5dd50c8db127f0908c81b2a23871223bd512a14efba132f"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-pc-390.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-equalizer.png",
+      "sourceSha256": "7b726f96a0b03ab0f4b0a2fbb70ef5d800f218d55d590d27bab6ab1e1a0cfb54",
+      "sha256": "933a66f85cbf0d53a5ec42120c9c40de0f992636e1c1e1c91506baeb48ea8a2b"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-pc-680.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-equalizer.png",
+      "sourceSha256": "7b726f96a0b03ab0f4b0a2fbb70ef5d800f218d55d590d27bab6ab1e1a0cfb54",
+      "sha256": "14e0f77708eff3c183b6b7e54588d1c1aa92dc69260e6839bedb594b7e0c6d08"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-pc-960.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-equalizer.png",
+      "sourceSha256": "7b726f96a0b03ab0f4b0a2fbb70ef5d800f218d55d590d27bab6ab1e1a0cfb54",
+      "sha256": "eb2b2199334040ca857b1daba50eb2528e96268c6101fb068c214e262f3d1ec5"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-pc.png",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-equalizer.png",
+      "sourceSha256": "7b726f96a0b03ab0f4b0a2fbb70ef5d800f218d55d590d27bab6ab1e1a0cfb54",
+      "sha256": "7b726f96a0b03ab0f4b0a2fbb70ef5d800f218d55d590d27bab6ab1e1a0cfb54"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-pc-440.webp",
+      "from": "this repository: design/lyrics-placeholder.png",
+      "sourceSha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58",
+      "sha256": "816ae37ae58dc0a31b8f370f9d3d9d3c78d07cc97f2f337d1feab2279c675bc6"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-pc-680.webp",
+      "from": "this repository: design/lyrics-placeholder.png",
+      "sourceSha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58",
+      "sha256": "94cad67f73499e93d98f39992a4abeb47279e82d31d2c3e95398f47e89bb6584"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-pc-843.webp",
+      "from": "this repository: design/lyrics-placeholder.png",
+      "sourceSha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58",
+      "sha256": "0a60fe701f1b34401db758d9e152840de6241331258be6e8040dd0e0f21d3084"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-pc.png",
+      "from": "this repository: design/lyrics-placeholder.png",
+      "sourceSha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58",
+      "sha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-pc-1360.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png",
+      "sourceSha256": "01a611ae8c4fc1e698b0c87ad2c1564fd1f4cbd4ef67876c167aa3993e6f1c56",
+      "sha256": "9694f63b481cbfeb4eec2930e30a3e2ac806f662b75ab985fa74092eb848ca3c"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-pc-1920.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png",
+      "sourceSha256": "01a611ae8c4fc1e698b0c87ad2c1564fd1f4cbd4ef67876c167aa3993e6f1c56",
+      "sha256": "620c7c897989236e7bc784ada9ccded5c3b9c9fa4306161e85b71e7dea7b9b74"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-pc-390.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png",
+      "sourceSha256": "01a611ae8c4fc1e698b0c87ad2c1564fd1f4cbd4ef67876c167aa3993e6f1c56",
+      "sha256": "4876622b305ecc9880289f5cbb40435fe19f46f0689512dde1ba91c5c89e1919"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-pc-680.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png",
+      "sourceSha256": "01a611ae8c4fc1e698b0c87ad2c1564fd1f4cbd4ef67876c167aa3993e6f1c56",
+      "sha256": "14c569059322f360e11752aa7ae7a6389d33d07eb4fb9b077536a9ac1d23a459"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-pc-960.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png",
+      "sourceSha256": "01a611ae8c4fc1e698b0c87ad2c1564fd1f4cbd4ef67876c167aa3993e6f1c56",
+      "sha256": "c008be59668022346e2a19d1649fa3fe0ee3ef8ff354a3512c63b6d9bdc8e834"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-pc.png",
+      "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png",
+      "sourceSha256": "01a611ae8c4fc1e698b0c87ad2c1564fd1f4cbd4ef67876c167aa3993e6f1c56",
+      "sha256": "01a611ae8c4fc1e698b0c87ad2c1564fd1f4cbd4ef67876c167aa3993e6f1c56"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-phone-240.webp",
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png",
+      "sourceSha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef",
+      "sha256": "c4abfba878c8c7c74c93d77a836d208420fc4e0649c844f7732a4dd15238a5ae"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-phone-390.webp",
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png",
+      "sourceSha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef",
+      "sha256": "4999578f48e9526b7e1a929e2d329a8b9f9a80268943c2ecd203636a8f9ba84d"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-phone.png",
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png",
+      "sourceSha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef",
+      "sha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-pc-1280.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-playlists.png",
+      "sourceSha256": "2a5af53b1dcc833d49071a7197939f56c9572e60cbd47d51a0684f06218d4751",
+      "sha256": "f0cb8e2f5bb7402314ce20c3b07def9eeafecb626d434613d186b6b5274557c1"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-pc-390.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-playlists.png",
+      "sourceSha256": "2a5af53b1dcc833d49071a7197939f56c9572e60cbd47d51a0684f06218d4751",
+      "sha256": "09669ae3291a38bf82d4e6d1967fd98d08ee087cc02f024e70857af968a27eb6"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-pc-680.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-playlists.png",
+      "sourceSha256": "2a5af53b1dcc833d49071a7197939f56c9572e60cbd47d51a0684f06218d4751",
+      "sha256": "23c10d3d0a410253488036aade8220f8147a7849739ac5d2ce1d3369b91d65d1"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-pc-960.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-playlists.png",
+      "sourceSha256": "2a5af53b1dcc833d49071a7197939f56c9572e60cbd47d51a0684f06218d4751",
+      "sha256": "a7921ce928815b3c86e18abb2ebab5ace6c87f8ee1a4990bcd14a8200527b210"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-pc.png",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-playlists.png",
+      "sourceSha256": "2a5af53b1dcc833d49071a7197939f56c9572e60cbd47d51a0684f06218d4751",
+      "sha256": "2a5af53b1dcc833d49071a7197939f56c9572e60cbd47d51a0684f06218d4751"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-phone-240.webp",
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png",
+      "sourceSha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca",
+      "sha256": "e1ac41ce0b457d02e2cc7b5b3468aeefaad841d8a0c64647ba6d52293d17526e"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-phone-390.webp",
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png",
+      "sourceSha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca",
+      "sha256": "13159b62a61ac7eb6865a6c9693e9ad13c9392f63ce2accccec24a000eb18011"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-phone.png",
+      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png",
+      "sourceSha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca",
+      "sha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-pc-1280.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-tracks.png",
+      "sourceSha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7",
+      "sha256": "c2c250de35a234ae19e6de24fd3b223da86a3a60f951911c6782d07ba75c3da4"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-pc-390.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-tracks.png",
+      "sourceSha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7",
+      "sha256": "af831d99f69f4eb1ab10b1354b9c9fb5293e1b2a89b1559c1a985f5801b15ece"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-pc-680.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-tracks.png",
+      "sourceSha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7",
+      "sha256": "f048d919b17212f3934a9e5337dfb1019bcff9373e4485d62243ff37cddd4992"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-pc-960.webp",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-tracks.png",
+      "sourceSha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7",
+      "sha256": "22db42f8d940dbe5b436acfaff7709d0ac47c814631ddb6c21d5a3651b7dd0ac"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-pc.png",
+      "from": "tools/screenshot/__screenshots__/win32/1280x800-tracks.png",
+      "sourceSha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7",
+      "sha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7"
+    },
+    {
       "group": "tokens",
       "file": "src/design/brand/app-icon-background.svg",
       "from": "app/src/design/brand/app-icon-background.svg",

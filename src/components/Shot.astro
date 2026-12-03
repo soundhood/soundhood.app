@@ -1,0 +1,42 @@
+---
+// A real screenshot in a plain frame. The browser picks a WebP of the right size; the PNG original is
+// the fallback. Pictures and their sources: src/data/shots.json, made by scripts/sync-shots.mjs.
+import data from "../data/shots.json";
+interface Props {
+  name: keyof typeof data.shots;
+  alt: string;
+  frame: "win" | "phone";
+  /** How wide the picture is shown, for the browser's choice. */
+  sizes: string;
+  /** True for a picture on the first screen: fetched at once. */
+  first?: boolean;
+  class?: string;
+}
+const { name, alt, frame, sizes, first = false, class: extra } = Astro.props;
+const shot = data.shots[name];
+const srcset = shot.webp.map((w) => `${w.src} ${w.width}w`).join(", ");
+---
+
+<div class:list={[extra, `frame-${frame}`]}>
+  {
+    frame === "win" && (
+      <div class="bar" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+    )
+  }
+  <picture>
+    <source type="image/webp" srcset={srcset} sizes={sizes} />
+    <img
+      src={shot.png}
+      alt={alt}
+      width={shot.width}
+      height={shot.height}
+      loading={first ? "eager" : "lazy"}
+      fetchpriority={first ? "high" : undefined}
+      decoding="async"
+    />
+  </picture>
+</div>

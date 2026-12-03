@@ -1,0 +1,255 @@
+---
+import Base from "../layouts/Base.astro";
+import Hood from "../components/Hood.astro";
+import Icon from "../components/Icon.astro";
+import { downloads, latestRelease, longDate, readChecksums } from "../data/release";
+import { RELEASES, REPO } from "../data/site";
+
+const release = await latestRelease();
+const files = downloads(release);
+
+// When the release workflow publishes a list of checksums, its values are shown.
+const list = release?.assets.find((a) => /sha-?256|checksums/i.test(a.name));
+if (list) {
+  try {
+    const res = await fetch(list.url, { signal: AbortSignal.timeout(15000) });
+    const sums = res.ok ? readChecksums(await res.text()) : new Map<string, string>();
+    for (const f of Object.values(files)) if (f) f.sha256 = sums.get(f.name) ?? f.sha256;
+  } catch (e) {
+    console.warn(`download: the checksum list could not be read (${(e as Error).message})`);
+  }
+}
+
+// A release is there, but with no file this page knows: say so, and point at it.
+const strange = release !== null && Object.keys(files).length === 0;
+const platforms = [files.windows, files.android, files.appimage ?? files.deb].filter(Boolean).length;
+const names = [files.windows && "Windows", files.android && "Android", (files.appimage || files.deb) && "Linux"].filter(Boolean);
+const heading = platforms === 3 ? "Free, and three ways to get it." : `Free, for ${names.join(" and ")}.`;
+const steps = [
+  {
+    title: "Install it",
+    text: "Run the installer, open the APK, or mark the AppImage executable. There is nothing to sign up for.",
+  },
+  {
+    title: "Point it at your music",
+    text: "Choose the folder your music already lives in. Soundhood reads the tags, and any playlists in its _Playlists folder.",
+  },
+  {
+    title: "Press play",
+    text: "Double click or double tap a song. Adding music from a link and looking up missing details online are off; switch them on at the first launch or later in Settings.",
+  },
+];
+const faq = [
+  {
+    q: "Is it really free?",
+    a: "Yes, every part of it, on every platform, for everyone. There is no paid version and there will not be one. If it earns a place on your devices, you can support the work on the Support page.",
+  },
+  {
+    q: "Where are my files?",
+    a: "Where you put them. Soundhood reads the folder you choose. Inside it the app keeps two folders of its own: _Playlists, with your playlists as .m3u8 text files, and _Soundhood, with its list of changes, what Undo needs and, on the phone, the songs you deleted. Outside it the app keeps its own data, such as settings, caches, logs and an index it can rebuild. On the PC, deleted songs go to the Recycle Bin.",
+  },
+  {
+    q: "Does it need an account?",
+    a: "No. There is no account with us and no server of ours. The only sign-in in the app is your own Proton Drive, on the phone, if you choose to check it, and that stays between you and Proton.",
+  },
+  {
+    q: "Why does Windows warn me?",
+    a: "Because the installer is not signed with a paid code-signing certificate. Windows shows that warning for a program it does not know; it does not mean it found something. Click More info, then Run anyway. To check the file first, compare its SHA-256 with the one on the release page; Get-FileHash in PowerShell shows it.",
+  },
+  {
+    q: "Does it work offline?",
+    a: "Yes, for the music on your device. Soundhood uses the network only for what you start or switch on, such as a download, the Proton Drive check, or online lookups, which are off until you switch them on.",
+  },
+  {
+    q: "Where is the source?",
+    a: "On GitHub, in the open, with the release workflow that builds the Windows and Linux files. The phone build is signed on the maintainer's machine and uploaded to the same release.",
+  },
+];
+---
+
+<Base
+  title="Download Soundhood"
+  description="Soundhood for Windows, Android and Linux, with honest install notes. Free, no account."
+  current="download"
+>
+  <div class="hero hero-short">
+    <Hood fields="aqua" />
+    <section class="wrap hero-text">
+      <p class="overline">Download</p>
+      {
+        release && platforms > 0 ? (
+          <>
+            <h1 class="display w-920">{heading}</h1>
+            <p class="lead">
+              The same app on every platform, built from one codebase. Every file below comes from the project's GitHub Releases page.
+            </p>
+            <div class="row-12 gap-8">
+              <span class="badge">Latest {release.version}</span>
+              <span class="small">{longDate(release.date)}</span>
+              <a class="small" href={RELEASES}>
+                All releases
+              </a>
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 class="display w-920">Free, for Windows, Android and Linux.</h1>
+            <p class="lead">
+              {strange
+                ? "The latest release holds no file this page knows. Everything in it is on the project's GitHub Releases page."
+                : "The Windows installer is built. It is listed here as soon as it is on the project's GitHub Releases page."}
+            </p>
+            <div class="row-12 gap-8">
+              <span class="badge">{strange ? `Latest ${release.version}` : "First release coming"}</span>
+              <a class="small" href={RELEASES}>
+                The Releases page
+              </a>
+            </div>
+          </>
+        )
+      }
+    </section>
+  </div>
+
+  <section class="wrap section-open" aria-label="Files">
+    {
+      release && platforms > 0 ? (
+        <div class:list={[platforms === 3 ? "grid3 grid3-flat" : "grid2"]}>
+          {files.windows && (
+            <div class="card-flat">
+              <Icon name="screen" />
+              <div class="col-4">
+                <h2 class="h3">Windows</h2>
+                <p class="small">Installer, 64-bit. Uses WebView2, which is built into Windows 11.</p>
+              </div>
+              <a class="btn btn-primary" href={files.windows.url}>Download for Windows</a>
+              <p class="mono">{files.windows.name}</p>
+              <div class="note note-warn">
+                <Icon name="warning" small />
+                <p>
+                  The installer is not code-signed, so Windows shows "Windows protected your PC". Click More info, then Run anyway. To
+                  check the file, run Get-FileHash on it in PowerShell and compare the SHA-256 with{" "}
+                  {files.windows.sha256 ? "this one" : "the one on the release page"}.
+                </p>
+              </div>
+              {files.windows.sha256 && <p class="mono">SHA-256 {files.windows.sha256}</p>}
+              <div class="note">
+                <Icon name="info" small />
+                <p>
+                  Adding music from a link also needs ffmpeg, installed where Windows can find it (on your PATH). The installer does not
+                  carry it.
+                </p>
+              </div>
+            </div>
+          )}
+          {files.android && (
+            <div class="card-flat">
+              <Icon name="phone" />
+              <div class="col-4">
+                <h2 class="h3">Android</h2>
+                <p class="small">APK, 64-bit.</p>
+              </div>
+              <a class:list={["btn", files.windows ? "btn-secondary" : "btn-primary"]} href={files.android.url}>Download for Android</a>
+              <p class="mono">{files.android.name}</p>
+              <div class="note">
+                <Icon name="info" small />
+                <p>
+                  Android asks you to allow installs from this source once. For automatic updates, add this project's GitHub page to
+                  Obtainium. Soundhood is not on Google Play and not yet on F-Droid.
+                </p>
+              </div>
+              {files.android.sha256 && <p class="mono">SHA-256 {files.android.sha256}</p>}
+            </div>
+          )}
+          {(files.appimage || files.deb) && (
+            <div class="card-flat">
+              <Icon name="terminal" />
+              <div class="col-4">
+                <h2 class="h3">Linux</h2>
+                <p class="small">
+                  {[files.appimage && "AppImage", files.deb && ".deb"].filter(Boolean).join(" and ")}, 64-bit, built on Ubuntu 24.04.
+                </p>
+              </div>
+              <div class="btn-stack">
+                {files.appimage && (
+                  <a class="btn btn-secondary" href={files.appimage.url}>AppImage</a>
+                )}
+                {files.deb && (
+                  <a class:list={["btn", files.appimage ? "btn-ghost" : "btn-secondary"]} href={files.deb.url}>.deb package</a>
+                )}
+              </div>
+              <p class="mono">{(files.appimage ?? files.deb)!.name}</p>
+              <div class="note">
+                <Icon name="info" small />
+                <p>
+                  {files.appimage && "The AppImage needs to be marked executable once. "}The release workflow builds the Linux files; the
+                  finished packages have not been tested. Adding music from a link also needs ffmpeg, installed where the system
+                  can find it (on your PATH).
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="card-flat narrow">
+          <Icon name="info" />
+          <div class="col-6">
+            <h2 class="h3">{strange ? "The files are on GitHub" : "Not published yet"}</h2>
+            {!strange && (
+              <p class="muted">
+                The Windows installer comes with the first release. An Android APK, and an AppImage and a .deb for Linux, are shown when
+                they are on the Releases page too. Until then, the source is on GitHub.
+              </p>
+            )}
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href={RELEASES}>Open the Releases page</a>
+            <a class="btn btn-ghost" href={REPO}>See the source</a>
+          </div>
+        </div>
+      )
+    }
+    <p class="small gap-above">Mac and iPhone: planned. Nothing appears here before it is on the Releases page.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap col-40">
+      <div class="col-12">
+        <p class="overline">Then what?</p>
+        <h2 class="h2">Three steps, no account.</h2>
+      </div>
+      <div class="grid3 grid3-flat">
+        {
+          steps.map((s, i) => (
+            <div class="step">
+              <div class="stepnum">{i + 1}</div>
+              <div class="col-6">
+                <h3 class="h3">{s.title}</h3>
+                <p class="muted">{s.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap col-32 narrow">
+      <h2 class="h2">Questions people ask first</h2>
+      <div class="faq">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>
+                <span>{f.q}</span>
+                <Icon name="plus" small />
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

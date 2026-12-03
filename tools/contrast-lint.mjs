@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Contrast lint. Ported from the app: every pair of text colour and surface the site puts together,
 // from the copied tokens, in the default values and under prefers-contrast: more. Text needs 4.5:1.
-// The pairs are the RULES table in lint/contrast.mjs.
+// The pairs are the RULES table in lint/contrast.mjs; that the stylesheets use no other text colour is
+// token-lint's part. Text made fainter with opacity is not measured.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { checkContrast, formatRatio } from "./lint/contrast.mjs";

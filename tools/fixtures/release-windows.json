@@ -1,0 +1,10 @@
+{
+  "tag_name": "v0.3.10",
+  "published_at": "2026-12-03T18:28:00Z",
+  "html_url": "https://github.com/soundhood/soundhood/releases/tag/v0.3.10",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    { "name": "Soundhood_0.3.10_x64-setup.exe", "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.3.10/Soundhood_0.3.10_x64-setup.exe", "state": "uploaded", "digest": "sha256:5176fafa6d361e48caa03d3952840de4924d1f8fe633eb8ab131460c1fcd340d" }
+  ]
+}

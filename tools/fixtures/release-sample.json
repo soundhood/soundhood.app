@@ -1,0 +1,13 @@
+{
+  "tag_name": "v0.0.0",
+  "published_at": "2026-01-01T12:00:00Z",
+  "html_url": "https://github.com/soundhood/soundhood/releases/tag/v0.0.0",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    { "name": "Soundhood_0.0.0_x64-setup.exe", "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.0.0/Soundhood_0.0.0_x64-setup.exe", "state": "uploaded", "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000" },
+    { "name": "Soundhood_0.0.0_amd64.AppImage", "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.0.0/Soundhood_0.0.0_amd64.AppImage", "state": "uploaded", "digest": null },
+    { "name": "Soundhood_0.0.0_amd64.deb", "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.0.0/Soundhood_0.0.0_amd64.deb", "state": "uploaded", "digest": null },
+    { "name": "soundhood-0.0.0-arm64.apk", "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.0.0/soundhood-0.0.0-arm64.apk", "state": "uploaded", "digest": null }
+  ]
+}

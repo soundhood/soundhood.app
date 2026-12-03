@@ -1,0 +1,4 @@
+{
+  "about": "Used when GitHub does not answer while the site is built. The last release known, or null before the first one. Refreshed by npm run release:fallback.",
+  "release": null
+}

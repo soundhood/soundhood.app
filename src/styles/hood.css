@@ -135,7 +135,8 @@
    its own: at rest it drifts slowly around the mark (--ix/--iy, an animation on registered
    properties). The pointer or the scroll position writes a target (--px/--py) and an influence
    (--k, 0 to 1) that eases in and out, and the spot sits at the blend of the two (--sx/--sy), so
-   interaction bends the idle motion instead of replacing it. --bw/--bh are the background's size. */
+   interaction bends the idle motion instead of replacing it. The mark hangs on the right edge, so the
+   drift is measured from there too (760 px from the left in a window of 1440). */
 @property --ix {
   syntax: "<length>";
   inherits: true;
@@ -162,11 +163,9 @@
   initial-value: 0;
 }
 .hoodbg {
-  --cx: 760px;
+  --cx: calc(100vw - 680px);
   --cy: 420px;
   --k: 0;
-  --bw: 1440px;
-  --bh: 1040px;
   --sx: calc(var(--cx) + var(--ix) * (1 - var(--k)) + (var(--px) - var(--cx)) * var(--k));
   --sy: calc(var(--cy) + var(--iy) * (1 - var(--k)) + (var(--py) - var(--cy)) * var(--k));
   position: absolute;
@@ -174,6 +173,7 @@
   right: 0;
   top: 0;
   height: min(100%, 1040px);
+  container-type: size;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
@@ -378,10 +378,18 @@
   stroke: color-mix(in srgb, var(--light) 7%, transparent);
   stroke-width: 1.5px;
 }
+/* One pulse on its way along the arc. Its dash is a tenth of the path (pathLength is 100), which only
+   holds when the stroke scales with the drawing, so its width is 1.5 px in the drawing's own units. */
 .hoodbg .hood-base .arc-run {
+  --scale: calc(1180 / 24);
   stroke: color-mix(in srgb, var(--aqua) 35%, transparent);
+  stroke-width: calc(1.5px / var(--scale));
   stroke-dasharray: 10 90;
+  vector-effect: none;
   animation: run 7s linear infinite;
+}
+.hero-short .hoodbg .hood-base .arc-run {
+  --scale: calc(820 / 24);
 }
 .hoodbg .hood-halo path {
   stroke: color-mix(in srgb, var(--purple) 20%, transparent);
@@ -418,8 +426,11 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: var(--bw);
-  height: var(--bh);
+  /* As large as the background itself, whatever the window: the copy then lies exactly on the mark. */
+  width: 1440px;
+  width: 100cqw;
+  height: 1040px;
+  height: 100cqh;
   transform: translate(calc(var(--r) - var(--sx)), calc(var(--r) - var(--sy)));
   will-change: transform;
 }
@@ -449,7 +460,6 @@
 /* Short heroes: a smaller hood that fits above the fold, and a fade that starts low enough to leave
    the whole mark visible. */
 .hero-short .hoodbg {
-  --cx: 760px;
   --cy: 260px;
 }
 .hero-short .hoodbg .hood {
@@ -490,11 +500,12 @@
 
 @media (max-width: 720px) {
   .hoodbg {
-    --cx: 230px;
+    --cx: calc(100vw - 160px);
     --cy: 300px;
-    --bw: 390px;
-    --bh: 800px;
     height: min(100%, 800px);
+  }
+  .hero-short .hoodbg {
+    --cy: 260px;
   }
   .hoodbg .discs {
     transform: translate(-430px, -140px) scale(0.72);
@@ -506,6 +517,10 @@
     height: 720px;
     right: -220px;
     top: -40px;
+  }
+  .hoodbg .hood-base .arc-run,
+  .hero-short .hoodbg .hood-base .arc-run {
+    --scale: calc(720 / 24);
   }
   .hoodbg .disc-spin {
     left: -180px;

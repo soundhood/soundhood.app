@@ -21,7 +21,7 @@
 }
 @supports (color: rgb(from currentcolor r g b)) {
   :root {
-    --light: rgb(from var(--line) r g b);
+    --light: rgb(from var(--line) r g b / 1);
   }
 }
 
@@ -35,6 +35,8 @@
 html {
   background: var(--bg-0);
   scrollbar-gutter: stable;
+  /* Nothing the keyboard reaches hides behind the top bar. */
+  scroll-padding-top: 104px;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -92,6 +94,11 @@ h3 {
 h1,
 h2 {
   text-wrap: balance;
+}
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
 }
 a {
   color: var(--fg-0);
@@ -198,8 +205,9 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  height: 64px;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  min-height: 64px;
 }
 .brand {
   display: flex;
@@ -219,7 +227,8 @@ img {
 .navlinks {
   display: flex;
   align-items: center;
-  gap: 28px;
+  flex-wrap: wrap;
+  column-gap: 28px;
 }
 .navlinks a {
   position: relative;
@@ -269,13 +278,14 @@ img {
   justify-content: center;
   gap: 10px;
   min-height: 48px;
-  padding: 0 22px;
+  max-width: 100%;
+  padding: 8px 22px;
   border-radius: 999px;
-  font: 600 0.9375rem/1 var(--font-sans);
+  font: 600 0.9375rem/1.2 var(--font-sans);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  white-space: nowrap;
   position: relative;
   transition:
     border-color 0.25s ease,
@@ -410,6 +420,13 @@ img {
 .small a {
   color: var(--fg-1);
 }
+/* A link that stands alone is as high as a finger. */
+a.small,
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+}
 a.small:hover,
 .small a:hover {
   color: var(--fg-0);
@@ -422,6 +439,9 @@ a.small:hover,
   font-size: 0.8125rem;
   color: var(--fg-1);
   overflow-wrap: anywhere;
+}
+.gap-8 {
+  margin-top: 8px;
 }
 .gap-above {
   margin-top: 24px;
@@ -730,7 +750,7 @@ a.small:hover,
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 236px;
+  width: min(236px, 23%);
   box-shadow: var(--shadow-float);
 }
 
@@ -816,13 +836,27 @@ a.small:hover,
 .faq details[open] summary {
   padding-bottom: 10px;
 }
-.faq details[open] {
-  padding-left: 16px;
+/* Open, the question and the answer move aside for the rule. They slide; nothing is resized. */
+.faq summary > span {
+  padding-right: 16px;
+  transition: transform 0.3s ease;
 }
 .faq details p {
-  padding-bottom: 20px;
+  padding: 0 16px 20px 0;
   color: var(--fg-1);
-  max-width: 720px;
+  max-width: 736px;
+}
+.faq details[open] summary > span,
+.faq details[open] p {
+  transform: translateX(16px);
+}
+.faq details[open] p {
+  animation: aside 0.3s ease;
+}
+@keyframes aside {
+  from {
+    transform: none;
+  }
 }
 
 /* Note boxes */
@@ -871,16 +905,15 @@ a.small:hover,
   padding: 5px 0;
   min-height: var(--hit);
   align-content: center;
+  overflow-wrap: anywhere;
 }
 .footcols a:hover,
 .footcols a:focus-visible {
   color: var(--lilac);
 }
-.footcols .brand,
-.footcols .brand:hover {
+.footcols .brand {
   display: flex;
   font-size: 1.0625rem;
-  color: var(--fg-0);
 }
 .foot-line {
   max-width: 320px;
@@ -920,13 +953,13 @@ a.small:hover,
     padding-right: 20px;
   }
   .navlinks {
-    gap: 18px;
+    column-gap: 18px;
   }
   .navlinks .nav-more {
     display: none;
   }
   .display {
-    font-size: 2.5rem;
+    font-size: min(2.5rem, 17vw);
   }
   .h2 {
     font-size: 1.75rem;
@@ -974,7 +1007,6 @@ a.small:hover,
   .btn-row {
     flex-direction: column;
     align-items: stretch;
-    align-self: stretch;
   }
   .btn-row .btn {
     width: 100%;
@@ -992,8 +1024,12 @@ a.small:hover,
   .navlinks a::after,
   .icon,
   .faq summary .icon-sm,
+  .faq summary > span,
   .faq details::before {
     transition: none;
+  }
+  .faq details[open] p {
+    animation: none;
   }
   .btn:active {
     transform: none;
@@ -1008,5 +1044,27 @@ a.small:hover,
 @media (prefers-contrast: more) {
   .topbar {
     background: var(--bg-0);
+  }
+  .hoodbg .spot,
+  .hoodbg .hood-base .arc-run {
+    display: none;
+  }
+}
+
+/* The system chose the colours: the drawings take them too. */
+@media (forced-colors: active) {
+  .icon,
+  .icon-sm {
+    stroke: CanvasText;
+  }
+  .mark path,
+  .mark-still path {
+    stroke: LinkText;
+  }
+  .navlinks a.is-current::after {
+    background: LinkText;
+  }
+  .hoodbg {
+    display: none;
   }
 }

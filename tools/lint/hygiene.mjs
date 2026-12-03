@@ -164,12 +164,26 @@ export function looksLikeSerial(token) {
   return /^[A-Za-z0-9]{6,20}$/.test(token) && /\d/.test(token);
 }
 
+// Keys and tokens written into a file: a private key block, npm, GitHub and Netlify tokens. The
+// patterns are put together here, so this file does not hold what it looks for.
+const SECRET_RE = new RegExp(
+  [/-----BEGIN [A-Z ]*PRIVATE (?:KEY)-----/, /_auth(?:Token)\s*=\s*[^\s$]/, /\bgh[opsu](?:_)[A-Za-z0-9]{20,}/, /\bgithub(?:_pat)_[A-Za-z0-9_]{20,}/, /\bnf(?:p_)[A-Za-z0-9]{20,}/].map((r) => r.source).join("|"),
+  "g",
+);
+export const RULE_SECRET = "secret";
+
 // File names that hold signing keys, sessions or secrets, wherever they sit. .gitignore keeps them
 // out; this catches a forced `git add -f`. Same list as the "Signing material" block of .gitignore.
 const SECRET_FILE_NAMES = [
   /\.jks$/i,
   /\.keystore$/i,
   /\.p12$/i,
+  /\.pem$/i,
+  /\.key$/i,
+  /\.pfx$/i,
+  /^id_(?:rsa|dsa|ecdsa|ed25519)(?:\..+)?$/i,
+  /^\.envrc$/i,
+  /^\.netrc$/i,
   /^keystore\.properties$/i,
   /^key\.properties$/i,
   /^cookies\.txt$/i,
@@ -181,8 +195,8 @@ const SECRET_FILE_NAMES = [
 // allowed). Public text uses a hyphen, a colon or a comma instead: the long dashes read as
 // machine-written, and some filters flag them. The patterns use escapes and never spell out a
 // whole entity, so this file passes the rule it defines.
-const DASH_RE = /[\u2013\u2014]|&(?:ndash|mdash|#0*821[12]|#x0*201[34]);/gi;
-const EN_DASH_ENTITY_RE = /^&(?:ndash|#0*8211|#x0*2013);$/i;
+const DASH_RE = /[\u2013\u2014]|&(?:(?:ndash|mdash);|#0*(?:821[12]|15[01])(?!\d);?|#x0*(?:201[34]|9[67])(?![0-9a-f]);?)/gi;
+const EN_DASH_ENTITY_RE = /^&(?:ndash|#0*(?:8211|150)|#x0*(?:2013|96));?$/i;
 
 /** Plain name of a dash match for messages: "en dash (U+2013)", "em dash (U+2014)" or the entity. */
 export function dashLabel(match) {
@@ -240,6 +254,9 @@ export function scanText(text, forbiddenHashes = FORBIDDEN_WORD_HASHES, denyTerm
   for (const m of text.matchAll(PROFILE_RE)) {
     if (isProfilePlaceholder(m[1])) continue;
     found.push({ index: m.index, rule: RULE_PROFILE, message: "Windows user-profile path: use %USERPROFILE% or a placeholder" });
+  }
+  for (const m of text.matchAll(SECRET_RE)) {
+    found.push({ index: m.index, rule: RULE_SECRET, message: "a key or a token: take it out, and make a new one" });
   }
   for (const m of text.matchAll(DASH_RE)) {
     found.push({ index: m.index, rule: RULE_DASH, message: `${dashLabel(m[0])}: write a hyphen, a colon or a comma` });

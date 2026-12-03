@@ -1,0 +1,150 @@
+---
+import Base from "../layouts/Base.astro";
+import Hood from "../components/Hood.astro";
+import Shot from "../components/Shot.astro";
+import { REPO } from "../data/site";
+
+const steps = [
+  {
+    title: "Paste or share a link",
+    text: "On the PC, click Download in the sidebar and paste it. On the phone, use the browser's Share menu and pick Soundhood.",
+  },
+  {
+    title: "Where should this go?",
+    text: "Pick the folder, tick the playlists. Download now, or queue it for later.",
+  },
+  {
+    title: "A tagged file lands in your folder",
+    text: "Title, artist and cover filled in. With lookups and Enrich new downloads switched on, the year, album, genre and lyrics that are certain follow about 11 seconds later, with one Undo. It is a file like any other from then on.",
+  },
+];
+const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 486px";
+---
+
+<Base
+  title="How Soundhood works"
+  description="Four ideas: your files are the library, playing is a queue you can see, music can be added from a link, and the only cloud is your own Proton Drive."
+  current="how"
+>
+  <div class="hero hero-short">
+    <Hood fields="aqua" />
+    <section class="wrap hero-text">
+      <p class="overline">How it works</p>
+      <h1 class="display w-820">Four ideas. The rest follows.</h1>
+      <p class="lead lead-wide">
+        Soundhood does not have a database you feed. It has a folder you already own, and four ideas about how it treats what is in
+        there.
+      </p>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap col-96">
+      <div class="split">
+        <div class="split-head">
+          <p class="overline">1. The library</p>
+          <h2 class="h2">Tags decide who the artist is. Folders only decide where the file sits.</h2>
+        </div>
+        <Shot class="split-media" name="tracks-pc" frame="win" sizes={WIN} alt="An open playlist: songs listed with artist, folder and length" />
+        <div class="split-body">
+          <p class="muted">
+            Point Soundhood at your music folder and it reads what is already there: title, artist, album, cover, from the tags inside
+            each file. Rename or move a file in your file manager and the library follows at the next start or Rescan, because the file
+            is the library. Playlists follow only when you move it in Soundhood. There is nothing to import and nothing to export.
+          </p>
+          <p class="muted">
+            Playlists are .m3u8 text files next to your music. A song can be in as many as you like; no copy is made and nothing moves.
+          </p>
+        </div>
+      </div>
+
+      <div class="split split-rev">
+        <div class="split-head">
+          <p class="overline">2. Playing and the queue</p>
+          <h2 class="h2">Double tap a song and it plays. Everything else is a queue you can see.</h2>
+        </div>
+        <Shot
+          class="split-media"
+          name="playing-pc"
+          frame="win"
+          sizes={WIN}
+          alt="The Playing screen: a large cover, the song and artist, the queue button and the player bar"
+        />
+        <div class="split-body">
+          <p class="muted">
+            A tap or a click chooses a song, a double plays it; Enter plays the chosen one. What comes next is a list you can open,
+            reorder and clear. Shuffle and repeat are switches, not modes you have to find. On the phone the player keeps going with the
+            screen off, the lock screen and the notification shade carry the controls, and the buttons of headphones and of a car's
+            Bluetooth work.
+          </p>
+          <p class="muted">
+            Lyrics sit beside the artwork, or take its place on the phone: a file next to the song, or the lyrics in its tags, with timed
+            lines that follow along. Every edit you make in Soundhood to a file or a playlist is written down, so Undo last change can
+            put it back, whether it was a tag, a move, a delete, a playlist change or a whole clean-up. One exception: downloading a link
+            again writes the video's title, artist and date over the song that is already there, and that has no Undo.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-32">
+        <div class="col-16 measure-wide">
+          <p class="overline">3. Adding music from a link</p>
+          <h2 class="h2">Give it a link. Say where it goes. Get a tagged file.</h2>
+          <p class="muted">
+            Paste a link into the app, or share one to it from your browser on the phone (YouTube, for example). Soundhood asks one
+            question, where this should go, and writes a tagged audio file into that folder, in the playlists you ticked. One link at a
+            time, started by you; on a new install this is off until you switch it on, and on the PC it needs ffmpeg installed. A song
+            from a video gets its own title and artist when they are certain, not the video's name. Some refusals by a video site pass
+            after a while: then the link waits and is tried again while the app is open, at most three times, and the app tells you why.
+          </p>
+        </div>
+        <div class="grid3">
+          {
+            steps.map((s, i) => (
+              <div class="card">
+                <div class="stepnum">{i + 1}</div>
+                <h3 class="h3">{s.title}</h3>
+                <p class="muted">{s.text}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="small measure-wide">
+          The helper acts only on a link you give it and never gets around DRM or an account. What you download, and whether you may, is
+          between you, the rights holder and the platform. <a href="/legal/">Read the legal page.</a>
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="split-head">
+          <p class="overline">4. Proton Drive</p>
+          <h2 class="h2">Two devices and your own Proton Drive. For now the phone only looks.</h2>
+        </div>
+        <div class="split-body">
+          <p class="muted">
+            Soundhood runs no server and keeps no copy of your music. Today the phone can look at your drive and say what is on both
+            sides, on one side only, or different; it copies nothing. Copying is being rebuilt.
+          </p>
+          <p class="muted">
+            All of it is optional. With the helper, lookups and the drive left alone, Soundhood itself never touches the network.
+          </p>
+        </div>
+        <div class="split-media split-pair">
+          <Shot name="playlists-pc" frame="win" sizes="(max-width: 720px) 45vw, 316px" alt="The Playlists screen on the PC" />
+          <Shot name="playlists-phone" frame="phone" sizes="150px" alt="The Playlists screen on the phone" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="h2">Want the long version?</h2>
+      <p class="lead">The owner's guide in the repository gives step by step instructions in plain words. It begins with building the app from source.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/download/">Download free</a>
+        <a class="btn btn-secondary" href={`${REPO}/blob/main/docs/OWNER_GUIDE.md`}>Read the owner's guide</a>
+      </div>
+    </div>
+  </section>
+</Base>
