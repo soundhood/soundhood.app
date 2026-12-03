@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soundhood, home on a phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html,body{height:100%;margin:0;background:#0f0f0f;overflow:hidden}
+a{color:#ededed}a:hover{color:#a3a3a3}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 390px; margin: 0 auto; background: #0f0f0f;">
+  <dc-import name="Main" hint-size="390px,5200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

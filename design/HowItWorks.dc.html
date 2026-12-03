@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Soundhood works</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html,body{height:100%;margin:0;background:#0f0f0f;overflow:hidden}
+a{color:#ededed}a:hover{color:#a3a3a3}
+</style>
+</helmet>
+<div class="sh" style="width: 100%; background: #0f0f0f; color: #ededed; font-family: Inter, system-ui, sans-serif;">
+
+<div class="topbar">
+  <header class="wrap">
+    <nav class="nav" aria-label="Site">
+      <a class="brand" href="Main.dc.html">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="mark-halo" d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/>
+          <path class="mark-arc" d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/>
+          <path class="mark-run" pathLength="100" d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/>
+          <g class="mark-bar mark-bar-1"><g class="mark-pulse"><path d="M9 19.5v-5"/></g></g>
+          <g class="mark-bar mark-bar-2"><g class="mark-pulse"><path d="M12 19.5v-8.5"/></g></g>
+          <g class="mark-bar mark-bar-3"><g class="mark-pulse"><path d="M15 19.5v-3.5"/></g></g>
+        </svg>
+        <span>Soundhood</span>
+      </a>
+      <div class="navlinks">
+        <a href="Download.dc.html">Download</a>
+        <a class="nav-more is-current" href="HowItWorks.dc.html">How it works</a>
+        <a href="Support.dc.html">Support</a>
+        <a class="nav-more" href="https://github.com/soundhood/soundhood">Source</a>
+      </div>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+</div>
+
+<div class="hero hero-short">
+  <div class="hoodbg" aria-hidden="true">
+    <div class="discs">
+      <svg class="disc" style="left: -140px; top: -220px; width: 1040px; height: 1040px; --spin: 64s;" viewBox="0 0 100 100"><defs><linearGradient id="dg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="0.32" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="0.66" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="1" stop-color="#00ffbf" stop-opacity="0.16"/></linearGradient></defs><circle cx="50" cy="50" r="49.5" stroke="url(#dg1)" stroke-width="1.2"/></svg>
+      <svg class="disc rev" style="left: 740px; top: -240px; width: 1520px; height: 1520px; --spin: 96s;" viewBox="0 0 100 100"><defs><linearGradient id="dg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="0.4" stop-color="#ffffff" stop-opacity="0.015"/><stop offset="0.7" stop-color="#ffffff" stop-opacity="0.01"/><stop offset="1" stop-color="#8c19ff" stop-opacity="0.16"/></linearGradient></defs><circle cx="50" cy="50" r="49.5" stroke="url(#dg2)" stroke-width="1.2"/></svg>
+      <svg class="disc" style="left: 850px; top: -60px; width: 420px; height: 420px; --spin: 44s;" viewBox="0 0 100 100"><defs><linearGradient id="dg3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="0.65" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="1" stop-color="#c9a3ff" stop-opacity="0.18"/></linearGradient></defs><circle cx="50" cy="50" r="49.5" stroke="url(#dg3)" stroke-width="1.2"/></svg>
+      <svg class="disc rev" style="left: 880px; top: 460px; width: 600px; height: 600px; --spin: 84s;" viewBox="0 0 100 100"><defs><linearGradient id="dg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.075"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.006"/><stop offset="1" stop-color="#00ffbf" stop-opacity="0.03"/></linearGradient></defs><circle cx="50" cy="50" r="42" stroke="url(#dg4)" stroke-width="90"/></svg>
+      <svg class="disc" style="left: 340px; top: -60px; width: 360px; height: 360px; --spin: 56s;" viewBox="0 0 100 100"><defs><linearGradient id="dg5" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.008"/><stop offset="1" stop-color="#8c19ff" stop-opacity="0.05"/></linearGradient></defs><circle cx="50" cy="50" r="46" stroke="url(#dg5)" stroke-width="28"/></svg>
+      <svg class="disc rev" style="left: 470px; top: 410px; width: 300px; height: 300px; --spin: 36s;" viewBox="0 0 100 100"><defs><linearGradient id="dg6" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.09"/></linearGradient></defs><circle cx="50" cy="50" r="49.5" stroke="url(#dg6)" stroke-width="1.2"/></svg>
+      <svg class="disc" style="left: 120px; top: 700px; width: 240px; height: 240px; --spin: 70s;" viewBox="0 0 100 100"><defs><linearGradient id="dg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="1" stop-color="#8c19ff" stop-opacity="0.04"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#dg7)" stroke="none"/></svg>
+    </div>
+    <svg class="disc-spin" viewBox="0 0 840 840">
+      <circle class="ring ring-dash" cx="420" cy="420" r="418"/>
+      <circle class="ring ring-dash2" cx="420" cy="420" r="388"/>
+    </svg>
+    <div class="blob blob-aqua"></div>
+    <svg class="hood hood-base" viewBox="0 0 24 24">
+      <path d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/>
+      <path class="arc-run" pathLength="100" d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/>
+      <g class="barg barg-1"><path class="bar bar-1" d="M9 19.5v-5"/></g>
+      <g class="barg barg-2"><path class="bar bar-2" d="M12 19.5v-8.5"/></g>
+      <g class="barg barg-3"><path class="bar bar-3" d="M15 19.5v-3.5"/></g>
+    </svg>
+    <div class="spot spot-halo"><div class="spot-inner"><svg class="hood hood-halo" viewBox="0 0 24 24">
+      <path d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/>
+      <g class="barg barg-1"><path class="bar bar-1" d="M9 19.5v-5"/></g>
+      <g class="barg barg-2"><path class="bar bar-2" d="M12 19.5v-8.5"/></g>
+      <g class="barg barg-3"><path class="bar bar-3" d="M15 19.5v-3.5"/></g>
+    </svg></div></div>
+    <div class="spot spot-glow"><div class="spot-inner"><svg class="hood hood-glow" viewBox="0 0 24 24">
+      <path d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/>
+      <g class="barg barg-1"><path class="bar bar-1" d="M9 19.5v-5"/></g>
+      <g class="barg barg-2"><path class="bar bar-2" d="M12 19.5v-8.5"/></g>
+      <g class="barg barg-3"><path class="bar bar-3" d="M15 19.5v-3.5"/></g>
+    </svg></div></div>
+    <div class="fade"></div>
+  </div>
+
+  <section class="wrap" style="padding: 88px 40px 120px; display: flex; flex-direction: column; gap: 20px;">
+    <p class="overline">How it works</p>
+    <h1 class="display" style="max-width: 820px;">Four ideas. The rest follows.</h1>
+    <p class="lead" style="max-width: 680px;">Soundhood does not have a database you feed. It has a folder you already own, and four rules about how it treats what is in there.</p>
+  </section>
+</div>
+
+  <section class="section">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 96px;">
+
+      <div class="split">
+        <div class="split-head">
+          <p class="overline">1. The library</p>
+          <h2 class="h2">Tags decide who the artist is. Folders only decide where the file sits.</h2>
+        </div>
+        <div class="split-media frame-win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="/_blob/06246664291eb4592029156032e12af0" alt="The Tracks screen: songs listed with artist, playlist and duration" width="1280" height="800">
+        </div>
+        <div class="split-body">
+          <p class="muted">Point Soundhood at your music folder and it reads what is already there: title, artist, album, cover, from the tags inside each file. Rename or move a file in your file manager and the library follows, because the file is the library. There is nothing to import and nothing to export.</p>
+          <p class="muted">Playlists are .m3u8 text files next to your music. A song can be in as many as you like; open them in any other player and they still work.</p>
+        </div>
+      </div>
+
+      <div class="split split-rev">
+        <div class="split-head">
+          <p class="overline">2. Playing and the queue</p>
+          <h2 class="h2">Tap a song and it plays. Everything else is a queue you can see.</h2>
+        </div>
+        <div class="split-media frame-win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="/_blob/9722559bb4fc081ef95b6a2a2af755ac" alt="The Playing screen: a large cover, the song and artist, the queue controls and the player bar" width="1920" height="1080">
+        </div>
+        <div class="split-body">
+          <p class="muted">A tap or a click chooses a song, a double plays it; Enter plays the chosen one. What comes next is a list you can open, reorder and clear. Shuffle and repeat are switches, not modes you have to find. On the phone the player keeps going with the screen off, the lock screen and the notification shade carry the controls, and headphone and car buttons work.</p>
+          <p class="muted">Lyrics sit beside the artwork: a file next to the song, or the lyrics in its tags, with timed lines that follow along. Every edit the app makes to a file or a playlist is journaled, so one Undo last change puts it back, whether it was a tag, a move, a delete, a playlist change or a whole clean-up.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px;">
+          <p class="overline">3. Adding music from a link</p>
+          <h2 class="h2">Give it a link. Say where it goes. Get a tagged file.</h2>
+          <p class="muted">Paste a link into the app, or share one to it from your browser on the phone (YouTube, for example). Soundhood asks one question, where this should go, and writes a tagged audio file into that folder, in the playlists you ticked. One link at a time, started by you, nothing in the background and nothing fetched twice. A song from a video gets its own title and artist, not the video's name; if the site refuses the connection, the link waits and tries again by itself, and tells you why.</p>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <div class="stepnum">1</div>
+            <h3 class="h3">Paste or share a link</h3>
+            <p class="muted">On the PC, paste it into the Download box. On the phone, use the browser's Share menu and pick Soundhood.</p>
+          </div>
+          <div class="card">
+            <div class="stepnum">2</div>
+            <h3 class="h3">Where should this go?</h3>
+            <p class="muted">Pick the folder, tick the playlists. Download now, or queue it for the PC to fetch later.</p>
+          </div>
+          <div class="card">
+            <div class="stepnum">3</div>
+            <h3 class="h3">A tagged file lands in your folder</h3>
+            <p class="muted">Title, artist and cover filled in, named the way the rest of your library is named. With lookups on, the year, album, genre and lyrics follow a few seconds later, each with Undo. It is a file like any other from then on.</p>
+          </div>
+        </div>
+        <p class="small" style="max-width: 720px;">The helper acts only on a link you give it and never gets around DRM or an account. What you download, and whether you may, is between you, the rights holder and the platform. <a href="#legal" style="color: #a3a3a3;">Read the legal page.</a></p>
+      </div>
+
+      <div class="split">
+        <div class="split-head">
+          <p class="overline">4. Sync</p>
+          <h2 class="h2">One library, two devices, your own Proton Drive in between.</h2>
+        </div>
+        <div class="split-body">
+          <p class="muted">The PC and the phone share the same folder through Proton Drive storage you already have. Soundhood runs no server and keeps no copy of your music. Today the phone can look at your drive and say what is on both sides, on one side only, or different; it copies nothing. Copying both ways is being rebuilt on a sturdier plan and comes back when it is right.</p>
+          <p class="muted">All of it is optional. With lookups and the drive left alone, Soundhood is a player that never touches the network.</p>
+        </div>
+        <div class="split-media" style="display: flex; gap: 20px; align-items: flex-end; justify-content: flex-end;">
+          <div class="frame-win" style="flex: 1 1 auto; max-width: 400px;">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/_blob/8f57ab2d7600132bf10a67e0df2d817e" alt="The Playlists screen on the PC" width="1280" height="800">
+          </div>
+          <div class="frame-phone" style="width: 150px; flex: none;">
+            <img src="/_blob/06130c9725c0c92495675ec902af7b12" alt="The Playlists screen on the phone, the same library" width="390" height="844">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap" style="padding: 64px 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+      <h2 class="h2">Want the long version?</h2>
+      <p class="lead" style="max-width: 640px;">The owner's guide in the repository walks through every screen and setting in plain words.</p>
+      <div class="btn-row" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+        <a class="btn btn-primary" href="Download.dc.html">Download free</a>
+        <a class="btn btn-secondary" href="https://github.com/soundhood/soundhood/blob/main/docs/OWNER_GUIDE.md">Read the owner's guide</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footcols">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a class="brand" href="Main.dc.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00ffbf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 22px; height: 22px;"><path d="M4.5 19.5V12a7.5 7.5 0 0 1 15 0v7.5"/><path d="M9 19.5v-5M12 19.5v-8.5M15 19.5v-3.5"/></svg>
+            <span>Soundhood</span>
+          </a>
+          <p class="small" style="max-width: 320px;">A local-first music player. Your folders are the truth.</p>
+        </div>
+        <div>
+          <h4>Get it</h4>
+          <a href="Download.dc.html">Download</a>
+          <a href="HowItWorks.dc.html">How it works</a>
+          <a href="https://github.com/soundhood/soundhood/releases">Changelog</a>
+          <a href="https://github.com/soundhood/soundhood">Source</a>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <a href="https://github.com/soundhood/soundhood/issues">Report a bug</a>
+          <a href="https://github.com/soundhood/soundhood/issues">Suggest an idea</a>
+          <a href="Support.dc.html">Support the work</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#privacy">Privacy</a>
+          <a href="#legal">Legal</a>
+          <a href="mailto:hello@soundhood.app">hello@soundhood.app</a>
+        </div>
+      </div>
+      <p class="legal">YouTube is a trademark of Google LLC. Proton Drive is a trademark of Proton AG. Soundhood is not affiliated with or endorsed by either. Soundhood plays files you already have; what you download, and whether you may, is between you, the rights holder and the platform.</p>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    var bg = document.querySelector('.hoodbg');
+    var bar = document.querySelector('.topbar');
+    var sc = document.querySelector('.sh');
+    var coarse = !window.matchMedia('(pointer: fine)').matches || window.innerWidth <= 720;
+    /* The discs: their CSS spin keeps turning on its own; scrolling (and, with a pointer, quick
+       moves) push the playback rate up like a hand on a record, and it eases back to 1. */
+    var discs = bg ? bg.querySelectorAll('.disc, .disc-spin') : [];
+    var anims = null, rate = 1, decaying = false;
+    function discAnims() {
+      if (anims) return anims;
+      anims = [];
+      for (var i = 0; i < discs.length; i++) { var a = discs[i].getAnimations ? discs[i].getAnimations() : []; for (var j = 0; j < a.length; j++) anims.push(a[j]); }
+      return anims;
+    }
+    function applyRate() { var a = discAnims(); for (var i = 0; i < a.length; i++) a[i].playbackRate = rate; }
+    function decay() { rate = 1 + (rate - 1) * 0.94; applyRate(); if (rate > 1.02) requestAnimationFrame(decay); else { rate = 1; applyRate(); decaying = false; } }
+    function spinUp(amount) { rate = Math.min(16, Math.max(rate, 1 + amount)); applyRate(); if (!decaying) { decaying = true; requestAnimationFrame(decay); } }
+    var last = sc ? sc.scrollTop : 0;
+    var bars = bg ? bg.querySelectorAll('.hood-base .bar') : [];
+    var idleTimer = null;
+    this.sc = sc;
+    function setBars(v1, v2, v3) {
+      bg.style.setProperty('--b1', v1.toFixed(3)); bg.style.setProperty('--b2', v2.toFixed(3)); bg.style.setProperty('--b3', v3.toFixed(3));
+    }
+    function rest() { if (!bg) return; bg.style.setProperty('--k', '0'); setBars(1, 1, 1); }
+    this.onScroll = function () {
+      if (!bar || !sc) return;
+      var y = sc.scrollTop;
+      var max = Math.max(1, sc.scrollHeight - sc.clientHeight);
+      spinUp(Math.abs(y - last) * 0.1);
+      bar.style.setProperty('--sp', Math.min(100, (y / max) * 100) + '%');
+      bar.classList.toggle('is-scrolled', y > 8);
+      if (y > last + 6 && y > 96) bar.classList.add('is-hidden');
+      else if (y < last - 6) bar.classList.remove('is-hidden');
+      last = y;
+      if (coarse && bg) {
+        /* No pointer: the scroll position drives the hood instead. The reveal travels along the
+           arc as the page scrolls, the bars ripple with it, and everything eases back to the idle
+           drift when scrolling stops. */
+        var r = bg.getBoundingClientRect();
+        var t = Math.max(0, Math.min(1, y / 720));
+        var hood = bg.querySelector('.hood-base').getBoundingClientRect();
+        var cx = hood.left + hood.width / 2 - r.left, cy = hood.top + hood.height / 2 - r.top;
+        var rad = hood.width * 0.3125;
+        var th = Math.PI * (1 - t);
+        bg.style.setProperty('--px', (cx + rad * Math.cos(th)) + 'px');
+        bg.style.setProperty('--py', (cy - rad * Math.sin(th) * 0.9) + 'px');
+        bg.style.setProperty('--bw', r.width + 'px');
+        bg.style.setProperty('--bh', r.height + 'px');
+        bg.style.setProperty('--k', '1');
+        var ph = t * 9.4;
+        setBars(1 + 0.45 * Math.max(0, Math.sin(ph)), 1 + 0.45 * Math.max(0, Math.sin(ph + 2.1)), 1 + 0.45 * Math.max(0, Math.sin(ph + 4.2)));
+        clearTimeout(idleTimer); idleTimer = setTimeout(rest, 900);
+      }
+    };
+    if (sc) sc.addEventListener('scroll', this.onScroll, { passive: true });
+    if (!bg || coarse) return;
+    var hero = bg.parentNode;
+    var lx = null, ly = null;
+    this.onMove = function (e) {
+      var r = bg.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      if (lx !== null) spinUp((Math.abs(x - lx) + Math.abs(y - ly)) * 0.02);
+      lx = x; ly = y;
+      bg.style.setProperty('--px', x + 'px');
+      bg.style.setProperty('--py', y + 'px');
+      bg.style.setProperty('--bw', r.width + 'px');
+      bg.style.setProperty('--bh', r.height + 'px');
+      bg.style.setProperty('--k', '1');
+      var reach = Math.max(160, r.width * 0.14);
+      var v = [1, 1, 1];
+      for (var i = 0; i < bars.length; i++) {
+        var b = bars[i].getBoundingClientRect();
+        var cxb = b.left + b.width / 2 - r.left;
+        var dx = Math.abs(x - cxb) / reach;
+        var near = Math.max(0, 1 - dx * dx);
+        var lift = y < b.bottom - r.top ? 1 : 0.4;
+        v[i] = 1 + 0.55 * near * lift;
+      }
+      setBars(v[0], v[1], v[2]);
+    };
+    this.onLeave = rest;
+    hero.addEventListener('pointermove', this.onMove, { passive: true });
+    hero.addEventListener('pointerleave', this.onLeave, { passive: true });
+  }
+  componentWillUnmount() {
+    var bg = document.querySelector('.hoodbg');
+    if (this.onScroll && this.sc) this.sc.removeEventListener('scroll', this.onScroll);
+    if (bg && this.onMove) bg.parentNode.removeEventListener('pointermove', this.onMove);
+    if (bg && this.onLeave) bg.parentNode.removeEventListener('pointerleave', this.onLeave);
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

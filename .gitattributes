@@ -1,0 +1,7 @@
+# Text files: git decides and stores LF in the repository.
+* text=auto eol=lf
+
+*.png   binary
+*.webp  binary
+*.woff2 binary
+*.ico   binary
