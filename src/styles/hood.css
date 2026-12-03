@@ -568,3 +568,11 @@
     transition-duration: 0.12s;
   }
 }
+
+/* The system chose the colours: the mark takes the link colour. */
+@media (forced-colors: active) {
+  .mark path:not(.mark-halo):not(.mark-run),
+  .mark-still path {
+    stroke: LinkText;
+  }
+}

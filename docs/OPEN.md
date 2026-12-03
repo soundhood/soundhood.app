@@ -10,7 +10,7 @@ table when it is verified or decided.
 | The lyrics picture is not in the app's suite | the app's fixture library has no song with an `.lrc`. The owner asked for a placeholder (3 December 2026): `scripts/lyrics-picture.spec.mjs` takes the app's own screen, in the app's own suite, with a made-up song. Once the suite has such a picture, `scripts/sync-shots.mjs` should copy that one | no | 2026-12-03 |
 | MusicBrainz' votes and donations | the app's OPEN.md says of those votes (CC BY-NC-SA 3.0): "if Soundhood ever earns money, ask first". The site asks for donations. Whether donations count is not said anywhere | yes | 2026-12-03 |
 | The app's public repository is at 0.2.1 | the site describes 0.3.10 from `feat/owner-round-1`, which is not on GitHub. Until it is, "Source", the owner's guide and the LICENSE a visitor finds there are the old ones, or missing | yes | 2026-12-03 |
-| No published release | the installer of 0.3.10 is built on the owner's PC and not on GitHub, which answers 404 for the latest release; so Download says it is built and not published yet. A release needs the 0.3.10 source on GitHub first: its tag starts the app's release workflow, which makes a draft to publish by hand. After publishing: `npm run release:fallback`, so that a busy GitHub never empties the page | yes | 2026-12-03 |
+| No published release | the installer of 0.3.10 is built on the owner's PC and not on GitHub, which answers 404 for the latest release; so Download says it is built and not published yet. A release needs the 0.3.10 source on GitHub first: its tag starts the app's release workflow, which makes a draft to publish by hand. Before the tag: merge `site/hooks` into what is tagged (GitHub takes a release's workflow from the tagged commit) and set the secret `SITE_DEPLOY_HOOK`, or publishing will not rebuild the site. After publishing: `npm run release:fallback`, so that a busy GitHub never empties the page | yes | 2026-12-03 |
 | The GitHub Sponsors and Ko-fi addresses | placeholders until both handles are confirmed (`src/data/site.ts`). Fees of 0% are the owner's statement; nothing in the app's repository says so | yes | 2026-12-03 |
 | hello@soundhood.app | nothing in the app's repository names it; the owner has to say that mail sent there arrives | yes | 2026-12-03 |
 | The order and the three things under "Where it goes" | the owner's own plan; the repository does not name it | yes | 2026-12-03 |
@@ -20,7 +20,13 @@ table when it is verified or decided.
 | "Sponsor on GitHub" and "Tip on Ko-fi" on Home open the Support page | as on the canvas, where the same words on Support open the two sites. They could go straight there, or be one button to Support | yes | 2026-12-03 |
 | A 404 from GitHub means no release | the brief says to use the fallback file then. A 404 is a clear answer, so the page shows no release instead of one it remembers, whose links would be dead. The fallback is for a busy or broken GitHub | yes | 2026-12-03 |
 | How it works, "Read the owner's guide" | the guide begins with building the app and speaks to "the team"; the page says the first | yes | 2026-12-03 |
-| The Changelog page (step 3) and the forbidden words | the app's CHANGELOG has "Downloader" in it. The page shows that file as it is, so the lint passes over the quoted text; say if those entries should be worded anew in the app | yes | 2026-12-03 |
+| The app's changelog has forbidden words | "Downloader" and "unlocked" (0.3.0, 0.3.1), and "A download that YouTube refuses" counts as one; it names YouTube 11 times and lists Proton Drive sync under 0.1.0. The Changelog page shows that file as it is and the lint passes over that part alone. All of it is public with the first release | yes | 2026-12-03 |
+| A busy GitHub and the changelog | when it cannot be read, the page says so and links to GitHub; the next build shows it again | no | 2026-12-04 |
+| LEGAL.md and the About group | LEGAL.md says About names every component; QuickJS and WebView2 are missing there. The page says "most of them" | yes | 2026-12-04 |
+| How a supporter's name is taken off, and what the payment sites pass on | nobody has said yet; Privacy does not either | yes | 2026-12-04 |
+| The changelog and the MIT licence on the public `main` | Legal says MIT and the Changelog page points at `main` until there is a release; `main` is at 0.2.1 and has no LICENSE file yet | yes | 2026-12-03 |
+| A supporter's own link | the list of allowed places has no room for it, so the check allows exactly the addresses in `src/data/supporters.json`, on the Supporters page only | no | 2026-12-03 |
+| The date on the Privacy page | 3 December 2026; to be changed by hand when the text changes | yes | 2026-12-03 |
 
 ## Where the site differs from the canvas
 

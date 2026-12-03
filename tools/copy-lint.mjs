@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { SITE_ROOT, appFiles, appRepoAvailable, readCopies } from "../scripts/app-source.mjs";
 import { toRepoPath, walkAll } from "./lint/common.mjs";
-import { TONE, bannedIn, copyProblems, oneLine, youtubeCount } from "./lint/copy.mjs";
+import { TONE, bannedIn, copyProblems, gluedWords, oneLine, youtubeCount } from "./lint/copy.mjs";
 import { attr, attributeValues, cssContent, find, findAll, pageTree, textOf } from "./lint/pages.mjs";
 
 const TRADEMARK = "YouTube is a trademark of Google LLC. Proton Drive is a trademark of Proton AG. Soundhood is not affiliated with or endorsed by either.";
@@ -37,6 +37,7 @@ for (const abs of pages) {
   const limit = file === "dist/legal/index.html" ? Infinity : 1;
   if (youtubeCount(free) > limit) problems.push(`${file}: YouTube is named ${youtubeCount(free)} times, once is the limit`);
   if (!oneLine(textOf(tree)).includes(TRADEMARK)) problems.push(`${file}: the trademark line is missing`);
+  if (!QUOTING.has(file) || file.includes("legal")) for (const g of gluedWords(html)) problems.push(`${file}: a missing space: ${g}`);
   // The markup beyond the text: classes, ids, comments, addresses, data.
   for (const value of attributeValues(tree, quoted)) for (const name of bannedIn(value)) problems.push(`${file} (markup): ${name}`);
   // One h1 with words in it, a title, a description.

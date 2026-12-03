@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { EMAIL } from "../data/site";
+---
+
+<Base title="Soundhood and your privacy" description="What the Soundhood app sends, what this site collects, and who else is involved. In plain language.">
+  <PageHero over="Privacy" title="Nothing is collected.">
+    <p class="lead lead-wide">What the app sends, what this site collects, and who else is involved. Written on 3 December 2026.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap narrow prose">
+      <h2 class="h2">The app</h2>
+      <p>
+        Soundhood sends nothing by itself. There is no account with us, no analytics, no crash reports, no update pings, and no server of
+        ours. Your music stays on your devices. The app uses the network only for what you start or switch on:
+      </p>
+      <ul>
+        <li>
+          <strong>Online lookups</strong>, off until you switch them on. Then, when you start Enrich songs, or after a download if you also
+          switched Enrich new downloads on, the app sends a song's title, artist, album and length to musicbrainz.org and lrclib.net.
+          MusicBrainz also gets back its own public numbers of albums and artists it just named. Both services see your internet address
+          and the app's name and version, as every web server does. No file, no file name and no list of your library is sent. Each
+          service has its own switch.
+        </li>
+        <li>
+          <strong>Adding music from a link</strong>, when you give the app one. The site behind the link sees a request from your address.
+          If you put a cookie file in place for the PC app, the site those cookies belong to can also see your account there. Some refusals
+          by a video site are tried again by themselves, at most three times, while the screen says so; Stop ends it. That happens after
+          15, 30 and 60 minutes, or about 10 seconds after a VPN that was on is turned off; the site then sees your own address. Whether a
+          VPN is on the app asks your system, not the network.
+        </li>
+        <li>
+          <strong>Proton Drive</strong>, on the phone, when you press Connect or Check. Connect logs in to your own drive and reads the
+          names of the folders at its top; they also go into the app's log on the phone, which Copy log copies. Check first opens a
+          connection to Proton and closes it again, to see whether Proton can be reached, and then reads the list of files in the Music
+          folder (names, sizes and checksums). Neither copies, changes or deletes anything. Your password and two-step code are used once
+          for the login and are not stored. The phone keeps your Proton user name and Proton's session tokens in the app's private data;
+          Disconnect deletes them from the phone.
+        </li>
+        <li>
+          <strong>Update of the download helper and Network check</strong>, on the phone, when you tap them. Update gets the newest yt-dlp
+          from GitHub over HTTPS; its checksum is not checked. Network check connects to YouTube, to Cloudflare's public test addresses and
+          to one Google address, to tell a network problem from another one.
+        </li>
+      </ul>
+      <p>
+        On Windows, Microsoft's WebView2 draws the app's window. Soundhood starts it with settings that switch its background traffic off.
+        In our tests it then made no connection to the internet. Microsoft updates WebView2, so a later version could behave differently.
+        After a crash, WebView2 may send a report to Microsoft, depending on your Windows settings; Soundhood sends none.
+      </p>
+
+      <h2 class="h2">This site</h2>
+      <p>
+        This site collects nothing. It has no analytics, no cookies, no accounts and no forms. The typeface and the pictures come from the
+        site itself; nothing is loaded from anywhere else, and nothing is embedded.
+      </p>
+      <p>
+        If you write to us, we get your mail address and what you wrote. If you ask to be on the Supporters page, your name, the month and
+        the link you gave are public there.
+      </p>
+
+      <h2 class="h2">Who else is involved</h2>
+      <ul>
+        <li><strong>Netlify</strong> serves these pages and keeps ordinary server logs, which include your internet address.</li>
+        <li><strong>GitHub</strong> serves the downloads, the source and the phone helper's update, and sees your address when you or the app go there.</li>
+        <li>
+          <strong>GitHub Sponsors and Ko-fi</strong> handle payments, if you choose to support the work. We never see a card number.
+        </li>
+      </ul>
+
+      <h2 class="h2">Questions</h2>
+      <p>Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </div>
+  </section>
+</Base>

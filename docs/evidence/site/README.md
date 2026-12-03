@@ -18,6 +18,12 @@ each one is: `src/data/copies.json`.
 
 In a picture of a whole page the strip at the right edge is the room kept for the scrollbar.
 
+## step-3: the second preview
+
+Every page, as it is today: `home`, `download`, `how-it-works`, `support`, `supporters`, `changelog`, `privacy`,
+`legal` and `404`, each at 1440 and 390. Two more, as they will be once the Windows installer of 0.3.10 is
+published: `download-windows` and `changelog-windows` (with the app's own changelog at the pinned commit).
+
 ## lighthouse
 
 `tools/lighthouse.mjs`: one report per page and width, without the pictures inside it. Measured on the

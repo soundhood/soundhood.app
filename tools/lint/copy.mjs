@@ -71,5 +71,13 @@ export function copyProblems(text, { licence = true } = {}) {
   return out;
 }
 
+/** Words that run into bold, code or a link without a space: ["does<strong>not"]. */
+export function gluedWords(html) {
+  const body = html.replace(/<script[^]*?<.script>|<style[^]*?<.style>|<svg[^]*?<.svg>/gi, "");
+  const into = [...body.matchAll(/[a-z,;]<(?:strong|em|code|a)[ >][^<]{0,40}/g)];
+  const out = [...body.matchAll(/[^<>]{0,12}<.(?:strong|em|code|a)>[A-Za-z]+/g)];
+  return [...into, ...out].map((m) => m[0]);
+}
+
 /** How often `text` names YouTube. */
 export const youtubeCount = (text) => (plain(text).match(/youtube/gi) ?? []).length;

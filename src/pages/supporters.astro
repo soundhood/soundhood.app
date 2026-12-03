@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { sinceMonth, supporters } from "../data/supporters";
+import { EMAIL } from "../data/site";
+---
+
+<Base title="Soundhood supporters" description="The people who support the work on Soundhood and asked to be named here.">
+  <PageHero over="Supporters" title="The people who support the work.">
+    <p class="lead lead-wide">Names are here only when their owner asks. The newest comes first.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap narrow col-28">
+      {
+        supporters.length ? (
+          <ul class="names">
+            {supporters.map((s) => (
+              <li class="notrow">
+                <div>
+                  <p class="strong">
+                    {s.url ? (
+                      <a class="tap" href={s.url} rel="nofollow noopener" data-supporter>
+                        {s.name}
+                      </a>
+                    ) : (
+                      s.name
+                    )}
+                  </p>
+                  <p class="muted">Since {sinceMonth(s.since)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="lead">Nobody yet. The first name here will have been very early.</p>
+        )
+      }
+      <div class="col-16">
+        <p class="small measure">
+          If you support the work and want your name on this list, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, with a link if you
+          like.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="/support/">Support the work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
