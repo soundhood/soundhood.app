@@ -91,7 +91,7 @@ screens, so the site keeps the canvas's.
 
 | Item | Why open | Owner's? | Since |
 |---|---|---|---|
-| Lighthouse at phone width has a thin margin | every page scores 100 in all four when the middle one of three runs counts (4 December 2026, `tools/lighthouse.mjs`); on a busy PC a single run has given one page or another 99 for performance | no | 2026-12-04 |
+| A single Lighthouse run can fall short | every page scores 100 in all four when the middle one of three runs counts (4 December 2026, `tools/lighthouse.mjs`); 47 of those 48 runs gave 100 for performance and one gave 97 (Home at 1440, the very first); earlier single runs on a busy PC gave 99 on a phone page | no | 2026-12-04 |
 | The frame rate on a weak machine or a real phone | measured in Chrome with a strong graphics card: about 144 frames a second at rest (`tools/motion-check.mjs`); with the processor slowed to a quarter, 103 at rest, 87 under the pointer, 65 while scrolling. No real phone, no weak graphics card | yes | 2026-12-03 |
 | Firefox and Safari | built for them (fallbacks for newer colour functions), tried in Chromium only | no | 2026-12-03 |
 | The menu names in docs/DEPLOY.md | from Netlify's help pages, not tried; how GitHub gives Netlify one repository was not found there | yes | 2026-12-04 |
