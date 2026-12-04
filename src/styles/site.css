@@ -169,8 +169,9 @@ img {
     background: var(--bg-0);
   }
 }
+/* A little further than its own height: the knob hangs below its edge. */
 .topbar.is-hidden {
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - 4px));
 }
 /* A keyboard that reaches into the hidden bar brings it back. */
 .topbar:has(:focus-visible) {
@@ -453,7 +454,32 @@ a.small:hover,
   max-width: 720px;
 }
 
-/* Sections */
+/* Sections. What is far below the window is laid out when it comes near, not before: on a slow phone
+   that takes a good third off the first moment. Until then it is taken to be about this high. */
+.section,
+.section-tight,
+.band,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+.band {
+  contain-intrinsic-size: auto 300px;
+}
+.section-tight {
+  contain-intrinsic-size: auto 170px;
+}
+.footer {
+  contain-intrinsic-size: auto 400px;
+}
+@media print {
+  .section,
+  .section-tight,
+  .band,
+  .footer {
+    content-visibility: visible;
+  }
+}
 .section {
   padding: 96px 0;
   border-top: 1px solid var(--line);

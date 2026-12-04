@@ -12,7 +12,6 @@ table when it is verified or decided.
 | The app's public repository is at 0.2.1 | the site describes 0.3.10 from `feat/owner-round-1`, which is not on GitHub. Until it is, "Source", the owner's guide and the LICENSE a visitor finds there are the old ones, or missing | yes | 2026-12-03 |
 | No published release | the installer of 0.3.10 is built on the owner's PC and not on GitHub, which answers 404 for the latest release; so Download says it is built and not published yet. A release needs the 0.3.10 source on GitHub first: its tag starts the app's release workflow, which makes a draft to publish by hand. Before the tag: merge `site/hooks` into what is tagged (GitHub takes a release's workflow from the tagged commit) and set the secret `SITE_DEPLOY_HOOK`, or publishing will not rebuild the site. After publishing: `npm run release:fallback`, so that a busy GitHub never empties the page | yes | 2026-12-03 |
 | The GitHub Sponsors and Ko-fi addresses | placeholders until both handles are confirmed (`src/data/site.ts`). Fees of 0% are the owner's statement; nothing in the app's repository says so | yes | 2026-12-03 |
-| hello@soundhood.app receives no mail today | the domain has no mail record (MX) at all, looked up on 4 December 2026; the address is on every page. `docs/DEPLOY.md` says what to do | yes | 2026-12-03 |
 | The order and the three things under "Where it goes" | the owner's own plan; the repository does not name it | yes | 2026-12-03 |
 | The lowest Android version | `minSdk` is 24 (Android 7), but the app asks for file access only from Android 11 on (`MainActivity.kt`). The canvas said Android 10. The page names none | yes | 2026-12-03 |
 | The lowest Windows version | nothing in the repository names one; the canvas said Windows 10. The page says what the repository says: it uses WebView2, built into Windows 11 | yes | 2026-12-03 |
@@ -81,6 +80,7 @@ screens, so the site keeps the canvas's.
 | sizes in px | in rem | the text follows the reader's own text size |
 | 40 px side margins in some sections on a phone, 20 in the others | 20 everywhere | an inline style beat the phone rule |
 | three columns down to 721 px | two, then one | "Download for Windows" was cut |
+| the hidden bar's knob sticks out by two pixels at the top | it is out of sight | found on a picture |
 | the bar stays hidden after scrolling up slowly | it comes back | small steps now add up, and at the top it always shows |
 | the pointer makes the browser measure the page four times a move | once | on a slowed processor the hero went from 31 to 87 frames a second |
 | with large text the menu ran off the page | it wraps | the app's layout survives 130 % text |
@@ -91,7 +91,10 @@ screens, so the site keeps the canvas's.
 
 | Item | Why open | Owner's? | Since |
 |---|---|---|---|
+| Lighthouse at phone width has a thin margin | every page scores 100 in all four when the middle one of three runs counts (4 December 2026, `tools/lighthouse.mjs`); on a busy PC a single run has given one page or another 99 for performance | no | 2026-12-04 |
 | The frame rate on a weak machine or a real phone | measured in Chrome with a strong graphics card: about 144 frames a second at rest (`tools/motion-check.mjs`); with the processor slowed to a quarter, 103 at rest, 87 under the pointer, 65 while scrolling. No real phone, no weak graphics card | yes | 2026-12-03 |
 | Firefox and Safari | built for them (fallbacks for newer colour functions), tried in Chromium only | no | 2026-12-03 |
+| The menu names in docs/DEPLOY.md | from Netlify's help pages, not tried; how GitHub gives Netlify one repository was not found there | yes | 2026-12-04 |
+| A published release waking the site | the workflow in `site/hooks` and the build hook have not run yet | yes | 2026-12-04 |
 | The headers on Netlify | tried with a local server that reads the same files; not on Netlify | yes | 2026-12-03 |
 | Without JavaScript the reveal drifts | the brief says both that it drifts and that it then sits still; the drift is CSS, so it drifts | yes | 2026-12-03 |
