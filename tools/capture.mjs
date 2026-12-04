@@ -38,6 +38,8 @@ for (const width of [1440, 390]) {
     await page.goto(url + PATHS[name], { waitUntil: "load" });
     // Every picture, also the ones below the fold.
     await page.evaluate(async () => {
+      // The parts below the window are laid out late; a picture of the whole page needs them now.
+      for (const part of document.querySelectorAll(".section, .section-tight, .band, .footer")) part.style.contentVisibility = "visible";
       for (const img of document.images) img.loading = "eager";
       await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
       await document.fonts.ready;

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Lighthouse on the built pages, at 1440 and 390 px, with the real headers. Saves the reports under
-// docs/evidence/site/lighthouse/ and fails below 100. Run by hand: the numbers depend on the machine.
+// docs/evidence/site/lighthouse/ and fails below 100. Each page is measured three times and the middle one
+// counts and is saved, as Lighthouse's own advice is: a busy machine makes a single run wobble. Run by hand.
 //
 //   node tools/lighthouse.mjs [home,download,...]
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -25,7 +26,11 @@ for (const name of names) {
       width === 1440
         ? { ...desktopConfig, settings: { ...desktopConfig.settings, ...settings, screenEmulation: { mobile: false, width: 1440, height: 900, deviceScaleFactor: 1, disabled: false } } }
         : { extends: "lighthouse:default", settings: { ...settings, screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 2, disabled: false } } };
-    const { lhr } = await lighthouse(url + PATHS[name], { port: chrome.port, logLevel: "error" }, config);
+    const runs = [];
+    for (let i = 0; i < 3; i++) runs.push((await lighthouse(url + PATHS[name], { port: chrome.port, logLevel: "error" }, config)).lhr);
+    runs.sort((a, b) => a.categories.performance.score - b.categories.performance.score);
+    const lhr = runs[1];
+    const three = runs.map((r) => Math.round(r.categories.performance.score * 100)).join(", ");
     // The report without the pictures of the page inside it, and without this machine's address.
     delete lhr.fullPageScreenshot;
     delete lhr.i18n;
@@ -35,7 +40,7 @@ for (const name of names) {
     writeFileSync(path.join(out, `${name}-${width}.json`), text + "\n");
     const scores = Object.values(lhr.categories).map((c) => [c.title, Math.round(c.score * 100)]);
     if (scores.some(([, s]) => s < 100)) below++;
-    console.log(`${name} at ${width}: ${scores.map(([t, s]) => `${t} ${s}`).join(", ")}`);
+    console.log(`${name} at ${width}: ${scores.map(([t, s]) => `${t} ${s}`).join(", ")} (performance of the three runs: ${three})`);
     for (const c of Object.values(lhr.categories)) {
       for (const r of c.auditRefs) {
         const a = lhr.audits[r.id];

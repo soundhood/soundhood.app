@@ -26,5 +26,5 @@ published: `download-windows` and `changelog-windows` (with the app's own change
 
 ## lighthouse
 
-`tools/lighthouse.mjs`: one report per page and width, without the pictures inside it. Measured on the
+`tools/lighthouse.mjs`: one report per page and width, the middle one of three runs, without the pictures inside it. Measured on the
 owner's PC against the built site with its real headers; the address is written as soundhood.app.

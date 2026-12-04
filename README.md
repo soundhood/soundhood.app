@@ -23,5 +23,6 @@ npm run serve    # the built site with its real headers, on http://localhost:432
   `npm run sync:shots`.
 - `src/data/release.ts`: the latest published release, read from GitHub while building.
 - `design/`: the approved design (a Claude Design canvas), for reference.
+- `docs/DEPLOY.md`: putting the site online, for someone who does not code.
 - `docs/OPEN.md`: what is not verified or not decided. `docs/evidence/site/`: pictures of the pages.
 - `tools/`: the lints. Every one of them runs in `npm run check`.
