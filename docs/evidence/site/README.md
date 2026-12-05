@@ -24,6 +24,12 @@ Every page, as it is today: `home`, `download`, `how-it-works`, `support`, `supp
 `legal` and `404`, each at 1440 and 390. Two more, as they will be once the Windows installer of 0.3.10 is
 published: `download-windows` and `changelog-windows` (with the app's own changelog at the pinned commit).
 
+## step-5: Download before the first release
+
+The owner asked for the three cards of the canvas before the first release too. `download` is today's page:
+each card with its install notes, "Comes with the first release" where its button will be. `download-windows`
+and `download-sample` are the same page with a release, as in step 3. `support` checks that nothing else moved.
+
 ## lighthouse
 
 `tools/lighthouse.mjs`: one report per page and width, the middle one of three runs, without the pictures inside it. Measured on the
