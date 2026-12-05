@@ -2,8 +2,9 @@
 import Base from "../layouts/Base.astro";
 import Hood from "../components/Hood.astro";
 import Icon from "../components/Icon.astro";
+import Waiting from "../components/Waiting.astro";
 import { downloads, latestRelease, longDate, readChecksums } from "../data/release";
-import { RELEASES, REPO } from "../data/site";
+import { RELEASES } from "../data/site";
 
 const release = await latestRelease();
 const files = downloads(release);
@@ -26,6 +27,12 @@ const platforms = [files.windows, files.android, files.appimage ?? files.deb].fi
 const names = [files.windows && "Windows", files.android && "Android", (files.appimage || files.deb) && "Linux"].filter(Boolean);
 const heading = platforms === 3 ? "Free, and three ways to get it." : `Free, for ${names.join(" and ")}.`;
 const shown = platforms > 0;
+// Before the first release (or with a release that holds no file this page knows) every card is shown,
+// with its install notes, and a pointer to the Releases page where its button will be.
+const waiting = !(release && shown);
+const show = { windows: waiting || !!files.windows, android: waiting || !!files.android, linux: waiting || !!(files.appimage || files.deb) };
+const count = Object.values(show).filter(Boolean).length;
+const linuxKinds = waiting ? "AppImage and .deb" : [files.appimage && "AppImage", files.deb && ".deb"].filter(Boolean).join(" and ");
 const ways = [
   (!shown || files.windows || files.deb) && "run the installer",
   (!shown || files.android) && "open the APK",
@@ -85,7 +92,7 @@ const faq = [
     <section class="wrap hero-text">
       <p class="overline">Download</p>
       {
-        release && platforms > 0 ? (
+        !waiting && release ? (
           <>
             <h1 class="display w-920">{heading}</h1>
             <p class="lead">
@@ -105,10 +112,10 @@ const faq = [
             <p class="lead">
               {strange
                 ? "The latest release holds no file this page knows. Everything in it is on the project's GitHub Releases page."
-                : "The Windows installer is built. It is listed here as soon as it is on the project's GitHub Releases page."}
+                : "The first release is not published yet. When it is, each card below gets its download button, straight from the project's GitHub Releases page."}
             </p>
             <div class="row-12 gap-8">
-              <span class="badge">{strange ? `Latest ${release.version}` : "First release coming"}</span>
+              <span class="badge">{strange ? `Latest ${release!.version}` : "First release coming"}</span>
               <a class="small" href={RELEASES}>
                 The Releases page
               </a>
@@ -120,103 +127,104 @@ const faq = [
   </div>
 
   <section class="wrap section-open" aria-label="Files">
-    {
-      release && platforms > 0 ? (
-        <div class:list={[platforms === 3 ? "grid3 grid3-flat" : "grid2"]}>
-          {files.windows && (
-            <div class="card-flat">
-              <Icon name="screen" />
-              <div class="col-4">
-                <h2 class="h3">Windows</h2>
-                <p class="small">Installer, 64-bit. Uses WebView2, which is built into Windows 11.</p>
-              </div>
-              <a class="btn btn-primary" href={files.windows.url}>Download for Windows</a>
-              <p class="mono">{files.windows.name}</p>
-              <div class="note note-warn">
-                <Icon name="warning" small />
-                <p>
-                  The installer is not code-signed, so Windows shows "Windows protected your PC". Click More info, then Run anyway. To
-                  check the file, run Get-FileHash on it in PowerShell and compare the SHA-256 with{" "}
-                  {files.windows.sha256 ? "this one" : "the one on the release page"}.
-                </p>
-              </div>
-              {files.windows.sha256 && <p class="mono">SHA-256 {files.windows.sha256}</p>}
-              <div class="note">
-                <Icon name="info" small />
-                <p>
-                  Adding music from a link also needs ffmpeg, installed where Windows can find it (on your PATH). The installer does not
-                  carry it.
-                </p>
-              </div>
+    <div class:list={[count === 3 ? "grid3 grid3-flat" : "grid2"]}>
+      {
+        show.windows && (
+          <div class="card-flat">
+            <Icon name="screen" />
+            <div class="col-4">
+              <h2 class="h3">Windows</h2>
+              <p class="small">Installer, 64-bit. Uses WebView2, which is built into Windows 11.</p>
             </div>
-          )}
-          {files.android && (
-            <div class="card-flat">
-              <Icon name="phone" />
-              <div class="col-4">
-                <h2 class="h3">Android</h2>
-                <p class="small">APK, 64-bit.</p>
-              </div>
-              <a class:list={["btn", files.windows ? "btn-secondary" : "btn-primary"]} href={files.android.url}>Download for Android</a>
-              <p class="mono">{files.android.name}</p>
-              <div class="note">
-                <Icon name="info" small />
-                <p>
-                  Android asks you to allow installs from this source once. For automatic updates, add this project's GitHub page to
-                  Obtainium. Soundhood is not on Google Play and not yet on F-Droid.
-                </p>
-              </div>
-              {files.android.sha256 && <p class="mono">SHA-256 {files.android.sha256}</p>}
-            </div>
-          )}
-          {(files.appimage || files.deb) && (
-            <div class="card-flat">
-              <Icon name="terminal" />
-              <div class="col-4">
-                <h2 class="h3">Linux</h2>
-                <p class="small">
-                  {[files.appimage && "AppImage", files.deb && ".deb"].filter(Boolean).join(" and ")}, 64-bit, built on Ubuntu 24.04.
-                </p>
-              </div>
-              <div class="btn-stack">
-                {files.appimage && (
-                  <a class="btn btn-secondary" href={files.appimage.url}>AppImage</a>
-                )}
-                {files.deb && (
-                  <a class:list={["btn", files.appimage ? "btn-ghost" : "btn-secondary"]} href={files.deb.url}>.deb package</a>
-                )}
-              </div>
-              <p class="mono">{(files.appimage ?? files.deb)!.name}</p>
-              <div class="note">
-                <Icon name="info" small />
-                <p>
-                  {files.appimage && "The AppImage needs to be marked executable once. "}The release workflow builds the Linux files; the
-                  finished packages have not been tested. Adding music from a link also needs ffmpeg, installed where the system
-                  can find it (on your PATH).
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      ) : (
-        <div class="card-flat narrow">
-          <Icon name="info" />
-          <div class="col-6">
-            <h2 class="h3">{strange ? "The files are on GitHub" : "Not published yet"}</h2>
-            {!strange && (
-              <p class="muted">
-                The Windows installer comes with the first release. An Android APK, and an AppImage and a .deb for Linux, are shown when
-                they are on the Releases page too. Until then, the source is on GitHub.
-              </p>
+            {files.windows ? (
+              <>
+                <a class="btn btn-primary" href={files.windows.url}>Download for Windows</a>
+                <p class="mono">{files.windows.name}</p>
+              </>
+            ) : (
+              <Waiting />
             )}
+            <div class="note note-warn">
+              <Icon name="warning" small />
+              <p>
+                The installer is not code-signed, so Windows shows "Windows protected your PC". Click More info, then Run anyway. To check
+                the file, run Get-FileHash on it in PowerShell and compare the SHA-256 with{" "}
+                {files.windows?.sha256 ? "this one" : "the one on the release page"}.
+              </p>
+            </div>
+            {files.windows?.sha256 && <p class="mono">SHA-256 {files.windows.sha256}</p>}
+            <div class="note">
+              <Icon name="info" small />
+              <p>
+                Adding music from a link also needs ffmpeg, installed where Windows can find it (on your PATH). The installer does not carry
+                it.
+              </p>
+            </div>
           </div>
-          <div class="btn-row">
-            <a class="btn btn-secondary" href={RELEASES}>Open the Releases page</a>
-            <a class="btn btn-ghost" href={REPO}>See the source</a>
+        )
+      }
+      {
+        show.android && (
+          <div class="card-flat">
+            <Icon name="phone" />
+            <div class="col-4">
+              <h2 class="h3">Android</h2>
+              <p class="small">APK, 64-bit.</p>
+            </div>
+            {files.android ? (
+              <>
+                <a class:list={["btn", files.windows ? "btn-secondary" : "btn-primary"]} href={files.android.url}>Download for Android</a>
+                <p class="mono">{files.android.name}</p>
+              </>
+            ) : (
+              <Waiting />
+            )}
+            <div class="note">
+              <Icon name="info" small />
+              <p>
+                Android asks you to allow installs from this source once. For automatic updates, add this project's GitHub page to
+                Obtainium. Soundhood is not on Google Play and not yet on F-Droid.
+              </p>
+            </div>
+            {files.android?.sha256 && <p class="mono">SHA-256 {files.android.sha256}</p>}
           </div>
-        </div>
-      )
-    }
+        )
+      }
+      {
+        show.linux && (
+          <div class="card-flat">
+            <Icon name="terminal" />
+            <div class="col-4">
+              <h2 class="h3">Linux</h2>
+              <p class="small">{linuxKinds}, 64-bit, built on Ubuntu 24.04.</p>
+            </div>
+            {files.appimage || files.deb ? (
+              <>
+                <div class="btn-stack">
+                  {files.appimage && (
+                    <a class="btn btn-secondary" href={files.appimage.url}>AppImage</a>
+                  )}
+                  {files.deb && (
+                    <a class:list={["btn", files.appimage ? "btn-ghost" : "btn-secondary"]} href={files.deb.url}>.deb package</a>
+                  )}
+                </div>
+                <p class="mono">{(files.appimage ?? files.deb)!.name}</p>
+              </>
+            ) : (
+              <Waiting />
+            )}
+            <div class="note">
+              <Icon name="info" small />
+              <p>
+                {(waiting || files.appimage) && "The AppImage needs to be marked executable once. "}The release workflow builds the Linux
+                files; the finished packages have not been tested. Adding music from a link also needs ffmpeg, installed where the system
+                can find it (on your PATH).
+              </p>
+            </div>
+          </div>
+        )
+      }
+    </div>
     <p class="small gap-above">
       {shown && missing.length > 0 && `${missing.join(" and ")}: not on the Releases page yet. `}Mac and iPhone: planned. Nothing appears here before it is on the Releases page.
     </p>
