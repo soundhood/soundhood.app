@@ -84,6 +84,7 @@ screens, so the site keeps the canvas's.
 | 40 px side margins in some sections on a phone, 20 in the others | 20 everywhere | an inline style beat the phone rule |
 | three columns down to 721 px | two, then one | "Download for Windows" was cut |
 | the hidden bar's knob sticks out by two pixels at the top | it is out of sight | found on a picture |
+| a reading-progress line along the top bar | none | the bar hides while scrolling down, so the line was out of sight when it mattered; the owner had it taken out (5 December 2026), the page's scrollbar shows the same |
 | the bar stays hidden after scrolling up slowly | it comes back | small steps now add up, and at the top it always shows |
 | the pointer makes the browser measure the page four times a move | once | on a slowed processor the hero went from 31 to 87 frames a second |
 | with large text the menu ran off the page | it wraps | the app's layout survives 130 % text |

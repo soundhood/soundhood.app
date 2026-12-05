@@ -1,8 +1,7 @@
 // The one script of the site. It runs inline, at the end of the body, on every page. Without it the
 // page is complete: the drift, the breathing, the pulse and the spinning discs are CSS.
 //
-// The top bar: --sp is how far the page is read, is-scrolled shows the knob of that line, is-hidden
-// takes the bar away on the way down and brings it back on the way up.
+// The top bar: is-hidden takes it away on the way down and brings it back on the way up.
 // The discs: their spin never stops; scrolling, and quick pointer moves, push its rate up like a
 // hand on a record, and it eases back to 1.
 // The hood: the pointer (or, with none, the scroll position) writes a target --px/--py and an
@@ -10,7 +9,6 @@
 (function () {
   var d = document;
   var w = window;
-  var root = d.documentElement;
   var bar = d.querySelector(".topbar");
   var bg = d.querySelector(".hoodbg");
   var still = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,8 +73,6 @@
       var y = w.scrollY;
       var moved = y - last;
       if (bar) {
-        set(bar, "sp", Math.min(100, (y / Math.max(1, root.scrollHeight - root.clientHeight)) * 100) + "%");
-        bar.classList.toggle("is-scrolled", y > 8);
         // Counted from where the bar last answered, so many small steps add up like one big one.
         if (Math.abs(y - turned) > 6 || y < 97) {
           bar.classList.toggle("is-hidden", y > turned && y > 96);
