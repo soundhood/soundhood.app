@@ -92,9 +92,9 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["phone width", 390
   note("the discs settle", (await rate()) === 1, `rate ${await rate()}`);
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(120);
-  const top = () => page.evaluate(() => ({ cls: document.querySelector(".topbar").className, sp: document.querySelector(".topbar").style.getPropertyValue("--sp") }));
+  const top = () => page.evaluate(() => ({ cls: document.querySelector(".topbar").className }));
   let t = await top();
-  note("scrolling down hides the bar and fills the line", /is-hidden/.test(t.cls) && /is-scrolled/.test(t.cls) && parseFloat(t.sp) > 5, JSON.stringify(t));
+  note("scrolling down hides the bar", /is-hidden/.test(t.cls), JSON.stringify(t));
   note("scrolling pushes the discs, at most 16 times", (await rate()) > 1 && (await rate()) <= 16, `rate ${(await rate()).toFixed(1)}`);
   await page.mouse.wheel(0, -200);
   await page.waitForTimeout(120);

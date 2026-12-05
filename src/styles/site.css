@@ -149,11 +149,8 @@ img {
 }
 
 /* Top bar: sticky, heavily blurred over whatever scrolls under it, hides on scroll down and returns
-   on scroll up (the script toggles .is-hidden). Along its bottom edge a purple reading-progress line
-   with a lilac knob: the app's slider, used as the page's scrubber. The line is as wide as the page
-   and slides in from the left, so reading only ever moves it (a transform), never resizes it. */
+   on scroll up (the script toggles .is-hidden). The page's own scrollbar shows how far it is read. */
 .topbar {
-  --sp: 0%;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -169,38 +166,12 @@ img {
     background: var(--bg-0);
   }
 }
-/* A little further than its own height: the knob hangs below its edge. */
 .topbar.is-hidden {
-  transform: translateY(calc(-100% - 4px));
+  transform: translateY(-100%);
 }
 /* A keyboard that reaches into the hidden bar brings it back. */
 .topbar:has(:focus-visible) {
   transform: none;
-}
-.topbar .progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--purple);
-  transform: translateX(calc(var(--sp) - 100%));
-  pointer-events: none;
-}
-.topbar .progress::after {
-  content: "";
-  position: absolute;
-  right: -4px;
-  top: -3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--lilac);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.topbar.is-scrolled .progress::after {
-  opacity: 1;
 }
 .nav {
   display: flex;
@@ -1063,7 +1034,6 @@ a.small:hover,
   .btn:active {
     transform: none;
   }
-  .topbar .progress::after,
   .btn::after {
     transition-duration: 0.12s;
   }
