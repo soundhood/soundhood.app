@@ -1,4 +1,36 @@
 {
   "about": "Used when GitHub does not answer while the site is built. The last release known, or null before the first one. Refreshed by npm run release:fallback.",
-  "release": null
+  "release": {
+    "tag_name": "v0.3.11",
+    "published_at": "2026-12-05T13:01:05Z",
+    "html_url": "https://github.com/soundhood/soundhood/releases/tag/v0.3.11",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "soundhood-0.3.11.apk",
+        "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.3.11/soundhood-0.3.11.apk",
+        "digest": "sha256:fe9b57db755d91169d7a5a3a11e95285d662d8c11b7d14c3ebd893a3022227b0",
+        "state": "uploaded"
+      },
+      {
+        "name": "Soundhood_0.3.11_amd64.AppImage",
+        "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.3.11/Soundhood_0.3.11_amd64.AppImage",
+        "digest": "sha256:7920fe257ef25b4af41b7529eb0bc85c6035ffe65b5eb07794ed9a42e2bc7c80",
+        "state": "uploaded"
+      },
+      {
+        "name": "Soundhood_0.3.11_amd64.deb",
+        "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.3.11/Soundhood_0.3.11_amd64.deb",
+        "digest": "sha256:1f9228f11eb2fb497c5590d872e5e8781c2e9c900624f73a8337de59dd62b7fe",
+        "state": "uploaded"
+      },
+      {
+        "name": "Soundhood_0.3.11_x64-setup.exe",
+        "browser_download_url": "https://github.com/soundhood/soundhood/releases/download/v0.3.11/Soundhood_0.3.11_x64-setup.exe",
+        "digest": "sha256:420b4db13a0120b120e7d5b9231b35732a5eace4c1d2a29096010a7fc1ad78d1",
+        "state": "uploaded"
+      }
+    ]
+  }
 }
