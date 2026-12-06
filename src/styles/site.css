@@ -1338,3 +1338,101 @@ a.small:hover,
 .waiting .small {
   align-self: center;
 }
+
+/* Paper. On screen the site is light text on a dark ground, and a printer leaves the ground out, so
+   on paper the text is dark on white, and what only moves or decorates stays off. The ink is a
+   token, as every colour on screen: the app's darkest ground, --bg-0 (measured on paper by
+   tools/lint/contrast.mjs, allowed only here by tools/lint/site-colours.mjs). */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  *,
+  *::before,
+  *::after {
+    color: var(--bg-0) !important;
+    background: transparent !important;
+    border-color: color-mix(in srgb, var(--bg-0) 24%, transparent) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transition: none !important;
+  }
+  /* The hood behind the hero, the bar that follows the scroll and the way past it. The hood would
+     also leave a printer with an empty page in Chrome. */
+  .hoodbg,
+  .topbar,
+  .skip,
+  .faq summary .icon-sm {
+    display: none !important;
+  }
+  /* The mark is drawn in aqua (hood.css), which is all but white on paper. */
+  .mark-still path {
+    stroke: currentColor !important;
+  }
+  .hero {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .hero-text {
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+  .section,
+  .band {
+    padding: 32px 0;
+  }
+  /* A row whose picture stays off is its words alone, in one column. */
+  .split,
+  .split-rev {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "media" "body";
+  }
+  .split-head,
+  .split-body {
+    align-self: auto;
+  }
+  /* A button is a link on paper. */
+  .btn {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    justify-content: flex-start;
+    text-decoration: underline;
+  }
+  a {
+    text-decoration: underline;
+  }
+  /* Paper cannot follow a link, so an outside one says where it goes. A button keeps its glow in
+     ::after, out of the flow; on paper that is where the address goes. The gap is a margin, as a
+     space at the start of a flex item is dropped. */
+  main a[href^="https://"]::after {
+    content: "(" attr(href) ")";
+    position: static;
+    inset: auto;
+    margin-left: 0.3em;
+    opacity: 1;
+    font-size: 0.85em;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  /* Every answer of a list of questions, open or not. */
+  details::details-content {
+    content-visibility: visible;
+  }
+  h1,
+  h2,
+  h3,
+  summary {
+    break-after: avoid;
+  }
+  img,
+  .card,
+  .card-flat,
+  .notrow,
+  .step,
+  .faq details,
+  tr {
+    break-inside: avoid;
+  }
+}

@@ -85,14 +85,21 @@ export function rawColours(text, { file = "x.css" } = {}) {
 }
 
 const TEXT_COLOURS = /^(?:var\(--(?:fg-0|fg-1|aqua|lilac|warn|danger|aqua-ink)\)|inherit|currentcolor)$/i;
+/** The ink of a printed page: the darkest ground, measured on paper. Dark on the dark screen, so only in print. */
+const PRINT_INK = /^var\(--bg-0\)$/i;
+const PRINT_BLOCK = /@media\s+(?:only\s+)?print\b[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/gi;
 
 /** Text colours the contrast lint has not measured, and tokens set again, in one stylesheet. */
 export function unmeasured(css) {
   const line = lineLocator(css);
   const code = blank(withoutComments(css, "css"), /@supports[^{]*/g);
+  const print = [...code.matchAll(PRINT_BLOCK)].map((m) => [m.index, m.index + m[0].length]);
   const out = [];
   for (const m of code.matchAll(/(?<![\w-])color\s*:\s*([^;}]+)/g)) {
-    if (!TEXT_COLOURS.test(m[1].trim())) out.push({ line: line(m.index), rule: "text-colour", message: `${m[1].trim()} is not a measured text colour` });
+    const value = m[1].trim().replace(/\s*!important$/i, "");
+    if (TEXT_COLOURS.test(value)) continue;
+    if (PRINT_INK.test(value) && print.some(([a, b]) => m.index >= a && m.index < b)) continue;
+    out.push({ line: line(m.index), rule: "text-colour", message: `${m[1].trim()} is not a measured text colour` });
   }
   for (const m of code.matchAll(/(--(?:bg-\d|fg-\d|fg-disabled|line(?:-strong)?|aqua(?:-ink|-dim)?|purple|lilac(?:-dim)?|warn|danger(?:-dim)?|ok|scrollbar))\s*:/g)) {
     out.push({ line: line(m.index), rule: "token-again", message: `${m[1]} is set again outside tokens.css` });
