@@ -16,7 +16,8 @@ interface Props {
 }
 const { title, description, current, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site).href;
-const og = new URL("/og.png", Astro.site).href;
+// The number changes when the picture does, so apps that keep an old copy fetch the new one.
+const og = new URL("/og.png?v=2", Astro.site).href;
 ---
 
 <!doctype html>
