@@ -1,23 +1,31 @@
 ---
 // A real screenshot in a plain frame. The browser picks a WebP of the right size; the PNG original is
 // the fallback. Pictures and their sources: src/data/shots.json, made by scripts/sync-shots.mjs.
+//
+// `only` names the one kind of screen it is shown on (src/data/screens.ts). Everywhere else it is
+// hidden, and its first source gives the browser a blank picture written into the page, so nothing is
+// downloaded.
 import data from "../data/shots.json";
+import { NOTHING, OUTSIDE, type Screen } from "../data/screens";
 interface Props {
   name: keyof typeof data.shots;
   alt: string;
-  frame: "win" | "phone";
-  /** How wide the picture is shown, for the browser's choice. */
+  frame: "win" | "tablet" | "phone";
+  /** How wide the picture is shown, for the browser's choice. Only its own kind of screen matters. */
   sizes: string;
   /** True for a picture on the first screen: fetched at once. */
   first?: boolean;
+  /** The kind of screen it is shown on. Every kind if not given. */
+  only?: Screen;
   class?: string;
 }
-const { name, alt, frame, sizes, first = false, class: extra } = Astro.props;
+const { name, alt, frame, sizes, first = false, only, class: extra } = Astro.props;
 const shot = data.shots[name];
+if (!shot) throw new Error(`Shot: no picture called ${name} in src/data/shots.json`);
 const srcset = shot.webp.map((w) => `${w.src} ${w.width}w`).join(", ");
 ---
 
-<div class:list={[extra, `frame-${frame}`]}>
+<div class:list={[extra, `frame-${frame}`, only && `only-${only}`]}>
   {
     frame === "win" && (
       <div class="bar" aria-hidden="true">
@@ -28,6 +36,7 @@ const srcset = shot.webp.map((w) => `${w.src} ${w.width}w`).join(", ");
     )
   }
   <picture>
+    {only && <source media={OUTSIDE[only]} srcset={NOTHING} />}
     <source type="image/webp" srcset={srcset} sizes={sizes} />
     <img
       src={shot.png}

@@ -10,16 +10,25 @@ import { APP_COMMIT, SITE_ROOT, appFile, requireAppRepo, sha256, writeCopies } f
 requireAppRepo();
 
 const SUITE = "tools/screenshot/__screenshots__/win32";
+/** The widths of a phone's picture (780 by 1688) and a tablet's (1668 by 2388) a browser may choose from. */
+const PHONE = [780, 560, 390, 240];
+const TABLET = [1668, 1200, 834, 600, 420];
 /** name on the site, where it comes from, and the widths a browser may choose from. */
 const SHOTS = [
   { name: "playing-pc", from: `${SUITE}/1920x1080-playing.png`, widths: [1920, 1360, 960, 680, 390] },
-  { name: "playing-phone", from: `${SUITE}/390x844-playing.png`, widths: [390, 240] },
   { name: "tracks-pc", from: `${SUITE}/1280x800-tracks.png`, widths: [1280, 960, 680, 390] },
   { name: "playlists-pc", from: `${SUITE}/1280x800-playlists.png`, widths: [1280, 960, 680, 390] },
-  { name: "playlists-phone", from: `${SUITE}/390x844-playlists.png`, widths: [390, 240] },
   { name: "equalizer-pc", from: `${SUITE}/1280x800-equalizer.png`, widths: [1280, 960, 680, 390] },
+  // The same screens on a phone and a tablet, each shown to a visitor on one. The suite's own tests,
+  // photographed with twice the pixels so they stay sharp there (scripts/device-pictures.config.mjs).
+  ...["playing", "tracks", "playlists", "equalizer"].flatMap((screen) => [
+    { name: `${screen}-phone`, from: `design/devices/390x844-${screen}.png`, own: true, widths: PHONE },
+    { name: `${screen}-tablet`, from: `design/devices/834x1194-${screen}.png`, own: true, widths: TABLET },
+  ]),
   // Not in the suite: the app's own screen with a made-up song, taken by scripts/lyrics-picture.spec.mjs.
   { name: "lyrics-pc", from: "design/lyrics-placeholder.png", own: true, widths: [843, 680, 440] },
+  { name: "lyrics-phone", from: "design/lyrics-placeholder-phone.png", own: true, widths: PHONE },
+  { name: "lyrics-tablet", from: "design/lyrics-placeholder-tablet.png", own: true, widths: TABLET },
 ];
 const OUT = "public/shots";
 

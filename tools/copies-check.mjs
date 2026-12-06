@@ -4,12 +4,14 @@
 // originals are read again at the pinned commit and compared too.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { APP_COMMIT, SITE_ROOT, appFile, appRepoAvailable, readCopies, sha256 } from "../scripts/app-source.mjs";
+import { APP_COMMIT, PICTURES_COMMIT, SITE_ROOT, appFile, appRepoAvailable, readCopies, sha256 } from "../scripts/app-source.mjs";
 import { toRepoPath, walkFiles } from "./lint/common.mjs";
 
 const copies = readCopies();
 const problems = [];
 if (copies.app?.commit !== APP_COMMIT) problems.push(`src/data/copies.json was made from ${copies.app?.commit}, the scripts pin ${APP_COMMIT}: run the sync scripts`);
+// The pictures taken here (design/devices/, the lyrics pictures) belong to one app commit too.
+if (PICTURES_COMMIT !== APP_COMMIT) problems.push(`design/devices/ and the lyrics pictures were taken at ${PICTURES_COMMIT.slice(0, 7)}, the scripts pin ${APP_COMMIT.slice(0, 7)}: take them again (scripts/device-pictures.config.mjs) and set PICTURES_COMMIT`);
 
 const here = appRepoAvailable();
 for (const row of copies.files) {

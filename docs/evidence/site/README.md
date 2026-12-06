@@ -30,6 +30,17 @@ The owner asked for the three cards of the canvas before the first release too. 
 each card with its install notes, "Comes with the first release" where its button will be. `download-windows`
 and `download-sample` are the same page with a release, as in step 3. `support` checks that nothing else moved.
 
+## step-8: each device sees its own
+
+The owner asked for the app's pictures in the visitor's own format. Home and How it works at 1440 (a
+desktop: the PC's windows, and on Home the window with the tablet and the phone), 834 (a tablet held
+upright: the tablet layout) and 390 (a phone: the phone layout). A tablet held sideways, wider than
+1023 px but with no pointer that hovers, gets the tablet's pictures too. Each size downloads only its
+own pictures; the hidden ones get a blank picture written into the page. The phone's and the tablet's
+pictures are the app's own visual suite at the pinned commit, its own tests, photographed with twice the
+pixels so they stay sharp on those screens (`scripts/device-pictures.config.mjs`, in `design/devices/`);
+the lyrics among them with a made-up song, by `scripts/lyrics-picture.spec.mjs`.
+
 ## lighthouse
 
 `tools/lighthouse.mjs`: one report per page and width, the middle one of three runs, without the pictures inside it. Measured on the

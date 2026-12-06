@@ -704,8 +704,9 @@ a.small:hover,
   font-size: 0.6875rem;
 }
 
-/* Device frames, drawn in CSS: a window and a phone, no bezels. */
+/* Device frames, drawn in CSS: a window, a tablet and a phone, no bezels. */
 .frame-win,
+.frame-tablet,
 .frame-phone {
   border: 1px solid var(--line-strong);
   overflow: hidden;
@@ -713,6 +714,10 @@ a.small:hover,
 .frame-win {
   border-radius: 12px;
   background: var(--bg-1);
+}
+.frame-tablet {
+  border-radius: 20px;
+  background: var(--bg-0);
 }
 .frame-phone {
   border-radius: 28px;
@@ -735,22 +740,87 @@ a.small:hover,
   display: block;
 }
 .frame-win img,
+.frame-tablet img,
 .frame-phone img {
   width: 100%;
 }
 
-/* Hero proof strip: the window with the phone overlapping its bottom right corner. */
-.proof {
-  position: relative;
-  padding-bottom: 72px;
-  padding-right: 120px;
+/* What only one kind of screen shows (Shot.astro, Devices.astro, the hero's captions), hidden on every
+   other screen. The queries are src/data/screens.ts's OUTSIDE: a phone is up to 720 px, a desktop
+   1024 px or more with a pointer that hovers, a tablet everything else (also one held sideways). */
+@media not all and (max-width: 720px) {
+  .only-phone {
+    display: none;
+  }
 }
-.proof .frame-phone {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(236px, 23%);
-  box-shadow: var(--shadow-float);
+@media (max-width: 720px), (min-width: 1024px) and (hover: hover) {
+  .only-tablet {
+    display: none;
+  }
+}
+@media not all and (min-width: 1024px) and (hover: hover) {
+  .only-desktop {
+    display: none;
+  }
+}
+
+/* One screen of the app on the visitor's kind of device, in the middle of its column. */
+.devices {
+  display: grid;
+  justify-items: center;
+}
+.devices .frame-win {
+  width: 100%;
+}
+.devices .frame-tablet {
+  width: min(100%, 400px);
+}
+.devices .frame-phone {
+  width: min(100%, 280px);
+}
+
+/* Hero proof. On a phone or a tablet, that device alone, in the middle. On a desktop, where there is
+   room for all three, the window with the tablet over its lower left corner and the phone over its
+   lower right. */
+.proof {
+  display: grid;
+  justify-items: center;
+}
+.proof-tablet {
+  width: min(100%, 480px);
+}
+.proof-phone {
+  width: min(100%, 280px);
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .proof {
+    display: block;
+    position: relative;
+    padding: 0 10% 72px 12%;
+  }
+  .proof-tablet,
+  .proof-phone {
+    position: absolute;
+    bottom: 0;
+    box-shadow: var(--shadow-float);
+  }
+  .proof-tablet {
+    left: 0;
+    width: 25%;
+  }
+  .proof-phone {
+    right: 0;
+    width: 19%;
+  }
+}
+/* On paper the page is as wide as the sheet, not as the screen: the picture shown would be another
+   kind's, which was never downloaded. The pictures that follow the kind of screen are left out. After
+   the rules above, and stronger than .hero-proof in hood.css, so this one wins. */
+@media print {
+  .devices,
+  .hero > .hero-proof {
+    display: none;
+  }
 }
 
 /* Feature list rows */
@@ -987,18 +1057,6 @@ a.small:hover,
   .split-head,
   .split-body {
     align-self: auto;
-  }
-  .proof {
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .proof .frame-phone {
-    position: static;
-    width: 220px;
-    align-self: flex-end;
-    box-shadow: none;
   }
   .card,
   .card-flat {

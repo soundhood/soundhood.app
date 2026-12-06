@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Hood from "../components/Hood.astro";
 import Icon, { type IconName } from "../components/Icon.astro";
+import Devices from "../components/Devices.astro";
 import Shot from "../components/Shot.astro";
 
 const cards: { icon: IconName; title: string; badge?: string; text: string }[] = [
@@ -59,7 +60,11 @@ const not = [
   { what: "A tracker.", text: "No accounts, no analytics, no crash reports, no update pings." },
 ];
 
-const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 486px";
+// The hero. On a desktop the window, with the tablet and the phone over its lower corners; on a tablet
+// or a phone that device alone (site.css .proof). Each picture is shown on one kind of screen only.
+const HERO_PC = "(max-width: 1120px) calc(78vw - 64px), 810px";
+const TABLET_ALT = "Soundhood on a tablet: the Playing screen with a large cover, the song's title and artist, and the player bar";
+const PHONE_ALT = "Soundhood on the phone: the full player with a large cover, the song's title and artist, and the controls";
 ---
 
 <Base
@@ -80,18 +85,25 @@ const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 48
       <p class="small">Windows, Android, Linux. Source on GitHub.</p>
     </section>
 
-    <section class="wrap hero-proof" aria-label="Soundhood on the PC and the phone">
+    <section class="wrap hero-proof" aria-label="Pictures of the app">
       <div class="proof">
         <Shot
+          class="proof-pc"
           name="playing-pc"
           frame="win"
+          only="desktop"
           first
-          sizes="(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) calc(100vw - 202px), 918px"
+          sizes={HERO_PC}
           alt="Soundhood on the PC: the Playing screen with a large cover, the song's title and artist, and the player bar"
         />
-        <Shot name="playing-phone" frame="phone" first sizes="236px" alt="Soundhood on the phone: the full player with the same song" />
+        <Shot class="proof-tablet" name="playing-tablet" frame="tablet" only="desktop" first sizes="260px" alt={TABLET_ALT} />
+        <Shot class="proof-phone" name="playing-phone" frame="phone" only="desktop" first sizes="200px" alt={PHONE_ALT} />
+        <Shot class="proof-tablet" name="playing-tablet" frame="tablet" only="tablet" first sizes="480px" alt={TABLET_ALT} />
+        <Shot class="proof-phone" name="playing-phone" frame="phone" only="phone" first sizes="280px" alt={PHONE_ALT} />
       </div>
-      <p class="small center">The same app on the PC and the phone, built from one codebase.</p>
+      <p class="small center only-desktop">The same app on the PC, the tablet and the phone, built from one codebase.</p>
+      <p class="small center only-tablet">Soundhood on a tablet: the same app as on the PC and the phone, built from one codebase.</p>
+      <p class="small center only-phone">Soundhood on the phone: the same app as on the PC and the tablet, built from one codebase.</p>
     </section>
   </div>
 
@@ -139,12 +151,14 @@ const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 48
           <p class="overline">The library</p>
           <h2 class="h2">Tags decide who the artist is. Folders only decide where the file sits.</h2>
         </div>
-        <Shot
+        <Devices
           class="split-media"
-          name="tracks-pc"
-          frame="win"
-          sizes={WIN}
-          alt="An open playlist on the PC: a list of songs with artist, folder and duration"
+          screen="tracks"
+          alt={{
+            pc: "An open playlist on the PC: a list of songs with artist, folder and duration",
+            tablet: "An open playlist on a tablet: a list of songs with artist and duration, beside a rail of icons",
+            phone: "An open playlist on the phone: a list of songs with artist and duration",
+          }}
         />
         <div class="split-body">
           <p class="muted">
@@ -158,12 +172,14 @@ const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 48
           <p class="overline">Playlists</p>
           <h2 class="h2">A playlist is a small text file. It will outlive this app.</h2>
         </div>
-        <Shot
+        <Devices
           class="split-media"
-          name="playlists-pc"
-          frame="win"
-          sizes={WIN}
-          alt="The Playlists screen on the PC: five playlists, four of them with covers"
+          screen="playlists"
+          alt={{
+            pc: "The Playlists screen on the PC: five playlists, four of them with covers",
+            tablet: "The Playlists screen on a tablet: five playlists, four of them with covers",
+            phone: "The Playlists screen on the phone: playlists in two columns, most of them with covers",
+          }}
         />
         <div class="split-body">
           <p class="muted">
@@ -177,16 +193,18 @@ const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 48
           <p class="overline">Sound</p>
           <h2 class="h2">The sound the way you like it, or exactly as recorded.</h2>
         </div>
-        <Shot
+        <Devices
           class="split-media"
-          name="equalizer-pc"
-          frame="win"
-          sizes={WIN}
-          alt="The equaliser sheet on the PC: ten sliders, a preset menu, Reset and Save as"
+          screen="equalizer"
+          alt={{
+            pc: "The equaliser sheet on the PC: ten sliders, a preset menu, Reset and Save as",
+            tablet: "The equaliser sheet on a tablet: ten sliders, a preset menu, Reset and Save as",
+            phone: "The equaliser sheet on the phone: ten sliders, a preset menu, Reset and Save as",
+          }}
         />
         <div class="split-body">
           <p class="muted">
-            A ten-band equaliser with presets and room for your own, on the PC and the phone, each with its own setting. Raise the bass
+            A ten-band equaliser with presets and room for your own, on the PC, the tablet and the phone, each with its own setting. Raise the bass
             and the app turns the whole sound down a little, so that loud parts do not crackle; with strong settings a very loud song
             still may. Turn it off and nothing is touched.
           </p>
@@ -197,12 +215,15 @@ const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 48
           <p class="overline">Lyrics</p>
           <h2 class="h2">The words, in time with the song, from a file you own.</h2>
         </div>
-        <Shot
+        <Devices
           class="split-media split-narrow"
-          name="lyrics-pc"
-          frame="win"
-          sizes="(max-width: 480px) calc(100vw - 42px), 438px"
-          alt="Playing on the PC: the artwork and the song above, the lyrics below with the current line bright"
+          screen="lyrics"
+          pcSizes="438px"
+          alt={{
+            pc: "Playing on the PC: the artwork and the song above, the lyrics below with the current line bright",
+            tablet: "Playing on a tablet: the artwork and the song above, the lyrics below with the current line bright",
+            phone: "Playing on the phone: the lyrics in place of the artwork with the current line bright, the song and its controls below",
+          }}
         />
         <div class="split-body">
           <p class="muted">

@@ -52,6 +52,83 @@
     },
     {
       "group": "shots",
+      "file": "public/shots/equalizer-phone-240.webp",
+      "from": "this repository: design/devices/390x844-equalizer.png",
+      "sourceSha256": "ac6d40d426cf5921106e1e28e47141d36eaa536d687fd21a28699057fc5f4da1",
+      "sha256": "69172da082701ec637facde4ed7f1df16634ee689a4c64c709b6ab7755de7192"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-phone-390.webp",
+      "from": "this repository: design/devices/390x844-equalizer.png",
+      "sourceSha256": "ac6d40d426cf5921106e1e28e47141d36eaa536d687fd21a28699057fc5f4da1",
+      "sha256": "179b0f9677818528791f59d46f6f6ca2e069b4570fb7104b4e25c8f8d793bbe6"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-phone-560.webp",
+      "from": "this repository: design/devices/390x844-equalizer.png",
+      "sourceSha256": "ac6d40d426cf5921106e1e28e47141d36eaa536d687fd21a28699057fc5f4da1",
+      "sha256": "fc6c7051d554ae61946ea83b4d01f83d3af06677b91b39e71b2cb1b93ec58700"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-phone-780.webp",
+      "from": "this repository: design/devices/390x844-equalizer.png",
+      "sourceSha256": "ac6d40d426cf5921106e1e28e47141d36eaa536d687fd21a28699057fc5f4da1",
+      "sha256": "01e1d026546ef8472592351d23da340622fa4a427baf953c2ddaa51b301e11d2"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-phone.png",
+      "from": "this repository: design/devices/390x844-equalizer.png",
+      "sourceSha256": "ac6d40d426cf5921106e1e28e47141d36eaa536d687fd21a28699057fc5f4da1",
+      "sha256": "ac6d40d426cf5921106e1e28e47141d36eaa536d687fd21a28699057fc5f4da1"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-tablet-1200.webp",
+      "from": "this repository: design/devices/834x1194-equalizer.png",
+      "sourceSha256": "ad94c41a82f74f9fd1f27d1cf2b575e3983bf264dba721602ceda4fd3f15079f",
+      "sha256": "3157ddf5523a90d10fcf9f7c6eb56f165ad7b54ccbde9b51da5bd40dfdbe1081"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-tablet-1668.webp",
+      "from": "this repository: design/devices/834x1194-equalizer.png",
+      "sourceSha256": "ad94c41a82f74f9fd1f27d1cf2b575e3983bf264dba721602ceda4fd3f15079f",
+      "sha256": "647f03ae800303b4903a303ea986698cf12fa5e43c24e6f506650a12c4112390"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-tablet-420.webp",
+      "from": "this repository: design/devices/834x1194-equalizer.png",
+      "sourceSha256": "ad94c41a82f74f9fd1f27d1cf2b575e3983bf264dba721602ceda4fd3f15079f",
+      "sha256": "6ce90d33780100204dda6297320083fc3516af6da537d150976d67bd7b915682"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-tablet-600.webp",
+      "from": "this repository: design/devices/834x1194-equalizer.png",
+      "sourceSha256": "ad94c41a82f74f9fd1f27d1cf2b575e3983bf264dba721602ceda4fd3f15079f",
+      "sha256": "2482a6765d7e4d991179fdbcc7c01de6b614c1755b311dd85efdcfbda1ce750f"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-tablet-834.webp",
+      "from": "this repository: design/devices/834x1194-equalizer.png",
+      "sourceSha256": "ad94c41a82f74f9fd1f27d1cf2b575e3983bf264dba721602ceda4fd3f15079f",
+      "sha256": "dc9bf850e6ad03a11105b74f37ddb0686cd33e8a298585895c290c141d796b5d"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/equalizer-tablet.png",
+      "from": "this repository: design/devices/834x1194-equalizer.png",
+      "sourceSha256": "ad94c41a82f74f9fd1f27d1cf2b575e3983bf264dba721602ceda4fd3f15079f",
+      "sha256": "ad94c41a82f74f9fd1f27d1cf2b575e3983bf264dba721602ceda4fd3f15079f"
+    },
+    {
+      "group": "shots",
       "file": "public/shots/lyrics-pc-440.webp",
       "from": "this repository: design/lyrics-placeholder.png",
       "sourceSha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58",
@@ -77,6 +154,83 @@
       "from": "this repository: design/lyrics-placeholder.png",
       "sourceSha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58",
       "sha256": "8d2cefbaeec6a1116d62909b1d874ef4e917fdd78cf51cf9ef91edbaf8194e58"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-phone-240.webp",
+      "from": "this repository: design/lyrics-placeholder-phone.png",
+      "sourceSha256": "c408ac0ca1ba195833368877c441d63d411c78c174fd912f52526f7f0dc57197",
+      "sha256": "1aaabb284b69923ec605ce9d12398ebed585a66aa88f6899f57666858ae89d77"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-phone-390.webp",
+      "from": "this repository: design/lyrics-placeholder-phone.png",
+      "sourceSha256": "c408ac0ca1ba195833368877c441d63d411c78c174fd912f52526f7f0dc57197",
+      "sha256": "261821fd0678b680cabf223d89e7e9f903317b1c74febe841c8d22d0d1b14b3e"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-phone-560.webp",
+      "from": "this repository: design/lyrics-placeholder-phone.png",
+      "sourceSha256": "c408ac0ca1ba195833368877c441d63d411c78c174fd912f52526f7f0dc57197",
+      "sha256": "197a0f5ac04c4a9f20b982245b537cbbceda309723076f3553cc4a08e8143bd3"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-phone-780.webp",
+      "from": "this repository: design/lyrics-placeholder-phone.png",
+      "sourceSha256": "c408ac0ca1ba195833368877c441d63d411c78c174fd912f52526f7f0dc57197",
+      "sha256": "3d845575175fd0e7103efbc2b79222b8f7de8d552919546c0dd13331fca672df"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-phone.png",
+      "from": "this repository: design/lyrics-placeholder-phone.png",
+      "sourceSha256": "c408ac0ca1ba195833368877c441d63d411c78c174fd912f52526f7f0dc57197",
+      "sha256": "c408ac0ca1ba195833368877c441d63d411c78c174fd912f52526f7f0dc57197"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-tablet-1200.webp",
+      "from": "this repository: design/lyrics-placeholder-tablet.png",
+      "sourceSha256": "a806b5c3d16684b2395748900ce1a68f7696cadcb00ac1db85f0554a665c7208",
+      "sha256": "86dec33a5f92b00ea741f6b6c94d5b3d2b2ba90f4eb54bdf3ad2a008428b801c"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-tablet-1668.webp",
+      "from": "this repository: design/lyrics-placeholder-tablet.png",
+      "sourceSha256": "a806b5c3d16684b2395748900ce1a68f7696cadcb00ac1db85f0554a665c7208",
+      "sha256": "c1a29622721cd398d4bae8360bef7e90ea4f53f81cc61e8fede1e1c7f483b386"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-tablet-420.webp",
+      "from": "this repository: design/lyrics-placeholder-tablet.png",
+      "sourceSha256": "a806b5c3d16684b2395748900ce1a68f7696cadcb00ac1db85f0554a665c7208",
+      "sha256": "4fa4b3cbcad8513edff4cd91f2c88632260b0d4cd59f2d3130d0a3bd4fad1d86"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-tablet-600.webp",
+      "from": "this repository: design/lyrics-placeholder-tablet.png",
+      "sourceSha256": "a806b5c3d16684b2395748900ce1a68f7696cadcb00ac1db85f0554a665c7208",
+      "sha256": "87b6b1e847d5b2ed734db576060c841226ede4e191b1f972fb18e21e552ffd9d"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-tablet-834.webp",
+      "from": "this repository: design/lyrics-placeholder-tablet.png",
+      "sourceSha256": "a806b5c3d16684b2395748900ce1a68f7696cadcb00ac1db85f0554a665c7208",
+      "sha256": "aab39859d26a99397d69f21bacee4862fa579065c480c38315edfff3e302c1cb"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/lyrics-tablet.png",
+      "from": "this repository: design/lyrics-placeholder-tablet.png",
+      "sourceSha256": "a806b5c3d16684b2395748900ce1a68f7696cadcb00ac1db85f0554a665c7208",
+      "sha256": "a806b5c3d16684b2395748900ce1a68f7696cadcb00ac1db85f0554a665c7208"
     },
     {
       "group": "shots",
@@ -123,23 +277,79 @@
     {
       "group": "shots",
       "file": "public/shots/playing-phone-240.webp",
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png",
-      "sourceSha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef",
-      "sha256": "c4abfba878c8c7c74c93d77a836d208420fc4e0649c844f7732a4dd15238a5ae"
+      "from": "this repository: design/devices/390x844-playing.png",
+      "sourceSha256": "9a787c400601568955df6aa877a5543661cf1ca8152458fb819a28df35f85b50",
+      "sha256": "5549c168d7e51c9ac7fcb2b2be3fd5955379fb75bb625ec8dc54263d7272114d"
     },
     {
       "group": "shots",
       "file": "public/shots/playing-phone-390.webp",
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png",
-      "sourceSha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef",
-      "sha256": "4999578f48e9526b7e1a929e2d329a8b9f9a80268943c2ecd203636a8f9ba84d"
+      "from": "this repository: design/devices/390x844-playing.png",
+      "sourceSha256": "9a787c400601568955df6aa877a5543661cf1ca8152458fb819a28df35f85b50",
+      "sha256": "080068ade18730332ad0d3aa885ca5df983aa96177ce8845960827793c72596c"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-phone-560.webp",
+      "from": "this repository: design/devices/390x844-playing.png",
+      "sourceSha256": "9a787c400601568955df6aa877a5543661cf1ca8152458fb819a28df35f85b50",
+      "sha256": "7f4e5894fec92ff200bafde46c9460f0d5b056ca9d7f0621c5272b70a97c4519"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-phone-780.webp",
+      "from": "this repository: design/devices/390x844-playing.png",
+      "sourceSha256": "9a787c400601568955df6aa877a5543661cf1ca8152458fb819a28df35f85b50",
+      "sha256": "298885562c32a4868dac4e0c338dadc5c257dbd6db386340c3d75a2ca765d1e2"
     },
     {
       "group": "shots",
       "file": "public/shots/playing-phone.png",
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png",
-      "sourceSha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef",
-      "sha256": "5319509de8f1dc496e53fabcbf3d4e2e2370e4b0185f599445caa36e9de255ef"
+      "from": "this repository: design/devices/390x844-playing.png",
+      "sourceSha256": "9a787c400601568955df6aa877a5543661cf1ca8152458fb819a28df35f85b50",
+      "sha256": "9a787c400601568955df6aa877a5543661cf1ca8152458fb819a28df35f85b50"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-tablet-1200.webp",
+      "from": "this repository: design/devices/834x1194-playing.png",
+      "sourceSha256": "0a673d931b1ddba9a961bc4cf30e947da1d9c551a61aad3421a42a7a0cdfc50d",
+      "sha256": "3a8020bb464e4b1596d9f76c4d96e529857d762853d0c514bd224f96e980ce22"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-tablet-1668.webp",
+      "from": "this repository: design/devices/834x1194-playing.png",
+      "sourceSha256": "0a673d931b1ddba9a961bc4cf30e947da1d9c551a61aad3421a42a7a0cdfc50d",
+      "sha256": "f9228c5b71ab8459fa78ed930faf9297296576c5830ad723c2f2f015cb8e834d"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-tablet-420.webp",
+      "from": "this repository: design/devices/834x1194-playing.png",
+      "sourceSha256": "0a673d931b1ddba9a961bc4cf30e947da1d9c551a61aad3421a42a7a0cdfc50d",
+      "sha256": "96b0e79323bf4d4f31c8583f439c9c2afd842600e4f83e2cc250b6d832086d16"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-tablet-600.webp",
+      "from": "this repository: design/devices/834x1194-playing.png",
+      "sourceSha256": "0a673d931b1ddba9a961bc4cf30e947da1d9c551a61aad3421a42a7a0cdfc50d",
+      "sha256": "dea871b10d18c50c944d33f71005ac13bf0afd777d83a4bf96d678e3a956f570"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-tablet-834.webp",
+      "from": "this repository: design/devices/834x1194-playing.png",
+      "sourceSha256": "0a673d931b1ddba9a961bc4cf30e947da1d9c551a61aad3421a42a7a0cdfc50d",
+      "sha256": "593013302e350d12c784fe2276fee616410e799d279590d5bcc68108d8d13994"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playing-tablet.png",
+      "from": "this repository: design/devices/834x1194-playing.png",
+      "sourceSha256": "0a673d931b1ddba9a961bc4cf30e947da1d9c551a61aad3421a42a7a0cdfc50d",
+      "sha256": "0a673d931b1ddba9a961bc4cf30e947da1d9c551a61aad3421a42a7a0cdfc50d"
     },
     {
       "group": "shots",
@@ -179,23 +389,79 @@
     {
       "group": "shots",
       "file": "public/shots/playlists-phone-240.webp",
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png",
-      "sourceSha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca",
-      "sha256": "e1ac41ce0b457d02e2cc7b5b3468aeefaad841d8a0c64647ba6d52293d17526e"
+      "from": "this repository: design/devices/390x844-playlists.png",
+      "sourceSha256": "5c59caeb3c051bebe3ec269ab5e307f74120061a122103e6ae0d064f5c135856",
+      "sha256": "ecdf3fa6a47ded63866d2449a278e051b338c9e1fb84abcb1ef2a6ae4cd711ba"
     },
     {
       "group": "shots",
       "file": "public/shots/playlists-phone-390.webp",
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png",
-      "sourceSha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca",
-      "sha256": "13159b62a61ac7eb6865a6c9693e9ad13c9392f63ce2accccec24a000eb18011"
+      "from": "this repository: design/devices/390x844-playlists.png",
+      "sourceSha256": "5c59caeb3c051bebe3ec269ab5e307f74120061a122103e6ae0d064f5c135856",
+      "sha256": "6effd9c974567af397dfcd9b27b745fcd4178ef23e813fe7ddf81aa40a99ae09"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-phone-560.webp",
+      "from": "this repository: design/devices/390x844-playlists.png",
+      "sourceSha256": "5c59caeb3c051bebe3ec269ab5e307f74120061a122103e6ae0d064f5c135856",
+      "sha256": "87027969db5077f6578deda977d670e058e564b618bf569c1dbf991571aa8fa0"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-phone-780.webp",
+      "from": "this repository: design/devices/390x844-playlists.png",
+      "sourceSha256": "5c59caeb3c051bebe3ec269ab5e307f74120061a122103e6ae0d064f5c135856",
+      "sha256": "061b47782a6441566c4333281885189f8b8ef59c802c3ccfc4786f5a326e8970"
     },
     {
       "group": "shots",
       "file": "public/shots/playlists-phone.png",
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png",
-      "sourceSha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca",
-      "sha256": "cdf1ea7f2bcdfba8b607302184bf41b1e777d98f50967c7ba1af37fc4789f6ca"
+      "from": "this repository: design/devices/390x844-playlists.png",
+      "sourceSha256": "5c59caeb3c051bebe3ec269ab5e307f74120061a122103e6ae0d064f5c135856",
+      "sha256": "5c59caeb3c051bebe3ec269ab5e307f74120061a122103e6ae0d064f5c135856"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-tablet-1200.webp",
+      "from": "this repository: design/devices/834x1194-playlists.png",
+      "sourceSha256": "da098d0d5f6801e4ea2db76464b3b71415de925df90d018647ffec99e0350312",
+      "sha256": "a667c0906e05f1860a394a35f61e83af71a1015136c8a50834abbfa965f5c235"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-tablet-1668.webp",
+      "from": "this repository: design/devices/834x1194-playlists.png",
+      "sourceSha256": "da098d0d5f6801e4ea2db76464b3b71415de925df90d018647ffec99e0350312",
+      "sha256": "ce56346d34715ebd863450b328a3866964581336af70582b8b22fced7fd3e1fa"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-tablet-420.webp",
+      "from": "this repository: design/devices/834x1194-playlists.png",
+      "sourceSha256": "da098d0d5f6801e4ea2db76464b3b71415de925df90d018647ffec99e0350312",
+      "sha256": "333c32fb6ba1d4ae3b40843fbd71d2fac84bb810add33c4a02e904c23ed46f31"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-tablet-600.webp",
+      "from": "this repository: design/devices/834x1194-playlists.png",
+      "sourceSha256": "da098d0d5f6801e4ea2db76464b3b71415de925df90d018647ffec99e0350312",
+      "sha256": "ea3f0f129932e9e118f27b1631b4ab5f698eb3f6f154a9f017696e70cfc8999b"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-tablet-834.webp",
+      "from": "this repository: design/devices/834x1194-playlists.png",
+      "sourceSha256": "da098d0d5f6801e4ea2db76464b3b71415de925df90d018647ffec99e0350312",
+      "sha256": "230376bfa28d7e18254e8f105b62861854b298cce6b627a1180dabe9e9429ec5"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/playlists-tablet.png",
+      "from": "this repository: design/devices/834x1194-playlists.png",
+      "sourceSha256": "da098d0d5f6801e4ea2db76464b3b71415de925df90d018647ffec99e0350312",
+      "sha256": "da098d0d5f6801e4ea2db76464b3b71415de925df90d018647ffec99e0350312"
     },
     {
       "group": "shots",
@@ -231,6 +497,83 @@
       "from": "tools/screenshot/__screenshots__/win32/1280x800-tracks.png",
       "sourceSha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7",
       "sha256": "f0c21ae042986d2be5ae870b858ece799113571cf76da04be312311130d849f7"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-phone-240.webp",
+      "from": "this repository: design/devices/390x844-tracks.png",
+      "sourceSha256": "91d92fdc644c7d732c9924707be12c449f5cbb0972b05a62efbcf2c8d33cd2f9",
+      "sha256": "ba5970268f8b946faf6b742157c39f073e7c8b7661342e181acdf228af093190"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-phone-390.webp",
+      "from": "this repository: design/devices/390x844-tracks.png",
+      "sourceSha256": "91d92fdc644c7d732c9924707be12c449f5cbb0972b05a62efbcf2c8d33cd2f9",
+      "sha256": "9539b0ed74d88de9ece00a897dfde6df322ea23d1f326fa23be92839720658c3"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-phone-560.webp",
+      "from": "this repository: design/devices/390x844-tracks.png",
+      "sourceSha256": "91d92fdc644c7d732c9924707be12c449f5cbb0972b05a62efbcf2c8d33cd2f9",
+      "sha256": "dda1ba45858363241acae60af62f470effa2137fd8d28ade624bb4fc2b74f1dd"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-phone-780.webp",
+      "from": "this repository: design/devices/390x844-tracks.png",
+      "sourceSha256": "91d92fdc644c7d732c9924707be12c449f5cbb0972b05a62efbcf2c8d33cd2f9",
+      "sha256": "ddc9d18985116bf5967eca933b640b93c676dcb23d7b0897a2002c8492507284"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-phone.png",
+      "from": "this repository: design/devices/390x844-tracks.png",
+      "sourceSha256": "91d92fdc644c7d732c9924707be12c449f5cbb0972b05a62efbcf2c8d33cd2f9",
+      "sha256": "91d92fdc644c7d732c9924707be12c449f5cbb0972b05a62efbcf2c8d33cd2f9"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-tablet-1200.webp",
+      "from": "this repository: design/devices/834x1194-tracks.png",
+      "sourceSha256": "9d23f87a2a3d8a363254b0328da3cbaf50b5ba0fcbbcaee8857abcec162e446c",
+      "sha256": "3cbd514c05656b13676f28ab5c2e7ff1640ef648f30563fbb8f21b839aa4d763"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-tablet-1668.webp",
+      "from": "this repository: design/devices/834x1194-tracks.png",
+      "sourceSha256": "9d23f87a2a3d8a363254b0328da3cbaf50b5ba0fcbbcaee8857abcec162e446c",
+      "sha256": "d69354bd61d08d72d98bf25d82fdc3b664c5b1070748f326f26c15077b19ebfd"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-tablet-420.webp",
+      "from": "this repository: design/devices/834x1194-tracks.png",
+      "sourceSha256": "9d23f87a2a3d8a363254b0328da3cbaf50b5ba0fcbbcaee8857abcec162e446c",
+      "sha256": "a5a7c07f11362e5726b29d631391ef16fc562c1d9e028fbe36884d5d68bc834d"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-tablet-600.webp",
+      "from": "this repository: design/devices/834x1194-tracks.png",
+      "sourceSha256": "9d23f87a2a3d8a363254b0328da3cbaf50b5ba0fcbbcaee8857abcec162e446c",
+      "sha256": "baef661948e4d80690895ebec0fa780a3282522d3595655e1c6529f4921386ca"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-tablet-834.webp",
+      "from": "this repository: design/devices/834x1194-tracks.png",
+      "sourceSha256": "9d23f87a2a3d8a363254b0328da3cbaf50b5ba0fcbbcaee8857abcec162e446c",
+      "sha256": "d93de694d54a5d805eaba6c5c25cf7b91d731960431960935f1585a6f5155845"
+    },
+    {
+      "group": "shots",
+      "file": "public/shots/tracks-tablet.png",
+      "from": "this repository: design/devices/834x1194-tracks.png",
+      "sourceSha256": "9d23f87a2a3d8a363254b0328da3cbaf50b5ba0fcbbcaee8857abcec162e446c",
+      "sha256": "9d23f87a2a3d8a363254b0328da3cbaf50b5ba0fcbbcaee8857abcec162e446c"
     },
     {
       "group": "tokens",

@@ -30,6 +30,36 @@ export function scriptAddresses(js) {
 /** The addresses in any other text (txt, json, manifests). */
 export const textAddresses = (text) => [...text.matchAll(/(?:(?:https?|wss?|ftp):)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s"'<>)]*/gi)].map((m) => m[0]);
 
+/**
+ * The addresses of a srcset, read as the HTML standard reads them: an address runs to the next space,
+ * so it may hold a comma (a data: address does); a comma ends a candidate only after it, and not
+ * inside a descriptor's parentheses.
+ */
+export function srcsetAddresses(value) {
+  const out = [];
+  let i = 0;
+  while (i < value.length) {
+    while (i < value.length && /[\s,]/.test(value[i])) i++;
+    if (i >= value.length) break;
+    let j = i;
+    while (j < value.length && !/\s/.test(value[j])) j++;
+    const word = value.slice(i, j);
+    i = j;
+    if (word.endsWith(",")) out.push(word.replace(/,+$/, ""));
+    else {
+      out.push(word);
+      // The descriptors run to the next comma outside parentheses: the standard reads "1x(,x)" as one.
+      let parens = false;
+      while (i < value.length && (parens || value[i] !== ",")) {
+        if (value[i] === "(") parens = true;
+        else if (value[i] === ")") parens = false;
+        i++;
+      }
+    }
+  }
+  return out;
+}
+
 /** The addresses in one page, each with where it stood: [{ value, where, nav }]. */
 export function htmlAddresses(html) {
   const out = [];
@@ -39,7 +69,7 @@ export function htmlAddresses(html) {
       const where = `<${node.tagName} ${a.name}>`;
       const value = a.value;
       if (a.name === "srcset" || a.name === "imagesrcset") {
-        for (const part of value.split(",")) out.push({ value: part.trim().split(/\s+/)[0], where });
+        for (const v of srcsetAddresses(value)) out.push({ value: v, where });
       } else if (a.name === "srcdoc") {
         for (const inner of htmlAddresses(value)) out.push({ ...inner, where: `${where} ${inner.where}`, nav: false });
       } else if (a.name === "content") {
@@ -68,6 +98,8 @@ export function addressProblem({ value, where, nav, supporter }, supporters = ne
   const v = value.trim();
   if (v === "" || v.startsWith("#")) return null;
   if (/^mailto:hello@soundhood\.app$/i.test(v)) return null;
+  // A picture written into the page itself (the CSP's img-src allows data:): nothing is fetched.
+  if (/^<(?:img|source) (?:src|srcset)>$/.test(where) && /^data:image\/(?:gif|png|webp);base64,[a-z0-9+/=]+$/i.test(v)) return null;
   let url;
   try {
     url = new URL(v, `${OWN}/`);

@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Devices from "../components/Devices.astro";
 import Hood from "../components/Hood.astro";
 import Shot from "../components/Shot.astro";
 import { REPO } from "../data/site";
@@ -18,7 +19,6 @@ const steps = [
     text: "Title, artist and cover filled in. With lookups and Enrich new downloads switched on, the year, album, genre and lyrics that are certain follow about 11 seconds later, with one Undo. It is a file like any other from then on.",
   },
 ];
-const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 486px";
 ---
 
 <Base
@@ -45,7 +45,15 @@ const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 48
           <p class="overline">1. The library</p>
           <h2 class="h2">Tags decide who the artist is. Folders only decide where the file sits.</h2>
         </div>
-        <Shot class="split-media" name="tracks-pc" frame="win" sizes={WIN} alt="An open playlist: songs listed with artist, folder and length" />
+        <Devices
+          class="split-media"
+          screen="tracks"
+          alt={{
+            pc: "An open playlist on the PC: songs listed with artist, folder and length",
+            tablet: "An open playlist on a tablet: songs listed with artist and length, beside a rail of icons",
+            phone: "An open playlist on the phone: songs listed with artist and length",
+          }}
+        />
         <div class="split-body">
           <p class="muted">
             Point Soundhood at your music folder and it reads what is already there: title, artist, album, cover, from the tags inside
@@ -63,12 +71,14 @@ const WIN = "(max-width: 720px) calc(100vw - 42px), (max-width: 1120px) 50vw, 48
           <p class="overline">2. Playing and the queue</p>
           <h2 class="h2">Double tap a song and it plays. Everything else is a queue you can see.</h2>
         </div>
-        <Shot
+        <Devices
           class="split-media"
-          name="playing-pc"
-          frame="win"
-          sizes={WIN}
-          alt="The Playing screen: a large cover, the song and artist, the queue button and the player bar"
+          screen="playing"
+          alt={{
+            pc: "The Playing screen on the PC: a large cover, the song and artist, the queue button and the player bar",
+            tablet: "The Playing screen on a tablet: a large cover, the song and artist, the queue button and the player bar",
+            phone: "The full player on the phone: a large cover, the song and artist, the time line and the controls",
+          }}
         />
         <div class="split-body">
           <p class="muted">

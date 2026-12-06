@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Pictures of the built pages for the owner: whole pages at 1440 and 390 px, in a real browser with
-// the real headers. Saved under docs/evidence/site/<step>/.
+// Pictures of the built pages for the owner: whole pages at 1440 and 390 px (and 834, a tablet, when
+// asked), in a real browser with the real headers. Saved under docs/evidence/site/<step>/.
 //
-//   node tools/capture.mjs <step> [--dir dist] [--pages home,download] [--suffix -x]
+//   node tools/capture.mjs <step> [--dir dist] [--pages home,download] [--suffix -x] [--widths 1440,834,390]
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -13,21 +13,25 @@ const args = process.argv.slice(2);
 const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const step = args[0];
 if (!step || step.startsWith("-")) {
-  console.error("usage: node tools/capture.mjs <step> [--dir dist] [--pages home,download] [--suffix -x]");
+  console.error("usage: node tools/capture.mjs <step> [--dir dist] [--pages home,download] [--suffix -x] [--widths 1440,834,390]");
   process.exit(2);
 }
 const dir = path.resolve(SITE_ROOT, option("--dir", "dist"));
 const suffix = option("--suffix", "");
 const PATHS = { home: "/", download: "/download/", "how-it-works": "/how-it-works/", support: "/support/", supporters: "/supporters/", changelog: "/changelog/", privacy: "/privacy/", legal: "/legal/", 404: "/no-such-page/" };
 const pages = option("--pages", "home,download,how-it-works,support").split(",");
+const widths = option("--widths", "1440,390").split(",").map(Number);
+/** Below 1024 px the window is a touch screen: a phone, or a tablet held upright. */
+const HEIGHTS = { 390: 844, 834: 1194 };
 const out = path.join(SITE_ROOT, "docs/evidence/site", step);
 mkdirSync(out, { recursive: true });
 
 const { url, close } = await serve({ dir });
 const browser = await chromium.launch();
 let bad = 0;
-for (const width of [1440, 390]) {
-  const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: 1, hasTouch: width === 390, isMobile: width === 390, colorScheme: "dark" });
+for (const width of widths) {
+  const touch = width < 1024;
+  const context = await browser.newContext({ viewport: { width, height: HEIGHTS[width] ?? 900 }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch, colorScheme: "dark" });
   for (const name of pages) {
     const page = await context.newPage();
     const problems = [];
@@ -57,5 +61,5 @@ for (const width of [1440, 390]) {
 }
 await browser.close();
 close();
-console.log(`capture: ${pages.length * 2} pictures in docs/evidence/site/${step}, ${bad} problems`);
+console.log(`capture: ${pages.length * widths.length} pictures in docs/evidence/site/${step}, ${bad} problems`);
 process.exit(bad ? 1 : 0);
