@@ -6,13 +6,18 @@
 // hand on a record, and it eases back to 1.
 // The hood: the pointer (or, with none, the scroll position) writes a target --px/--py and an
 // influence --k, and the bars rise by --b1 to --b3. Letting go writes --k 0, and CSS eases back.
+// Which of the two drives it is asked again at every event, not once when the page loads: a window
+// can be widened past phone width, or narrowed, and less motion asked for, with the page open.
 (function () {
   var d = document;
   var w = window;
   var bar = d.querySelector(".topbar");
   var bg = d.querySelector(".hoodbg");
-  var still = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var fine = w.matchMedia("(pointer: fine)").matches && w.innerWidth > 720;
+  var still = w.matchMedia("(prefers-reduced-motion: reduce)");
+  var fine = w.matchMedia("(pointer: fine)");
+  // The phone layout's own query (site.css), so the hood follows the pointer wherever the page does not.
+  var narrow = w.matchMedia("(max-width: 720px)");
+  var mode = now();
   var last = w.scrollY;
   var turned = last;
   var rate = 1;
@@ -28,8 +33,10 @@
       set(bg, "b" + (i + 1), v.toFixed(3));
     });
   }
+  // The discs' animations are looked up again when there are none or they have ended: hiding the
+  // hood (less motion, forced colours, paper) ends them, and showing it again makes new ones.
   function turn() {
-    if (!anims) {
+    if (!anims || !anims.length || anims[0].playState == "idle") {
       anims = [];
       bg.querySelectorAll(".disc,.disc-spin").forEach(function (disc) {
         anims = anims.concat(disc.getAnimations());
@@ -66,6 +73,23 @@
   function box(selector) {
     return bg.querySelector(selector).getBoundingClientRect();
   }
+  // What drives the hood: 0 nothing (less motion), 1 the scroll position, 2 the pointer.
+  function now() {
+    return still.matches ? 0 : fine.matches && !narrow.matches ? 2 : 1;
+  }
+  // The mode now. When it has changed the hood is let go, a letting go the scroll had planned is
+  // dropped (it would take the spot from the pointer), and the last pointer position is forgotten (the
+  // first move would otherwise push the discs by the whole way since).
+  function drive() {
+    var m = now();
+    if (m !== mode) {
+      mode = m;
+      lx = undefined;
+      clearTimeout(idle);
+      rest();
+    }
+    return m;
+  }
 
   w.addEventListener(
     "scroll",
@@ -80,9 +104,9 @@
         }
       }
       last = y;
-      if (!bg || still) return;
+      if (!bg || !drive()) return;
       push(Math.abs(moved) * 0.1);
-      if (fine) return;
+      if (mode > 1) return;
       var r = bg.getBoundingClientRect();
       var h = box(".hood-base");
       var t = Math.max(0, Math.min(1, y / 720));
@@ -98,11 +122,16 @@
     { passive: true },
   );
 
-  if (!bg || still || !fine) return;
+  if (!bg) return;
   var hero = bg.parentNode;
+  // A change of the window, the pointer or less motion counts at once, not at the next event, which
+  // may be far off (less motion is turned on in the system's settings). onchange, as a browser
+  // without these events (Safari before 14) just keeps the property.
+  still.onchange = fine.onchange = narrow.onchange = drive;
   hero.addEventListener(
     "pointermove",
     function (e) {
+      if (drive() < 2) return;
       var r = bg.getBoundingClientRect();
       var x = e.clientX - r.left;
       var y = e.clientY - r.top;
@@ -119,5 +148,7 @@
     },
     { passive: true },
   );
-  hero.addEventListener("pointerleave", rest);
+  hero.addEventListener("pointerleave", function () {
+    if (drive() > 1) rest();
+  });
 })();

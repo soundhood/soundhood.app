@@ -104,6 +104,134 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["phone width", 390
   await page.close();
 }
 
+// The window changes with the page open: what drives the hood follows it, without a reload.
+{
+  const page = await browser.newPage({ viewport: { width: 700, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(`${url}/`, { waitUntil: "load" });
+  const style = (name) => page.evaluate((n) => document.querySelector(".hoodbg").style.getPropertyValue(n), name);
+  const rate = () => page.evaluate(() => Math.max(...[...document.querySelectorAll(".disc,.disc-spin")].flatMap((d) => d.getAnimations().map((a) => a.playbackRate))));
+  const sweep = async () => {
+    const x = await page.evaluate(() => { const b = document.querySelector(".hood-base .bar-1").getBoundingClientRect(); return b.left + b.width / 2; });
+    await page.mouse.move(x - 300, 300);
+    await page.mouse.move(x, 320);
+    return x;
+  };
+  const letGo = () =>
+    page
+      .waitForFunction(() => { const s = document.querySelector(".hoodbg").style; return s.getPropertyValue("--k") === "0" && s.getPropertyValue("--b1") === "1.000"; }, null, { timeout: 2000 })
+      .then(() => true, () => false);
+  await sweep();
+  note("phone width: the pointer moves nothing", (await style("--k")) === "", `--k ${await style("--k")}`);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const x = await sweep();
+  note("widened past phone width: the pointer takes the spot", (await style("--k")) === "1" && Math.abs(parseFloat(await style("--b1")) - 1.55) < 0.02, `--k ${await style("--k")}, --b1 ${await style("--b1")}`);
+  // The pointer stays over the hero, so no pointer event lets go: only the change of the window can.
+  await page.mouse.move(x - 130, 320);
+  await page.setViewportSize({ width: 720, height: 900 });
+  note("narrowed to phone width, the pointer still over the hero: the spot and the bars are let go at once", await letGo(), `--k ${await style("--k")}, --b1 ${await style("--b1")}`);
+  await sweep();
+  note("narrowed: the pointer moves nothing", (await style("--k")) === "0");
+  await page.evaluate(() => scrollTo(0, 260));
+  await page.waitForTimeout(150);
+  note("narrowed: the scroll position drives it", (await style("--k")) === "1", `--k ${await style("--k")}`);
+  // That scroll plans to let go 900 ms later. Widening now hands the spot to the pointer, which keeps it.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await sweep();
+  await page.waitForTimeout(1000);
+  note("widened right after a scroll: the pointer keeps the spot", (await style("--k")) === "1" && parseFloat(await style("--b1")) > 1.02, `--k ${await style("--k")}, --b1 ${await style("--b1")}`);
+  // A pointer position from before the narrowing does not count when the pointer drives again.
+  await page.waitForTimeout(3000);
+  await page.setViewportSize({ width: 700, height: 900 });
+  await page.mouse.move(100, 320);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.mouse.move(102, 320);
+  note("widened again: a small move gives the discs a small push", (await rate()) < 1.5, `rate ${(await rate()).toFixed(1)}`);
+  note("no errors while the window changes", errors.length === 0, errors.join("; "));
+  await page.close();
+}
+
+// Less motion asked for, and asked back, with the page open, as from the system's settings: no event
+// reaches the page in between.
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(`${url}/`, { waitUntil: "load" });
+  const style = (name) => page.evaluate((n) => document.querySelector(".hoodbg").style.getPropertyValue(n), name);
+  const rate = () => page.evaluate(() => Math.max(...[...document.querySelectorAll(".disc,.disc-spin")].flatMap((d) => d.getAnimations().map((a) => a.playbackRate))));
+  const sweep = async () => {
+    const x = await page.evaluate(() => { const b = document.querySelector(".hood-base .bar-1").getBoundingClientRect(); return b.left + b.width / 2; });
+    await page.mouse.move(x - 300, 300);
+    await page.mouse.move(x, 320);
+  };
+  await sweep();
+  note("before: the pointer takes the spot", (await style("--k")) === "1");
+  await page.waitForTimeout(3000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(100);
+  note("less motion asked for with the page open: the spot is let go at once", (await style("--k")) === "0", `--k ${await style("--k")}`);
+  await sweep();
+  note("less motion: the pointer moves nothing", (await style("--k")) === "0", `--k ${await style("--k")}`);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.waitForTimeout(100);
+  await sweep();
+  note("asked back: the pointer takes the spot again", (await style("--k")) === "1", `--k ${await style("--k")}`);
+  note("asked back: quick moves push the discs again", (await rate()) > 2, `rate ${(await rate()).toFixed(1)}`);
+  await page.waitForTimeout(3000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(100);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.waitForTimeout(100);
+  await sweep();
+  note("less motion on and off with no event between: quick moves still push the discs", (await rate()) > 2, `rate ${(await rate()).toFixed(1)}`);
+  note("no errors while less motion changes", errors.length === 0, errors.join("; "));
+  await page.close();
+}
+
+// A contrast theme turned on and off with the page open hides the hood and shows it again, which
+// gives its discs new animations; a move while it is hidden finds none. The discs still answer after.
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(`${url}/`, { waitUntil: "load" });
+  const rate = () => page.evaluate(() => Math.max(...[...document.querySelectorAll(".disc,.disc-spin")].flatMap((d) => d.getAnimations().map((a) => a.playbackRate))));
+  const sweep = async () => {
+    const x = await page.evaluate(() => { const b = document.querySelector(".hood-base .bar-1").getBoundingClientRect(); return b.left + b.width / 2; });
+    await page.mouse.move(x - 300, 300);
+    await page.mouse.move(x, 320);
+  };
+  await sweep();
+  await page.waitForTimeout(3000);
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.waitForTimeout(100);
+  await page.mouse.move(200, 300);
+  await page.mouse.move(260, 300);
+  await page.emulateMedia({ forcedColors: "none" });
+  await page.waitForTimeout(100);
+  await sweep();
+  note("forced colours on and off: quick moves still push the discs", (await rate()) > 2, `rate ${(await rate()).toFixed(1)}`);
+  await page.close();
+}
+
+// The pointer turns coarse with the page open (a 2-in-1 taken off its keyboard): no page event comes,
+// so only the change of (pointer: fine) can let go. Chrome's touch emulation changes it one way only.
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(`${url}/`, { waitUntil: "load" });
+  const style = (name) => page.evaluate((n) => document.querySelector(".hoodbg").style.getPropertyValue(n), name);
+  const x = await page.evaluate(() => { const b = document.querySelector(".hood-base .bar-1").getBoundingClientRect(); return b.left + b.width / 2; });
+  await page.mouse.move(x - 300, 300);
+  await page.mouse.move(x, 320);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+  const letGo = await page
+    .waitForFunction(() => { const s = document.querySelector(".hoodbg").style; return s.getPropertyValue("--k") === "0" && s.getPropertyValue("--b1") === "1.000"; }, null, { timeout: 3000 })
+    .then(() => true, () => false);
+  note("the pointer turns coarse, still over the hero: the spot and the bars are let go at once", letGo, `--k ${await style("--k")}, --b1 ${await style("--b1")}`);
+  await page.close();
+}
+
 // Touch: the scroll position drives the hood.
 {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -114,6 +242,11 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["phone width", 390
   await page.waitForTimeout(150);
   const moving = await read();
   note("touch: scrolling moves the spot and the bars", moving[0] === "1" && moving.slice(3).some((v) => parseFloat(v) > 1.02), moving.join(" "));
+  // A tap ends with pointerup and pointerleave on the hero: the scroll keeps the spot until its own letting go.
+  await page.touchscreen.tap(200, 100);
+  await page.waitForTimeout(60);
+  const tapped = await read();
+  note("touch: a tap right after the scroll leaves the spot where it is", tapped[0] === "1" && page.url() === `${url}/`, tapped.join(" "));
   await page.waitForTimeout(1200);
   const rest = await read();
   note("touch: 900 ms later it is let go", rest[0] === "0" && rest.slice(3).every((v) => v === "1.000"), rest.join(" "));

@@ -1,7 +1,7 @@
 # Netlify's headers, for every page. Written by scripts/sync-script.mjs: the script-src value is the
 # fingerprint of the one inline script (src/generated/hood.min.js).
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'sha256-e7N3gX7FyF6aSoaMOK/K4n2DonZq6yM9MqHS5VqbmVM='; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'sha256-kJyU5N08jiHB2+QVyyiMMEglvZzDF2b1Jx06a/qB7yQ='; frame-ancestors 'none'
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
