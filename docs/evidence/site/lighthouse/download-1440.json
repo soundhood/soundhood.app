@@ -4,14 +4,14 @@
  "mainDocumentUrl": "https://soundhood.app/download/",
  "finalDisplayedUrl": "https://soundhood.app/download/",
  "finalUrl": "https://soundhood.app/download/",
- "fetchTime": "2026-12-06T21:28:15.417Z",
+ "fetchTime": "2026-12-06T23:04:31.459Z",
  "gatherMode": "navigation",
  "runWarnings": [],
  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
  "environment": {
   "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
   "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
-  "benchmarkIndex": 2392.5,
+  "benchmarkIndex": 3370,
   "credits": {
    "axe-core": "4.14.1"
   }
@@ -53,7 +53,7 @@
    "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
    "score": 1,
    "scoreDisplayMode": "numeric",
-   "numericValue": 203.61450000000002,
+   "numericValue": 203.6275,
    "numericUnit": "millisecond",
    "displayValue": "0.2 s",
    "scoringOptions": {
@@ -67,7 +67,7 @@
    "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
    "score": 1,
    "scoreDisplayMode": "numeric",
-   "numericValue": 203.61450000000002,
+   "numericValue": 203.6275,
    "numericUnit": "millisecond",
    "displayValue": "0.2 s",
    "scoringOptions": {
@@ -81,7 +81,7 @@
    "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
    "score": 1,
    "scoreDisplayMode": "numeric",
-   "numericValue": 203.61450000000002,
+   "numericValue": 203.6275,
    "numericUnit": "millisecond",
    "displayValue": "0.2 s",
    "scoringOptions": {
@@ -206,7 +206,7 @@
    "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
    "score": 1,
    "scoreDisplayMode": "numeric",
-   "numericValue": 203.61450000000002,
+   "numericValue": 203.6275,
    "numericUnit": "millisecond",
    "displayValue": "0.2 s"
   },
@@ -390,9 +390,9 @@
    "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
    "score": 1,
    "scoreDisplayMode": "metricSavings",
-   "numericValue": 1224.398000000004,
+   "numericValue": 931.5710000000018,
    "numericUnit": "millisecond",
-   "displayValue": "1.2 s",
+   "displayValue": "0.9 s",
    "metricSavings": {
     "TBT": 0
    },
@@ -415,37 +415,37 @@
      {
       "group": "styleLayout",
       "groupLabel": "Style & Layout",
-      "duration": 739.7289999999988
+      "duration": 540.0689999999993
      },
      {
       "group": "other",
       "groupLabel": "Other",
-      "duration": 356.78499999999775
+      "duration": 291.67600000000135
      },
      {
       "group": "paintCompositeRender",
       "groupLabel": "Rendering",
-      "duration": 110.72200000000727
+      "duration": 76.55400000000127
      },
      {
       "group": "garbageCollection",
       "groupLabel": "Garbage Collection",
-      "duration": 11.266999999999996
+      "duration": 18.398000000000017
      },
      {
       "group": "scriptEvaluation",
       "groupLabel": "Script Evaluation",
-      "duration": 3.355999999999999
+      "duration": 2.601999999999999
      },
      {
       "group": "parseHTML",
       "groupLabel": "Parse HTML & CSS",
-      "duration": 2.0629999999999997
+      "duration": 1.7799999999999998
      },
      {
       "group": "scriptParseCompile",
       "groupLabel": "Script Parsing & Compilation",
-      "duration": 0.47600000000000003
+      "duration": 0.492
      }
     ],
     "sortedBy": [
@@ -460,7 +460,7 @@
    "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
    "score": 1,
    "scoreDisplayMode": "metricSavings",
-   "numericValue": 3.5219999999999994,
+   "numericValue": 2.823,
    "numericUnit": "millisecond",
    "displayValue": "0.0 s",
    "metricSavings": {
@@ -496,19 +496,19 @@
     "items": [
      {
       "url": "https://soundhood.app/download/",
-      "total": 1170.1980000000062,
-      "scripting": 2.2069999999999994,
-      "scriptParseCompile": 0.47600000000000003
+      "total": 859.3680000000015,
+      "scripting": 1.6669999999999996,
+      "scriptParseCompile": 0.492
      },
      {
       "url": "Unattributable",
-      "total": 53.22100000000042,
-      "scripting": 0.839,
+      "total": 71.10900000000076,
+      "scripting": 0.6640000000000001,
       "scriptParseCompile": 0
      }
     ],
     "summary": {
-     "wastedMs": 3.5219999999999994
+     "wastedMs": 2.823
     },
     "sortedBy": [
      "total"
@@ -530,19 +530,19 @@
       "numScripts": 0,
       "numStylesheets": 1,
       "numFonts": 1,
-      "numTasks": 2307,
-      "numTasksOver10ms": 4,
+      "numTasks": 1959,
+      "numTasksOver10ms": 3,
       "numTasksOver25ms": 1,
       "numTasksOver50ms": 0,
       "numTasksOver100ms": 0,
       "numTasksOver500ms": 0,
-      "rtt": 0.08474999999999999,
-      "throughput": 502846092.2557266,
-      "maxRtt": 0.08474999999999999,
-      "maxServerLatency": 1.80725,
-      "totalByteWeight": 78004,
-      "totalTaskTime": 1224.3979999999854,
-      "mainDocumentTransferSize": 5289
+      "rtt": 0.07425,
+      "throughput": 536342171.4912362,
+      "maxRtt": 0.07425,
+      "maxServerLatency": 1.8137500000000002,
+      "totalByteWeight": 78373,
+      "totalTaskTime": 931.5709999999766,
+      "mainDocumentTransferSize": 5288
      }
     ]
    }
@@ -615,10 +615,10 @@
       "protocol": "http/1.1",
       "cache": "none",
       "rendererStartTime": 0,
-      "networkRequestTime": 0.5440000002272427,
-      "networkEndTime": 3.594000000040978,
+      "networkRequestTime": 0.4820000007748604,
+      "networkEndTime": 3.645999999716878,
       "finished": true,
-      "transferSize": 5289,
+      "transferSize": 5288,
       "resourceSize": 18015,
       "statusCode": 200,
       "mimeType": "text/html",
@@ -632,9 +632,9 @@
       "sessionTargetType": "page",
       "protocol": "http/1.1",
       "cache": "none",
-      "rendererStartTime": 21.796000000089407,
-      "networkRequestTime": 22.274999999906868,
-      "networkEndTime": 23.9269999996759,
+      "rendererStartTime": 29.184000000357628,
+      "networkRequestTime": 29.66099999845028,
+      "networkEndTime": 31.364000000059605,
       "finished": true,
       "transferSize": 64096,
       "resourceSize": 63564,
@@ -647,16 +647,16 @@
       "entity": "localhost"
      },
      {
-      "url": "https://soundhood.app/_astro/Hood.BC4b_xSa.css",
+      "url": "https://soundhood.app/_astro/Hood.6rAoubUB.css",
       "sessionTargetType": "page",
       "protocol": "http/1.1",
       "cache": "none",
-      "rendererStartTime": 22.033999999519438,
-      "networkRequestTime": 22.424999999813735,
-      "networkEndTime": 26.194999999832362,
+      "rendererStartTime": 29.47800000011921,
+      "networkRequestTime": 29.770999999716878,
+      "networkEndTime": 33.48799999989569,
       "finished": true,
-      "transferSize": 7684,
-      "resourceSize": 30180,
+      "transferSize": 8054,
+      "resourceSize": 31814,
       "statusCode": 200,
       "mimeType": "text/css",
       "resourceType": "Stylesheet",
@@ -669,9 +669,9 @@
       "sessionTargetType": "page",
       "protocol": "http/1.1",
       "cache": "none",
-      "rendererStartTime": 105.45899999979883,
-      "networkRequestTime": 105.74299999978393,
-      "networkEndTime": 108.11399999959394,
+      "rendererStartTime": 94.63499999977648,
+      "networkRequestTime": 94.87999999895692,
+      "networkEndTime": 96.9620000012219,
       "finished": true,
       "transferSize": 935,
       "resourceSize": 649,
@@ -685,7 +685,7 @@
     ],
     "debugData": {
      "type": "debugdata",
-     "networkStartTimeTs": 3275182106,
+     "networkStartTimeTs": 9051165580,
      "initiators": [
       {
        "type": "parser",
@@ -709,7 +709,7 @@
    "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
    "score": 1,
    "scoreDisplayMode": "informative",
-   "numericValue": 0.08474999999999999,
+   "numericValue": 0.07425,
    "numericUnit": "millisecond",
    "displayValue": "0 ms",
    "details": {
@@ -730,7 +730,7 @@
     "items": [
      {
       "origin": "https://soundhood.app",
-      "rtt": 0.08474999999999999
+      "rtt": 0.07425
      }
     ],
     "sortedBy": [
@@ -744,7 +744,7 @@
    "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
    "score": 1,
    "scoreDisplayMode": "informative",
-   "numericValue": 1.80725,
+   "numericValue": 1.8137500000000002,
    "numericUnit": "millisecond",
    "displayValue": "0 ms",
    "details": {
@@ -765,7 +765,7 @@
     "items": [
      {
       "origin": "https://soundhood.app",
-      "serverResponseTime": 1.80725
+      "serverResponseTime": 1.8137500000000002
      }
     ],
     "sortedBy": [
@@ -797,40 +797,36 @@
     ],
     "items": [
      {
-      "duration": 12.737,
-      "startTime": 7.344
+      "duration": 17.907,
+      "startTime": 9.581
      },
      {
-      "duration": 42.827,
-      "startTime": 28.086
+      "duration": 29.34,
+      "startTime": 35.495
      },
      {
-      "duration": 9.605,
-      "startTime": 71.675
+      "duration": 6.911,
+      "startTime": 65.492
      },
      {
-      "duration": 20.186,
-      "startTime": 81.285
+      "duration": 18.409,
+      "startTime": 72.406
      },
      {
-      "duration": 6.749,
-      "startTime": 107.516
+      "duration": 5.9,
+      "startTime": 100.829
      },
      {
-      "duration": 7.953,
-      "startTime": 1117.359
+      "duration": 8.552,
+      "startTime": 890.854
      },
      {
-      "duration": 11.33,
-      "startTime": 1173.57
+      "duration": 6.42,
+      "startTime": 1121.69
      },
      {
-      "duration": 5.048,
-      "startTime": 1190.598
-     },
-     {
-      "duration": 5.036,
-      "startTime": 1936.411
+      "duration": 6.647,
+      "startTime": 1818.239
      }
     ]
    }
@@ -857,33 +853,33 @@
       "cumulativeLayoutShiftMainFrame": 0,
       "timeToFirstByte": 122,
       "observedTimeOrigin": 0,
-      "observedTimeOriginTs": 3275181639,
+      "observedTimeOriginTs": 9051165141,
       "observedNavigationStart": 0,
-      "observedNavigationStartTs": 3275181639,
-      "observedFirstPaint": 119,
-      "observedFirstPaintTs": 3275300451,
-      "observedFirstContentfulPaint": 119,
-      "observedFirstContentfulPaintTs": 3275300451,
-      "observedFirstContentfulPaintAllFrames": 119,
-      "observedFirstContentfulPaintAllFramesTs": 3275300451,
-      "observedLargestContentfulPaint": 119,
-      "observedLargestContentfulPaintTs": 3275300451,
-      "observedLargestContentfulPaintAllFrames": 119,
-      "observedLargestContentfulPaintAllFramesTs": 3275300451,
-      "observedTraceEnd": 2467,
-      "observedTraceEndTs": 3277649094,
-      "observedLoad": 81,
-      "observedLoadTs": 3275262711,
+      "observedNavigationStartTs": 9051165141,
+      "observedFirstPaint": 108,
+      "observedFirstPaintTs": 9051272794,
+      "observedFirstContentfulPaint": 108,
+      "observedFirstContentfulPaintTs": 9051272794,
+      "observedFirstContentfulPaintAllFrames": 108,
+      "observedFirstContentfulPaintAllFramesTs": 9051272794,
+      "observedLargestContentfulPaint": 108,
+      "observedLargestContentfulPaintTs": 9051272794,
+      "observedLargestContentfulPaintAllFrames": 108,
+      "observedLargestContentfulPaintAllFramesTs": 9051272794,
+      "observedTraceEnd": 2453,
+      "observedTraceEndTs": 9053618524,
+      "observedLoad": 72,
+      "observedLoadTs": 9051237357,
       "observedDomContentLoaded": 0,
-      "observedDomContentLoadedTs": 3275181729,
+      "observedDomContentLoadedTs": 9051165185,
       "observedCumulativeLayoutShift": 0,
       "observedCumulativeLayoutShiftMainFrame": 0,
       "observedFirstVisualChange": 6,
-      "observedFirstVisualChangeTs": 3275187639,
-      "observedLastVisualChange": 2460,
-      "observedLastVisualChangeTs": 3277641639,
-      "observedSpeedIndex": 155,
-      "observedSpeedIndexTs": 3275336846
+      "observedFirstVisualChangeTs": 9051171141,
+      "observedLastVisualChange": 2446,
+      "observedLastVisualChangeTs": 9053611141,
+      "observedSpeedIndex": 144,
+      "observedSpeedIndexTs": 9051309115
      },
      {
       "lcpInvalidated": false
@@ -921,7 +917,7 @@
       "resourceType": "total",
       "label": "Total",
       "requestCount": 4,
-      "transferSize": 78004
+      "transferSize": 78373
      },
      {
       "resourceType": "font",
@@ -933,13 +929,13 @@
       "resourceType": "stylesheet",
       "label": "Stylesheet",
       "requestCount": 1,
-      "transferSize": 7684
+      "transferSize": 8054
      },
      {
       "resourceType": "document",
       "label": "Document",
       "requestCount": 1,
-      "transferSize": 5289
+      "transferSize": 5288
      },
      {
       "resourceType": "other",
@@ -2303,9 +2299,9 @@
    "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
    "score": 1,
    "scoreDisplayMode": "metricSavings",
-   "numericValue": 78004,
+   "numericValue": 78373,
    "numericUnit": "byte",
-   "displayValue": "Total size was 76 KiB",
+   "displayValue": "Total size was 77 KiB",
    "details": {
     "type": "table",
     "headings": [
@@ -2326,12 +2322,12 @@
       "totalBytes": 64096
      },
      {
-      "url": "https://soundhood.app/_astro/Hood.BC4b_xSa.css",
-      "totalBytes": 7684
+      "url": "https://soundhood.app/_astro/Hood.6rAoubUB.css",
+      "totalBytes": 8054
      },
      {
       "url": "https://soundhood.app/download/",
-      "totalBytes": 5289
+      "totalBytes": 5288
      },
      {
       "url": "https://soundhood.app/favicon.svg",
@@ -2606,6 +2602,25 @@
        "type": "baseline-status",
        "status": "low",
        "displayString": "Newly Available (2025-12-12)"
+      },
+      "source": {
+       "type": "source-location",
+       "url": "https://soundhood.app/download/",
+       "urlProvider": "network",
+       "line": -2,
+       "column": -2
+      }
+     },
+     {
+      "featureId": {
+       "type": "link",
+       "text": "details-content",
+       "url": "https://webstatus.dev/features/details-content"
+      },
+      "displayStatus": {
+       "type": "baseline-status",
+       "status": "low",
+       "displayString": "Newly Available (2025-09-16)"
       },
       "source": {
        "type": "source-location",
@@ -3069,6 +3084,25 @@
        "type": "link",
        "text": "not",
        "url": "https://webstatus.dev/features/not"
+      },
+      "displayStatus": {
+       "type": "baseline-status",
+       "status": "high",
+       "displayString": "Widely Available (2021-01-21)"
+      },
+      "source": {
+       "type": "source-location",
+       "url": "https://soundhood.app/download/",
+       "urlProvider": "network",
+       "line": -2,
+       "column": -2
+      }
+     },
+     {
+      "featureId": {
+       "type": "link",
+       "text": "is",
+       "url": "https://webstatus.dev/features/is"
       },
       "displayStatus": {
        "type": "baseline-status",
@@ -3622,7 +3656,7 @@
    "id": "forced-reflow-insight",
    "title": "Forced reflow",
    "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
-   "score": 0,
+   "score": 1,
    "scoreDisplayMode": "numeric",
    "details": {
     "type": "list",
@@ -3642,18 +3676,7 @@
         "label": "Total reflow time"
        }
       ],
-      "items": [
-       {
-        "source": {
-         "type": "source-location",
-         "url": "https://soundhood.app/download/",
-         "urlProvider": "network",
-         "line": 0,
-         "column": 16402
-        },
-        "reflowTime": 41.92
-       }
-      ]
+      "items": []
      }
     ]
    },
@@ -3749,12 +3772,12 @@
        {
         "subpart": "timeToFirstByte",
         "label": "Time to first byte",
-        "duration": 3.647000000476837
+        "duration": 3.614
        },
        {
         "subpart": "elementRenderDelay",
         "label": "Element render delay",
-        "duration": 115.16499999952316
+        "duration": 104.039
        }
       ]
      },
@@ -3879,23 +3902,24 @@
       "value": {
        "type": "network-tree",
        "chains": {
-        "C8AD2FF4DC43930C5D54E6AA0EEB953C": {
+        "2BBFA120BCFF61C5E3742B244D4987B7": {
          "url": "https://soundhood.app/download/",
-         "navStartToEndTime": 27,
-         "transferSize": 5289,
+         "navStartToEndTime": 34,
+         "transferSize": 5288,
          "isLongest": true,
          "children": {
-          "5856.3": {
-           "url": "https://soundhood.app/_astro/Hood.BC4b_xSa.css",
-           "navStartToEndTime": 27,
-           "transferSize": 7684,
+          "3180.3": {
+           "url": "https://soundhood.app/_astro/Hood.6rAoubUB.css",
+           "navStartToEndTime": 34,
+           "transferSize": 8054,
+           "isLongest": true,
            "children": {}
           }
          }
         }
        },
        "longestChain": {
-        "duration": 27
+        "duration": 34
        }
       }
      },
@@ -3954,8 +3978,8 @@
     ],
     "items": [
      {
-      "url": "https://soundhood.app/_astro/Hood.BC4b_xSa.css",
-      "totalBytes": 7684
+      "url": "https://soundhood.app/_astro/Hood.6rAoubUB.css",
+      "totalBytes": 8054
      }
     ]
    },
