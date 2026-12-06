@@ -1014,6 +1014,14 @@ a.small:hover,
   .split {
     column-gap: 40px;
   }
+  /* The name and its line take a row of their own, so the three lists of links are wide enough for
+     the email address on one line. */
+  .footcols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footcols > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Phone width: one column, stacked frames, a short nav. */
@@ -1337,4 +1345,145 @@ a.small:hover,
 }
 .waiting .small {
   align-self: center;
+}
+
+/* Paper. On screen the site is light text on a dark ground, and a printer leaves the ground out, so
+   on paper the text is dark on white, and what only moves or decorates stays off. The ink is a
+   token, as every colour on screen: the app's darkest ground, --bg-0 (measured on paper by
+   tools/lint/contrast.mjs, allowed only here by tools/lint/site-colours.mjs). */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  *,
+  *::before,
+  *::after {
+    color: var(--bg-0) !important;
+    background: transparent !important;
+    border-color: color-mix(in srgb, var(--bg-0) 24%, transparent) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transition: none !important;
+  }
+  /* The hood behind the hero, the bar that follows the scroll and the way past it. The hood would
+     also leave a printer with an empty page in Chrome. */
+  .hoodbg,
+  .topbar,
+  .skip,
+  .faq summary .icon-sm {
+    display: none !important;
+  }
+  /* The mark is drawn in aqua (hood.css), which is all but white on paper. */
+  .mark-still path {
+    stroke: currentColor !important;
+  }
+  /* Stronger than .hero-short .hero-text in hood.css, which comes later. */
+  .hero > .wrap.hero-text {
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+  /* Less paper between parts. A band's room is its .wrap's. */
+  .section,
+  .section-tight {
+    padding: 32px 0;
+  }
+  .section-open {
+    padding-bottom: 32px;
+  }
+  .band > .wrap {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .col-96 {
+    gap: 48px;
+  }
+  /* The footer's lists side by side on any paper, and only as high as their words: a page that
+     ends is not tapped. */
+  .footcols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footcols > :first-child {
+    grid-column: 1 / -1;
+  }
+  .footcols a {
+    min-height: 0;
+    padding: 2px 0;
+  }
+  /* A showcase row is one column on paper, in the order it is written: a grid row would not keep a
+     heading with its text across a page break. */
+  .split {
+    display: block;
+  }
+  .split > * + * {
+    margin-top: 16px;
+  }
+  /* A button is a link on paper: words in a line, so its address follows them as a link's does,
+     not in a second column beside them. A link that stands alone is a box on screen too. */
+  a.small,
+  .tap {
+    display: inline;
+    min-height: 0;
+  }
+  .btn {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    text-align: start;
+    text-decoration: underline;
+  }
+  a {
+    text-decoration: underline;
+  }
+  /* Paper cannot follow a link, so an outside one says where it goes. A button keeps its glow in
+     ::after, out of the flow; on paper that is where the address goes. The gap is a margin, as a
+     space at the start of a flex item is dropped; the zero-width space lets the line break before
+     the address rather than inside the link's own words. */
+  main a[href^="https://"]::after {
+    content: "\200b(" attr(href) ")";
+    position: static;
+    inset: auto;
+    margin-left: 0.3em;
+    opacity: 1;
+    font-size: 0.85em;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  /* Every answer of a list of questions, open or not, and each laid out alike: as an open one, but
+     without the slide that makes room for the rule on screen. */
+  details::details-content {
+    content-visibility: visible;
+  }
+  .faq summary {
+    padding-bottom: 10px;
+  }
+  .faq details[open] summary > span,
+  .faq details[open] > p {
+    transform: none;
+    animation: none;
+  }
+  /* A heading stays with what it introduces: a label with its heading, and the two with the text. */
+  .overline,
+  h1,
+  h2,
+  h3,
+  summary {
+    break-after: avoid;
+  }
+  .split-head,
+  .col-12:has(> .overline) {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  img,
+  .card,
+  .card-flat,
+  .notrow,
+  .step,
+  .faq details:not(.version),
+  .footer,
+  tr {
+    break-inside: avoid;
+  }
 }

@@ -41,6 +41,17 @@ pictures are the app's own visual suite at the pinned commit, its own tests, pho
 pixels so they stay sharp on those screens (`scripts/device-pictures.config.mjs`, in `design/devices/`);
 the lyrics among them with a made-up song, by `scripts/lyrics-picture.spec.mjs`.
 
+## step-9: on paper
+
+A printed page reads dark on white. The ink is the darkest ground of the app (`--bg-0`); the paper is the
+ground. What only moves or decorates stays off: the hood, the bar at the top, the pictures of the app on
+Home. Buttons print as links, a link to another site prints its address, every answer of a list of
+questions is shown, and a heading stays on the page of the words it introduces. The first page of Home,
+How it works, Download and Changelog as Chrome prints them on A4 with its own margins: the page is then
+718 px wide, so it has the phone's layout. Printed by Chrome from the built site; the changelog is the app's
+own at version 0.3.11. On tablets the footer's three lists now sit under the name, wide enough for the
+email address on one line.
+
 ## lighthouse
 
 `tools/lighthouse.mjs`: one report per page and width, the middle one of three runs, without the pictures inside it. Measured on the

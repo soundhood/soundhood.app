@@ -57,6 +57,25 @@ describe("text colours", () => {
   it("allows the measured ones only, and no token set again", () => {
     expect(unmeasured("p{color:var(--fg-1)}a{color:inherit}")).toEqual([]);
     for (const css of ["p{color:var(--fg-2)}", "p{color:var(--purple)}", "p{color:color-mix(in srgb, var(--fg-0) 20%, transparent)}", ":root{--fg-1: var(--fg-2)}"]) expect(unmeasured(css), css).toHaveLength(1);
+    // The ink of a printed page is measured on paper, so it is a text colour only in print.
+    expect(unmeasured("@media print{*{color:var(--bg-0) !important}.a{color:var(--fg-1)}}")).toEqual([]);
+    expect(unmeasured("@media only print and (min-width: 1px){p{color:var(--bg-0)}}")).toEqual([]);
+    expect(unmeasured("@media print, print and (min-width: 1px){p{color:var(--bg-0)}}")).toEqual([]);
+    expect(unmeasured('@media print{a::after{content:"{" attr(href) "}"}p{color:var(--bg-0)}}')).toEqual([]);
+    for (const css of [
+      "p{color:var(--bg-0)}",
+      "@media not print{p{color:var(--bg-0)}}",
+      "@media screen{p{color:var(--bg-0)}}",
+      "@media print{p{color:var(--bg-1)}}",
+      "@media print{p{}}p{color:var(--bg-0)}",
+      // A list with any other query reaches the screen too.
+      "@media print, screen{p{color:var(--bg-0)}}",
+      "@media print, (min-width: 0){p{color:var(--bg-0)}}",
+      "@media only print, screen and (max-width: 720px){p{color:var(--bg-0)}}",
+      // Words in a string are no block.
+      'a::after{content:"@media print"} p{color:var(--bg-0)}',
+    ])
+      expect(unmeasured(css), css).toHaveLength(1);
   });
 });
 

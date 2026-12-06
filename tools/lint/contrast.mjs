@@ -70,6 +70,19 @@ RULES.push({
   why: "the label of a secondary button while the pointer is on it",
 });
 
+/**
+ * The page on paper (site.css, @media print): every text in the darkest ground's colour, on white.
+ * White is no token, so --fg-0 stands for the paper: white is lighter still, so the ratio on paper is
+ * never lower than this one.
+ */
+RULES.push({
+  fg: ["--bg-0"],
+  bg: ["--fg-0"],
+  min: 4.5,
+  kind: "text",
+  why: "printed text: the darkest ground as ink on the paper, which is at least as light as --fg-0",
+});
+
 /** The token every translucent background is laid over: the app canvas. */
 export const CANVAS = "--bg-0";
 
