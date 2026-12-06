@@ -2,8 +2,10 @@
 // copies something reads it through here, with `git show`, so what is on disk over there (another
 // branch, half done work) never matters.
 //
-// To move to a newer app: change APP_COMMIT, run `npm run sync:tokens` and `npm run sync:shots`,
-// look at the pages, and commit the result.
+// To move to a newer app: change APP_COMMIT, take the pictures of design/devices/ and the lyrics
+// pictures again at that commit (scripts/device-pictures.config.mjs, scripts/lyrics-picture.spec.mjs)
+// and set PICTURES_COMMIT to it, run `npm run sync:tokens` and `npm run sync:shots`, look at the pages,
+// and commit the result. tools/copies-check.mjs fails while the two commits differ.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -12,6 +14,11 @@ import { fileURLToPath } from "node:url";
 
 /** The app commit every copied file comes from. */
 export const APP_COMMIT = "294588552b5faac909343f417349b86c2c2f145d";
+/**
+ * The app commit the pictures taken in this repository come from: design/devices/ and
+ * design/lyrics-placeholder*.png. They are not copies, so nothing else ties them to APP_COMMIT.
+ */
+export const PICTURES_COMMIT = "294588552b5faac909343f417349b86c2c2f145d";
 /** The branch it was on, for the notes. */
 export const APP_BRANCH = "feat/owner-round-1";
 /** The app version at that commit (app/src-tauri/tauri.conf.json). */

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { RULE_SECRET, isSecretFileName, scanText } from "./hygiene.mjs";
 import { BANNED, copyProblems, youtubeCount } from "./copy.mjs";
-import { addressProblem, cssAddresses, htmlAddresses, readRedirects, scriptAddresses } from "./links.mjs";
+import { readFileSync } from "node:fs";
+import sharp from "sharp";
+import { addressProblem, cssAddresses, htmlAddresses, readRedirects, scriptAddresses, srcsetAddresses } from "./links.mjs";
+import { DESKTOP_QUERY, NOTHING, OUTSIDE } from "../../src/data/screens.ts";
 import { rawColours, unmeasured } from "./site-colours.mjs";
 import { cssContent, pageTree, textOf } from "./pages.mjs";
 
@@ -112,6 +115,58 @@ describe("addresses", () => {
       expect(addressProblem({ value, where: "", nav: true }), value).not.toBeNull();
     }
     expect(addressProblem({ value: "https://github.com/a.png", where: "<img src>" })).not.toBeNull();
+  });
+  it("reads a srcset as a browser does, commas inside an address included", () => {
+    expect(srcsetAddresses("a.webp 390w,b.webp 240w")).toEqual(["a.webp", "b.webp"]);
+    expect(srcsetAddresses("a.webp, b.webp 2x")).toEqual(["a.webp", "b.webp"]);
+    expect(srcsetAddresses(`${NOTHING}, /x.webp 2x`)).toEqual([NOTHING, "/x.webp"]);
+    // A comma inside a descriptor's parentheses does not end it: the address after it is still found.
+    expect(srcsetAddresses("/a.png 1x(,x),https://evil.example/x.png")).toEqual(["/a.png", "https://evil.example/x.png"]);
+    expect(htmlAddresses('<img srcset="/a.png 1x(,x),https://evil.example/x.png">').filter((a) => addressProblem(a))).toHaveLength(1);
+  });
+  it("allows a picture written into the page only where a picture is shown", () => {
+    expect(htmlAddresses(`<picture><source media="(x)" srcset="${NOTHING}"><img src="/a.png"></picture>`).filter((a) => addressProblem(a))).toEqual([]);
+    expect(addressProblem({ value: NOTHING, where: "<a href>", nav: true })).not.toBeNull();
+    expect(addressProblem({ value: NOTHING, where: "<script src>" })).not.toBeNull();
+    expect(addressProblem({ value: "data:text/html;base64,PHA+", where: "<img src>" })).not.toBeNull();
+    expect(addressProblem({ value: "data:image/svg+xml;base64,PHN2Zz4=", where: "<img src>" })).not.toBeNull();
+  });
+});
+
+describe("the three kinds of screen", () => {
+  const css = readFileSync(new URL("../../src/styles/site.css", import.meta.url), "utf8");
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  it("are the same queries in screens.ts and site.css", () => {
+    for (const [name, query] of Object.entries(OUTSIDE)) {
+      expect(new RegExp(`@media ${escape(query)} \\{\\s*\\.only-${name} \\{\\s*display: none;`).test(css), name).toBe(true);
+    }
+    expect(new RegExp(`@media ${escape(DESKTOP_QUERY)} \\{\\s*\\.proof \\{`).test(css), "the hero's desktop rule").toBe(true);
+  });
+  // A small reader of the queries screens.ts writes: lists of "(feature)" joined by "and", maybe
+  // after "not all and".
+  const feature = (f, width, hover) => {
+    const [, key, value] = f.match(/^\((min-width|max-width|hover): ([\w.]+?)(?:px)?\)$/);
+    return key === "min-width" ? width >= +value : key === "max-width" ? width <= +value : (value === "hover") === hover;
+  };
+  const query = (q, width, hover) => {
+    const not = q.startsWith("not all and ");
+    const yes = (not ? q.slice("not all and ".length) : q).split(" and ").every((f) => feature(f, width, hover));
+    return not ? !yes : yes;
+  };
+  const list = (l, width, hover) => l.split(", ").some((q) => query(q, width, hover));
+  it("put every screen inside exactly one kind, at fractional widths too", () => {
+    for (const width of [320, 720, 720.5, 721, 920, 1000, 1023, 1023.5, 1024, 1440, 2560]) {
+      for (const hover of [true, false]) {
+        const inside = Object.entries(OUTSIDE).filter(([, outside]) => !list(outside, width, hover)).map(([name]) => name);
+        expect(inside, `${width} px, hover ${hover}`).toHaveLength(1);
+        expect(inside[0] === "desktop", `${width} px, hover ${hover}`).toBe(list(DESKTOP_QUERY, width, hover));
+      }
+    }
+    expect(Object.entries(OUTSIDE).filter(([, o]) => !list(o, 1180, false)).map(([n]) => n), "a tablet held sideways").toEqual(["tablet"]);
+  });
+  it("hide a picture with a picture that is really one", async () => {
+    const meta = await sharp(Buffer.from(NOTHING.split(",")[1], "base64")).metadata();
+    expect([meta.format, meta.width, meta.height]).toEqual(["gif", 1, 1]);
   });
 });
 

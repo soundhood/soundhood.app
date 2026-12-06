@@ -1,0 +1,22 @@
+---
+// One screen of the app, as the visitor's own device shows it: the PC's window on a desktop, the
+// tablet layout on a tablet, the phone layout on a phone. Only the one on screen is downloaded.
+import Shot from "./Shot.astro";
+interface Props {
+  /** The screen: its pictures are <screen>-pc, -tablet and -phone in src/data/shots.json. */
+  screen: "playing" | "tracks" | "playlists" | "equalizer" | "lyrics";
+  alt: { pc: string; tablet: string; phone: string };
+  /** How wide the PC's window is shown on a desktop. */
+  pcSizes?: string;
+  class?: string;
+}
+const { screen, alt, pcSizes = "(max-width: 1120px) calc(50vw - 74px), 486px", class: extra } = Astro.props;
+// The tablet's frame is at most 400 px wide (site.css .devices); its column is narrower up to 920 px.
+const TABLET = "(max-width: 920px) calc(50vw - 62px), 398px";
+---
+
+<div class:list={["devices", extra]}>
+  <Shot name={`${screen}-pc`} frame="win" only="desktop" sizes={pcSizes} alt={alt.pc} />
+  <Shot name={`${screen}-tablet`} frame="tablet" only="tablet" sizes={TABLET} alt={alt.tablet} />
+  <Shot name={`${screen}-phone`} frame="phone" only="phone" sizes="280px" alt={alt.phone} />
+</div>

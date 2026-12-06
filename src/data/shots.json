@@ -30,22 +30,6 @@
       ],
       "from": "tools/screenshot/__screenshots__/win32/1920x1080-playing.png"
     },
-    "playing-phone": {
-      "png": "/shots/playing-phone.png",
-      "width": 390,
-      "height": 844,
-      "webp": [
-        {
-          "src": "/shots/playing-phone-390.webp",
-          "width": 390
-        },
-        {
-          "src": "/shots/playing-phone-240.webp",
-          "width": 240
-        }
-      ],
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playing.png"
-    },
     "tracks-pc": {
       "png": "/shots/tracks-pc.png",
       "width": 1280,
@@ -94,22 +78,6 @@
       ],
       "from": "tools/screenshot/__screenshots__/win32/1280x800-playlists.png"
     },
-    "playlists-phone": {
-      "png": "/shots/playlists-phone.png",
-      "width": 390,
-      "height": 844,
-      "webp": [
-        {
-          "src": "/shots/playlists-phone-390.webp",
-          "width": 390
-        },
-        {
-          "src": "/shots/playlists-phone-240.webp",
-          "width": 240
-        }
-      ],
-      "from": "tools/screenshot/__screenshots__/win32/390x844-playlists.png"
-    },
     "equalizer-pc": {
       "png": "/shots/equalizer-pc.png",
       "width": 1280,
@@ -134,6 +102,214 @@
       ],
       "from": "tools/screenshot/__screenshots__/win32/1280x800-equalizer.png"
     },
+    "playing-phone": {
+      "png": "/shots/playing-phone.png",
+      "width": 780,
+      "height": 1688,
+      "webp": [
+        {
+          "src": "/shots/playing-phone-780.webp",
+          "width": 780
+        },
+        {
+          "src": "/shots/playing-phone-560.webp",
+          "width": 560
+        },
+        {
+          "src": "/shots/playing-phone-390.webp",
+          "width": 390
+        },
+        {
+          "src": "/shots/playing-phone-240.webp",
+          "width": 240
+        }
+      ],
+      "from": "this repository: design/devices/390x844-playing.png"
+    },
+    "playing-tablet": {
+      "png": "/shots/playing-tablet.png",
+      "width": 1668,
+      "height": 2388,
+      "webp": [
+        {
+          "src": "/shots/playing-tablet-1668.webp",
+          "width": 1668
+        },
+        {
+          "src": "/shots/playing-tablet-1200.webp",
+          "width": 1200
+        },
+        {
+          "src": "/shots/playing-tablet-834.webp",
+          "width": 834
+        },
+        {
+          "src": "/shots/playing-tablet-600.webp",
+          "width": 600
+        },
+        {
+          "src": "/shots/playing-tablet-420.webp",
+          "width": 420
+        }
+      ],
+      "from": "this repository: design/devices/834x1194-playing.png"
+    },
+    "tracks-phone": {
+      "png": "/shots/tracks-phone.png",
+      "width": 780,
+      "height": 1688,
+      "webp": [
+        {
+          "src": "/shots/tracks-phone-780.webp",
+          "width": 780
+        },
+        {
+          "src": "/shots/tracks-phone-560.webp",
+          "width": 560
+        },
+        {
+          "src": "/shots/tracks-phone-390.webp",
+          "width": 390
+        },
+        {
+          "src": "/shots/tracks-phone-240.webp",
+          "width": 240
+        }
+      ],
+      "from": "this repository: design/devices/390x844-tracks.png"
+    },
+    "tracks-tablet": {
+      "png": "/shots/tracks-tablet.png",
+      "width": 1668,
+      "height": 2388,
+      "webp": [
+        {
+          "src": "/shots/tracks-tablet-1668.webp",
+          "width": 1668
+        },
+        {
+          "src": "/shots/tracks-tablet-1200.webp",
+          "width": 1200
+        },
+        {
+          "src": "/shots/tracks-tablet-834.webp",
+          "width": 834
+        },
+        {
+          "src": "/shots/tracks-tablet-600.webp",
+          "width": 600
+        },
+        {
+          "src": "/shots/tracks-tablet-420.webp",
+          "width": 420
+        }
+      ],
+      "from": "this repository: design/devices/834x1194-tracks.png"
+    },
+    "playlists-phone": {
+      "png": "/shots/playlists-phone.png",
+      "width": 780,
+      "height": 1688,
+      "webp": [
+        {
+          "src": "/shots/playlists-phone-780.webp",
+          "width": 780
+        },
+        {
+          "src": "/shots/playlists-phone-560.webp",
+          "width": 560
+        },
+        {
+          "src": "/shots/playlists-phone-390.webp",
+          "width": 390
+        },
+        {
+          "src": "/shots/playlists-phone-240.webp",
+          "width": 240
+        }
+      ],
+      "from": "this repository: design/devices/390x844-playlists.png"
+    },
+    "playlists-tablet": {
+      "png": "/shots/playlists-tablet.png",
+      "width": 1668,
+      "height": 2388,
+      "webp": [
+        {
+          "src": "/shots/playlists-tablet-1668.webp",
+          "width": 1668
+        },
+        {
+          "src": "/shots/playlists-tablet-1200.webp",
+          "width": 1200
+        },
+        {
+          "src": "/shots/playlists-tablet-834.webp",
+          "width": 834
+        },
+        {
+          "src": "/shots/playlists-tablet-600.webp",
+          "width": 600
+        },
+        {
+          "src": "/shots/playlists-tablet-420.webp",
+          "width": 420
+        }
+      ],
+      "from": "this repository: design/devices/834x1194-playlists.png"
+    },
+    "equalizer-phone": {
+      "png": "/shots/equalizer-phone.png",
+      "width": 780,
+      "height": 1688,
+      "webp": [
+        {
+          "src": "/shots/equalizer-phone-780.webp",
+          "width": 780
+        },
+        {
+          "src": "/shots/equalizer-phone-560.webp",
+          "width": 560
+        },
+        {
+          "src": "/shots/equalizer-phone-390.webp",
+          "width": 390
+        },
+        {
+          "src": "/shots/equalizer-phone-240.webp",
+          "width": 240
+        }
+      ],
+      "from": "this repository: design/devices/390x844-equalizer.png"
+    },
+    "equalizer-tablet": {
+      "png": "/shots/equalizer-tablet.png",
+      "width": 1668,
+      "height": 2388,
+      "webp": [
+        {
+          "src": "/shots/equalizer-tablet-1668.webp",
+          "width": 1668
+        },
+        {
+          "src": "/shots/equalizer-tablet-1200.webp",
+          "width": 1200
+        },
+        {
+          "src": "/shots/equalizer-tablet-834.webp",
+          "width": 834
+        },
+        {
+          "src": "/shots/equalizer-tablet-600.webp",
+          "width": 600
+        },
+        {
+          "src": "/shots/equalizer-tablet-420.webp",
+          "width": 420
+        }
+      ],
+      "from": "this repository: design/devices/834x1194-equalizer.png"
+    },
     "lyrics-pc": {
       "png": "/shots/lyrics-pc.png",
       "width": 843,
@@ -153,6 +329,58 @@
         }
       ],
       "from": "this repository: design/lyrics-placeholder.png"
+    },
+    "lyrics-phone": {
+      "png": "/shots/lyrics-phone.png",
+      "width": 780,
+      "height": 1688,
+      "webp": [
+        {
+          "src": "/shots/lyrics-phone-780.webp",
+          "width": 780
+        },
+        {
+          "src": "/shots/lyrics-phone-560.webp",
+          "width": 560
+        },
+        {
+          "src": "/shots/lyrics-phone-390.webp",
+          "width": 390
+        },
+        {
+          "src": "/shots/lyrics-phone-240.webp",
+          "width": 240
+        }
+      ],
+      "from": "this repository: design/lyrics-placeholder-phone.png"
+    },
+    "lyrics-tablet": {
+      "png": "/shots/lyrics-tablet.png",
+      "width": 1668,
+      "height": 2388,
+      "webp": [
+        {
+          "src": "/shots/lyrics-tablet-1668.webp",
+          "width": 1668
+        },
+        {
+          "src": "/shots/lyrics-tablet-1200.webp",
+          "width": 1200
+        },
+        {
+          "src": "/shots/lyrics-tablet-834.webp",
+          "width": 834
+        },
+        {
+          "src": "/shots/lyrics-tablet-600.webp",
+          "width": 600
+        },
+        {
+          "src": "/shots/lyrics-tablet-420.webp",
+          "width": 420
+        }
+      ],
+      "from": "this repository: design/lyrics-placeholder-tablet.png"
     }
   }
 }
